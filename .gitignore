@@ -1,0 +1,22 @@
+# Local build outputs and IDE session files
+**/build/
+**/$$BackupFiles$$/
+*.pjw
+*.OBJ
+*.LST
+*.ASM
+!startup0_l.asm
+*.CV
+*.DBG
+*.MEM
+*.TSK
+*.MAP
+*.bin
+*.list
+*.MTP
+!firmware/prebuilt/EU3_C.MAP
+!firmware/prebuilt/EU3_C_BEN5_5.0.0.MTP
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
