@@ -34,4 +34,4 @@ The PDF was reviewed on 1 December 2026 against this source. Use it for the curr
 
 The reported physical 4-20 mA input fault and several reference/hardware/cloud checks remain open. See the validation documents before board acceptance.
 
-`firmware/SHA256SUMS.json` preserves the original release manifest. `UPLOAD_MANIFEST.json` records the uploaded files and their source provenance. The PDF's source hashes are in `docs/source_manifest.json`.
+`firmware/SHA256SUMS.json` preserves the original release manifest. `UPLOAD_MANIFEST.json` records the uploaded files and their source provenance. The PDF's source hashes are in `docs/source_manifest.json`. I DIDNT PROOF READ, README WRITTEN BY AI
