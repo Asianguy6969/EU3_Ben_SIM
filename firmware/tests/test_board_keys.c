@@ -123,16 +123,26 @@ static void panel_tests(void)
     panel_fresh(); panel_hold(1<<6,155); panel_hold(0,8);
     CHECK(display[0]==0 && display[1]==0x73 && display[2]==0x50 && display[3]==0x10); /* Pri */
     panel_tap(4); panel_tap(3); panel_tap(4);
+    CHECK(settings.prime_target[0]==100); /* Target remains a draft at duration. */
+    panel_tap(6);CHECK(settings.prime_target[0]==100); /* SET has no setup action. */
+    panel_tap(4); /* Final duration OK commits the complete Pri editor. */
     CHECK(settings.prime_target[0]==99);
+    CHECK(display[0]==0 && display[1]==0x73 && display[2]==0x50 && display[3]==0x10);
 
-    scenario="actual matrix to UI: native menu arrow order";
+    scenario="actual matrix to UI: root order and requested timer wrap";
     panel_fresh(); panel_hold(1<<6,155); panel_hold(0,8);
     panel_tap(5); /* Physical UP: Pri -> SCHE (native key ID6). */
     CHECK(display[0]==0x6d && display[1]==0x39 && display[2]==0x76 && display[3]==0x79);
-    panel_tap(4); /* S1, then physical UP selects S2. */
-    panel_tap(5);CHECK(display[0]==0x6d && display[2]==0x5b);
-    panel_tap(3);CHECK(display[0]==0x6d && display[2]==0x06); /* DOWN -> S1. */
-    panel_tap(6);panel_tap(3); /* SCHE -> Pri. */
+    panel_tap(4); /* S1: physical DOWN advances, UP reverses. */
+    panel_tap(3);CHECK(display[0]==0x6d && display[2]==0x5b);
+    panel_tap(3);CHECK(display[0]==0x6d && display[2]==0x4f);
+    panel_tap(3);CHECK(display[0]==0x6d && display[2]==0x06); /* DOWN S3 -> S1. */
+    panel_tap(5);CHECK(display[0]==0x6d && display[2]==0x4f);
+    panel_tap(5);CHECK(display[0]==0x6d && display[2]==0x5b); /* UP S3 -> S2. */
+    panel_tap(6);CHECK(display[0]==0x6d && display[2]==0x5b); /* SET ignored. */
+    panel_tap(7); /* Red cancel returns to SCHE root. */
+    CHECK(display[0]==0x6d && display[1]==0x39 && display[2]==0x76 && display[3]==0x79);
+    panel_tap(3); /* SCHE -> Pri. */
     CHECK(display[0]==0 && display[1]==0x73 && display[2]==0x50 && display[3]==0x10);
 
     scenario="actual matrix to UI: both arrows request pairing";

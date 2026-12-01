@@ -365,6 +365,48 @@ static void storage_tests(void)
         CHECK(settings_valid(&settings));
     }
 }
+static void menu_storage_tests(void)
+{
+    unsigned i;
+    u8 editor;
+    u16 old_target;
+    /* A save already pending for an unrelated edit must not capture drafts.
+       Exercise real EEPROM journalling, then reload it after cancel. */
+    for(editor=0;editor<4;++editor) {
+        fresh();settings.prime_target[0]=60;settings.prime_minutes[0]=settings.prime_minutes[1]=5;
+        settings.preset[0][0]=67;application.settings_dirty=1;
+        old_target=settings.schedule[0][0].target;
+        key(1<<KEY_SET,155);key(0,8);
+        if(editor==1)tap(KEY_UP); /* SCHE */
+        if(editor==2) {tap(KEY_UP);tap(KEY_UP);tap(KEY_UP);} /* STOP */
+        if(editor==3)tap(KEY_DOWN); /* Cont */
+        tap(KEY_OK);
+        if(editor==1) {tap(KEY_OK);tap(KEY_OK);} /* Timer target */
+        tap(KEY_UP);
+        for(i=0;i<400;++i) {fake_tick+=5;storage_service();}
+        CHECK(!application.settings_dirty);
+        CHECK(settings.prime_target[0]==60 && settings.stop_contact==STOP_CLOSED && settings.mode==MODE_POWER);
+        CHECK(settings.schedule[0][0].target==old_target);
+        tap(KEY_STOP); /* The stop request itself is an intentional live save. */
+        for(i=0;i<400;++i) {fake_tick+=5;storage_service();}
+        storage_load();ui_init();
+        CHECK(settings.preset[0][0]==67 && settings.prime_target[0]==60);
+        CHECK(settings.schedule[0][0].target==old_target);
+        CHECK(settings.stop_contact==STOP_CLOSED && settings.mode==MODE_POWER);
+        CHECK(settings.selected==SELECT_STOP);
+    }
+    /* Complete Pri with final OK; the committed target/duration do persist. */
+    fresh();settings.prime_target[0]=60;settings.prime_minutes[0]=settings.prime_minutes[1]=5;
+    application.settings_dirty=0;key(1<<KEY_SET,155);key(0,8);
+    tap(KEY_OK);tap(KEY_UP);tap(KEY_OK);tap(KEY_UP);
+    CHECK(!application.settings_dirty && settings.prime_target[0]==60);
+    tap(KEY_OK);CHECK(application.settings_dirty);
+    tap(KEY_UP);tap(KEY_UP);tap(KEY_UP);tap(KEY_OK);tap(KEY_UP);tap(KEY_STOP);
+    CHECK(settings.prime_target[0]==61 && settings.stop_contact==STOP_CLOSED);
+    for(i=0;i<400;++i)storage_service();storage_load();
+    CHECK(settings.prime_target[0]==61 && settings.prime_minutes[0]==6 && settings.prime_minutes[1]==6);
+    CHECK(settings.stop_contact==STOP_CLOSED);
+}
 static void quota_tests(void)
 {
     unsigned i,total=0;
@@ -583,11 +625,12 @@ int main(int argc,char **argv)
     else if(argc>1 && !strcmp(argv[1],"quiet")) reporting_quiet_test();
     else if(argc>1 && !strcmp(argv[1],"storm")) reporting_storm_test();
     else if(argc>1 && !strcmp(argv[1],"mode")) motor_mode_reply_tests();
+    else if(argc>1 && !strcmp(argv[1],"menu_storage")) menu_storage_tests();
     /* Preferred-v2 control and menu behavior has dedicated test_v2_control
        and test_v2_ui harnesses. The default here runs shared core checks. */
     else if(argc==1 || !strcmp(argv[1],"core")) {
         settings_tests();protocol_tests();motor_tests();motor_receive_compatibility_tests();
-        motor_fault_status_tests();rtc_tests();storage_tests();quota_tests();grouped_quota_tests();energy_journal_tests();energy_tests();
+        motor_fault_status_tests();rtc_tests();storage_tests();menu_storage_tests();quota_tests();grouped_quota_tests();energy_journal_tests();energy_tests();
     } else {
         fprintf(stderr,"Unknown suite; use core, mode, day, quiet or storm.\n"); return 2;
     }

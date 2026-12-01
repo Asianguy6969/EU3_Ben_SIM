@@ -1,0 +1,39 @@
+{
+  "hardware_tested": false,
+  "scope": "Actual board C source compiled against mocked UART registers; excludes aggregate MF5F interrupt scheduling, MCU timing, electrical pins and native code generation",
+  "compiler": "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\vendor\\host_c\\tcc\\tcc.exe",
+  "results": [
+    {
+      "name": "corrected_board_all_cases",
+      "exit_code": 0,
+      "expected_failure": false,
+      "output": "PASS: actual board UART ISR (all), 1496 assertions"
+    },
+    {
+      "name": "pre_fix_race",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [late UART1 notification while UART2 is serviced] line 125: mock_ur1f==1"
+    },
+    {
+      "name": "pre_fix_drain",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [drain both two-byte hardware FIFOs] line 141: uart[0].reads==2 && uart[1].reads==2"
+    }
+  ],
+  "source_sha256": {
+    "board_ht66f2370.c": "530d32fb30a8a493fd45eee3023da6682607a7a5639b402d938e294360a1dd1d",
+    "tests\\test_board_uart.c": "185241b89cad029e0f13a77ff145d6bb8a73f2f71dd7431c922f83a8eb8fb019",
+    "tests\\mock_hw\\HT66F2370.h": "39684ce3f987874fba2244909988e09f6a42295a2713de87ab1baa7ae0ea4c2b",
+    "include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f"
+  },
+  "runner_sha256": {
+    "tools\\test_eu3_uart.py": "748698b359fbb7b107f154891d4dddef0db3548314c7a4c4f625cd850625e2a0"
+  },
+  "negative_control_sha256": {
+    "analysis\\e66-fix\\before\\board_ht66f2370.c": "23b7bf626e5cf93ecd9b1ba853285aa2a182fda3d5234cececf5188dd4082e98"
+  }
+}

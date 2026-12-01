@@ -11,12 +11,12 @@
 	<g id="group" transform="scale(1,-1) translate(0,-1414)" style="clip-path: url(#clip)">
 		<g transform="">
 			<rect x="0" y="0" width="1000" height="1414" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
-			<text x="45" y="1370" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,2740) scale(1,-1)">EU3 / BEN5 5.0.0</text>
+			<text x="45" y="1370" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,2740) scale(1,-1)">EU3 / BEN5 5.0.1</text>
 			<text x="45" y="1335" style="font-family: Arial-Bold; font-size: 29px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2670) scale(1,-1)">Operating flow &amp; live reporting</text>
 			<text x="45" y="1309" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,2618) scale(1,-1)">Read top to bottom. Local control and communications keep running together.</text>
 			<polyline points="45 1290, 955 1290" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
 			<polyline points="45 50, 955 50" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
-			<text x="45" y="29" style="font-family: Arial; font-size: 11px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,58) scale(1,-1)">SOURCE: original source/eu3-c-v2  |  Reviewed 01 Dec 2026  |  Bench candidate</text>
+			<text x="45" y="29" style="font-family: Arial; font-size: 11px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,58) scale(1,-1)">SOURCE: source/eu3-c-v2  |  Reviewed 01 Dec 2026  |  TEST CANDIDATE</text>
 			<text x="941.65234375" y="29" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,58) scale(1,-1)">02</text>
 			<rect x="45" y="1193" width="240" height="64" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
 			<text x="126.1103515625" y="1229.62" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2459) scale(1,-1)">POWER ON</text>

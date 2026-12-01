@@ -1,0 +1,62 @@
+{
+  "all_passed": true,
+  "inputs_unchanged": true,
+  "inputs_sha256": {
+    "tools\\test_eu3_ap_pairing.py": "684f6ff8aad92b257cc9e699221467261c68831f6cba4105dfa80a47257adc3e",
+    "tools\\vendor\\host_c\\tcc\\tcc.exe": "e9cb3e89e20a9efead83cc9e6b100314275634c2f705056da71f424ea9b0cdf0",
+    "deliverables\\EU3_C_BEN_3.13.0_2026-11-26\\ui.c": "66b9495c743dd26a12268798bea65a8b03d5f39727ff9761302e8a13f28cd1e5",
+    "source\\eu3-c-v2\\ui.c": "11c24800fffa9d0f5119d6699149b574f6f1816dd0e98f6020274bb8c7c171b2",
+    "source\\eu3-c-v2\\application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
+    "source\\eu3-c-v2\\settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
+    "source\\eu3-c-v2\\include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
+    "source\\eu3-c-v2\\tests\\test_ap_pairing.c": "b49fef7570d097421720d260959fadae374405ea153b6ebb8a951f9dfccc4b8d",
+    "source\\eu3-c-v2\\build\\ap_pairing\\old_status_noop.c": "d692af15cd1286822990a5683c64cd576fda727332eb532e7ab1dbd6558b38d4"
+  },
+  "results": [
+    {
+      "source": "current",
+      "group": "success",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "output": "PASS: AP success, 20 assertions\n"
+    },
+    {
+      "source": "current",
+      "group": "cancel",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "output": "PASS: AP cancel, 9 assertions\n"
+    },
+    {
+      "source": "current",
+      "group": "unrelated",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "output": "PASS: AP unrelated, 7 assertions\n"
+    },
+    {
+      "source": "immutable_3_13",
+      "group": "success",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "output": "FAIL line 19: shown[0]==a && shown[1]==b && shown[2]==c && shown[3]==d\n"
+    },
+    {
+      "source": "immutable_3_13",
+      "group": "cancel",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "output": "FAIL line 62: !application.pairing_request && !application.factory_request\n"
+    },
+    {
+      "source": "immutable_3_13",
+      "group": "unrelated",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "output": "PASS: AP unrelated, 7 assertions\n"
+    }
+  ],
+  "hardware_tested": false,
+  "scope": "Successful cloud status exits AP; stale pre-dispatch status ignored; OFF cancels queued pairing request; motor/settings/menu unaffected; held arrows cannot immediately reenter.",
+  "limits": "Only UI/application/settings C. No WBR3 credentials restoration or actual cloud pairing. Old source has a separate no-op callback shim because that release had no callback interface."
+}

@@ -1,0 +1,110 @@
+{
+  "hardware_tested": false,
+  "scope": "Actual board_keys with mocked PD inputs; eight physical keys, both arrows, all 256 combinations, row release, real UI/application/settings integration. Excludes electrical timing, bounce and ghosting.",
+  "compiler": "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\vendor\\host_c\\tcc\\tcc.exe",
+  "results": [
+    {
+      "name": "corrected_matrix_and_ui",
+      "exit_code": 0,
+      "expected_failure": false,
+      "output": "PASS: 65034 checks (actual board key scan and physical-panel UI)"
+    },
+    {
+      "name": "pre_fix_physical_key_1",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [top1] line 73: scan((u8)(1<<index))==(u8)(1<<logical_key[index])"
+    },
+    {
+      "name": "pre_fix_physical_key_2",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [top2] line 73: scan((u8)(1<<index))==(u8)(1<<logical_key[index])"
+    },
+    {
+      "name": "pre_fix_physical_key_3",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [top3] line 73: scan((u8)(1<<index))==(u8)(1<<logical_key[index])"
+    },
+    {
+      "name": "pre_fix_physical_key_4",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [middleDOWN] line 73: scan((u8)(1<<index))==(u8)(1<<logical_key[index])"
+    },
+    {
+      "name": "pre_fix_physical_key_5",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [middleOK] line 73: scan((u8)(1<<index))==(u8)(1<<logical_key[index])"
+    },
+    {
+      "name": "pre_fix_physical_key_6",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [middleUP] line 73: scan((u8)(1<<index))==(u8)(1<<logical_key[index])"
+    },
+    {
+      "name": "pre_fix_physical_key_7",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [bottomSET] line 73: scan((u8)(1<<index))==(u8)(1<<logical_key[index])"
+    },
+    {
+      "name": "pre_fix_physical_key_8",
+      "exit_code": 1,
+      "expected_failure": true,
+      "expected_exit_code": 1,
+      "output": "FAIL [bottomOFF] line 73: scan((u8)(1<<index))==(u8)(1<<logical_key[index])"
+    }
+  ],
+  "source_sha256": {
+    "board_ht66f2370.c": "530d32fb30a8a493fd45eee3023da6682607a7a5639b402d938e294360a1dd1d",
+    "tests\\test_board_keys.c": "fc2834423ef0ba4088f1cb972f1883e67b794ee292a2b3428abf657254cd7d87",
+    "tests\\mock_hw\\HT66F2370.h": "39684ce3f987874fba2244909988e09f6a42295a2713de87ab1baa7ae0ea4c2b",
+    "include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
+    "ui.c": "11c24800fffa9d0f5119d6699149b574f6f1816dd0e98f6020274bb8c7c171b2",
+    "application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
+    "settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442"
+  },
+  "runner_sha256": {
+    "tools\\test_eu3_keys.py": "06de8748b8cccd9993cc52c2eb9940d9a7ccaec0d05802bb7c8dd1dd10b310b1"
+  },
+  "negative_control_sha256": {
+    "analysis\\button-map\\before\\board_ht66f2370.c": "0cba9a7da6688447751b22d6791445bd2614bdf4888680c393c0993b1d4f6839"
+  },
+  "sources_unchanged_during_test": true,
+  "physical_order": [
+    "top1",
+    "top2",
+    "top3",
+    "middleDOWN",
+    "middleOK",
+    "middleUP",
+    "bottomSET",
+    "bottomOFF"
+  ],
+  "electrical_mapping": {
+    "PD40_bits0to3": [
+      "DOWN",
+      "OK",
+      "UP",
+      "1"
+    ],
+    "PD20_bits0to3": [
+      "2",
+      "3",
+      "SET",
+      "OFF"
+    ]
+  },
+  "original_evidence": "r3.04 scanner words3F6B-3FB3; ROM byte table07C0-07EB indexed by PD-23h, drive bytes07EC/07ED=20h/40h; row40 key IDs4/5/6/1, row20 IDs2/3/7/8."
+}

@@ -1,4 +1,16 @@
-# EU3 BEN5 / Tuya 5.0.0 verification status
+# EU3 BEN5 / Tuya 5.0.1 test-candidate verification scope
+
+Updated 1 December 2026. Panel label remains `bEn5`. This candidate changes schedule-selector direction, setup confirmation/cancellation, per-editor drafts and the AP display timeout to 180 seconds. OK advances and saves the final editor step; a new SET press inside setup has no action; red OFF cancels the unfinished editor, returns to the root and still stops the pump. Red OFF at the root exits setup. Cont confirms Speed/Power and input together. See [MENU_5_0_1_RETEST.md](docs/MENU_5_0_1_RETEST.md).
+
+These are requested changes to the menu contract. Historical comparisons that require live edits, SET confirmation or SET retaining clock edits do not define acceptance for 5.0.1. The new draft must stay separate from live settings even when another action has already requested an EEPROM save. Previously confirmed editors must survive cancellation of a later editor.
+
+Current validation belongs to the 5.0.1 package's source-bound host reports, native-build report and image manifest. Do not transfer an earlier image's compiler/resource counts, instruction-test results or hash to this version. Fresh software results do not establish physical-board behavior, successful HOPE verification, actual WBR3 pairing, cloud counts or production acceptance. The reported 4–20 mA fault, remaining analogue handoff/preset behavior and original settings/history migration remain outside this menu change.
+
+Board acceptance requires the menu, physical STOP, pending-save/power-cycle and 180-second AP checks in the new checklist, plus the retained external-contact startup checks. No board or cloud acceptance is claimed.
+
+---
+
+# Historical EU3 BEN5 / Tuya 5.0.0 verification status
 
 Updated 27 November 2026. Current release scope: external din preset held across power-on, with STOP classification before a restored manual run. The startup regression reproduces the fault in preserved BEN4; current-source and compiled-image results are in the release `prebuilt` reports. The firmware retains BEN4 reporting rules and uses the bEn5 label.
 
@@ -16,7 +28,7 @@ Current host tests cover tolerance boundaries/directions, gradual drift, wide po
 
 ## Historical evidence follows
 
-Everything below retains its original firmware/version scope and must not be treated as a new BEN4 result.
+Everything below retains its original firmware/version scope and must not be treated as a new BEN5 5.0.1 result.
 
 # EU3 BEN 3.14.0 verification status
 

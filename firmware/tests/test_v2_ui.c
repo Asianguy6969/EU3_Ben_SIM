@@ -3,10 +3,10 @@
 #include <string.h>
 #include "../include/eu3.h"
 
-/* The expectations below come from preferred-MTP retained/v2 instruction
-   tests (3F5B,7864/786C,7802,619D), exercised through complete public key
-   paths. Link the real application.c/settings.c/ui.c; no private UI state or
-   replacement transition model is used. Peripheral timing is not emulated. */
+/* Retained control/display expectations plus the requested transactional
+   setup behavior. Complete public key paths link real application/settings/UI
+   code; no private UI state or replacement transition model is used.
+   Peripheral timing is not emulated. */
 static u16 tick;
 static u8 shown[4], leds;
 static unsigned checks, cases;
@@ -72,8 +72,7 @@ static void local_mode_tests(void)
 {
     u8 mode,preset,changed,confirmation,source,auto_mode,run,m;
     u16 prime,before,expected;
-    /* Same matrix as the native final-SET regression, but with the complete
-       3sSET -> Cont -> mode -> input -> root -> SET key sequence. */
+    /* Local mode ownership matrix with the new final-OK commit boundary. */
     for(mode=0;mode<2;++mode)for(preset=1;preset<=3;++preset)
     for(changed=0;changed<2;++changed)for(confirmation=0;confirmation<2;++confirmation)
     for(source=0;source<2;++source)for(auto_mode=0;auto_mode<2;++auto_mode)
@@ -93,11 +92,10 @@ static void local_mode_tests(void)
         if(changed)tap(KEY_DOWN);
         CHECK(settings.mode==mode && application.target==before);
         CHECK(application.prime_seconds==(run?prime:0));
-        tap(confirmation?KEY_SET:KEY_OK);source_display(source);
+        if(confirmation) { tap(KEY_SET);CHECK(settings.mode==mode); }
+        tap(KEY_OK);source_display(source);
         CHECK(settings.mode==mode && application.target==before && !application.settings_dirty);
         tap(KEY_OK);display(0x39,0x5c,0x54,0x78);
-        CHECK(settings.mode==mode && application.target==before && !application.settings_dirty);
-        tap(KEY_SET);
         CHECK(settings.mode==(changed?1-mode:mode));
         CHECK(settings.selected==(auto_mode?SELECT_AUTO:run?preset:SELECT_STOP));
         expected=!run?0:!changed?before:auto_mode?
@@ -112,9 +110,9 @@ static void local_mode_tests(void)
        the mode editor was visited and both directions were exercised. */
     fresh(MODE_POWER,INPUT_OFF);app_select(2);application.prime_seconds=120;
     before=application.target;application.settings_dirty=0;
-    enter_mode();tap(KEY_UP);tap(KEY_DOWN);tap(KEY_SET);tap(KEY_SET);tap(KEY_SET);
+    enter_mode();tap(KEY_UP);tap(KEY_DOWN);tap(KEY_OK);tap(KEY_OK);
     CHECK(settings.mode==MODE_POWER && application.target==before);
-    CHECK(application.prime_seconds==120 && !application.settings_dirty);++cases;
+    CHECK(application.prime_seconds==120);++cases;
 }
 static void input_transition_tests(void)
 {
@@ -123,16 +121,16 @@ static void input_transition_tests(void)
     u8 i,mode;
     for(mode=0;mode<2;++mode)for(i=0;i<4;++i) {
         fresh(mode,initial[i]);
-        /* Deliberately exercise the stale Auto/manual state that preferred
-           v2 explicitly repairs on the immediate input-arrow transition. */
+        /* Ownership changes only at final OK, never on a draft arrow. */
         settings.selected=SELECT_AUTO;settings.analog_enabled=1;
         application.target=mode?2500:90;application.motor_requested=1;application.prime_seconds=60;
         enter_mode();tap(KEY_OK);source_display(initial[i]);
         tap(direction[i]);source_display(want[i]);
+        CHECK(settings.input==initial[i] && application.motor_requested);
+        tap(KEY_OK);display(0x39,0x5c,0x54,0x78);
         CHECK(settings.input==want[i] && settings.selected==SELECT_STOP);
         CHECK(settings.analog_enabled && !application.target && !application.prime_seconds);
         CHECK(!application.motor_requested && !application.active_schedule);
-        tap(KEY_OK);display(0x39,0x5c,0x54,0x78);
         CHECK(settings.input==want[i]);tap(KEY_SET);++cases;
     }
 }
@@ -144,10 +142,10 @@ static void analogue_stop_tests(void)
         settings.selected=SELECT_STOP;application.target=mode?2400:80;
         application.motor_requested=1;application.prime_seconds=60;
         enter_mode();tap(KEY_OK);source_display(source);
-        tap(KEY_STOP);source_display(source); /* Stop must not leave Cont/input. */
+        tap(KEY_STOP);display(0x39,0x5c,0x54,0x78); /* Cancel returns to Cont root. */
         CHECK(!settings.analog_enabled && settings.selected==SELECT_STOP);
         CHECK(!application.target && !application.motor_requested && !application.prime_seconds);
-        tap(KEY_OK);display(0x39,0x5c,0x54,0x78);tap(KEY_SET);
+        tap(KEY_STOP); /* Root cancel exits to the normal screen. */
         /* Analogue keypad1 restores permission, not preset ownership. The
            remaining presets and SET/Auto must not inject a different owner. */
         tap(KEY_1);CHECK(settings.analog_enabled && settings.selected==SELECT_STOP);
@@ -196,83 +194,57 @@ static void enter_timer(u8 timer)
     u8 i;
     enter_menu();tap(KEY_UP);display(0x6d,0x39,0x76,0x79);
     tap(KEY_OK);
-    for(i=1;i<timer;++i)tap(KEY_UP);
+    for(i=1;i<timer;++i)tap(KEY_DOWN);
     tap(KEY_OK);
 }
 static void schedule_menu_tests(void)
 {
-    u8 mode,timer,priming,i;
+    u8 mode,timer,field,i;
     u16 base,step;
-    Schedule untouched;
-    /* Native instruction expectations:3607 live fields;65E9 held interval;
-       3E1E final OFF-minute OK retains hold;3F36 SET returns SCHE;3F62 final
-       SET releases hold. SET while EB8 does not cancel. These are exercised
-       through real C key paths, app_second and public state only. */
-    for(mode=0;mode<2;++mode)for(timer=1;timer<=3;++timer)for(priming=0;priming<2;++priming) {
+    Schedule before,other;
+    for(mode=0;mode<2;++mode)for(timer=1;timer<=3;++timer) {
         fresh(mode,INPUT_OFF);settings.prime_minutes[0]=settings.prime_minutes[1]=0;
         for(i=0;i<3;++i)settings.schedule[mode][i].enabled=0;
         settings.schedule[mode][timer-1].enabled=1;
-        settings.schedule[mode][timer-1].start=60;
-        settings.schedule[mode][timer-1].end=120;
+        settings.schedule[mode][timer-1].start=60;settings.schedule[mode][timer-1].end=120;
         base=mode?1500:60;step=mode?50:1;
         settings.schedule[mode][timer-1].target=base;
-        untouched=settings.schedule[1-mode][timer-1];
-        app_select(SELECT_AUTO);app_second();
-        CHECK(application.active_schedule==timer && application.target==base);
-        enter_timer(timer);display(0,0,0x5c,0x54);
-        tap(KEY_DOWN);display(0,0x5c,0x71,0x71);
+        before=settings.schedule[mode][timer-1];other=settings.schedule[1-mode][timer-1];
+        app_select(SELECT_AUTO);app_second();CHECK(application.target==base);
+        application.settings_dirty=0;enter_timer(timer);
+        for(field=0;field<6;++field) {
+            tap(field?KEY_UP:KEY_DOWN);tap(KEY_SET);app_second();
+            CHECK(!memcmp(&before,&settings.schedule[mode][timer-1],sizeof(before)));
+            CHECK(!application.settings_dirty && application.target==base);
+            if(field<5)tap(KEY_OK);
+        }
+        tap(KEY_OK);CHECK(!memcmp(shown,root_digits[1],4));
         CHECK(!settings.schedule[mode][timer-1].enabled);
-        tap(KEY_DOWN);CHECK(!settings.schedule[mode][timer-1].enabled);
-        tap(KEY_UP);tap(KEY_UP);CHECK(settings.schedule[mode][timer-1].enabled);
-        tap(KEY_DOWN);tap(KEY_SET);display(0,0x5c,0x71,0x71);
-        app_second();CHECK(application.active_schedule==timer && application.target==base);
-        tap(KEY_OK); /* target */
-        if(priming) { application.prime_seconds=2;application.target=settings.prime_target[mode]; }
-        tap(KEY_UP);
         CHECK(settings.schedule[mode][timer-1].target==base+step);
-        CHECK(application.target==(priming?settings.prime_target[mode]:base+step));
-        tap(KEY_SET);app_second();
-        CHECK(application.active_schedule==timer);
-        CHECK(application.target==(priming?settings.prime_target[mode]:base+step));
-        app_second();CHECK(!application.prime_seconds && application.target==base+step);
-        tap(KEY_OK);tap(KEY_UP); /* ON hour:01:00->02:00 */
-        CHECK(settings.schedule[mode][timer-1].start==120);
-        tap(KEY_SET);tap(KEY_OK);tap(KEY_UP); /* ON minute->02:01 */
-        CHECK(settings.schedule[mode][timer-1].start==121);
-        tap(KEY_SET);tap(KEY_OK);tap(KEY_UP); /* OFF hour:02:00->03:00 */
-        CHECK(settings.schedule[mode][timer-1].end==180);
-        tap(KEY_SET);tap(KEY_OK);tap(KEY_UP); /* OFF minute->03:01 */
-        CHECK(settings.schedule[mode][timer-1].end==181);
-        tap(KEY_SET);app_second();CHECK(application.target==base+step);
-        CHECK(!memcmp(&untouched,&settings.schedule[1-mode][timer-1],sizeof(untouched)));
-        tap(KEY_OK); /* Final OFF-minute OK returns Sx, but hold remains. */
-        CHECK(shown[0]==0x6d && shown[2]==(timer==1?0x06:timer==2?0x5b:0x4f));
-        app_second();CHECK(application.active_schedule==timer && application.target==base+step);
-        tap(KEY_SET);display(0x6d,0x39,0x76,0x79);
-        app_second();CHECK(application.active_schedule==timer && application.target==base+step);
-        tap(KEY_SET);CHECK(application.target==base+step); /* Release, no extra scheduler tick. */
-        app_second();CHECK(!application.active_schedule && !application.motor_requested && !application.target);
-        ++cases;
+        CHECK(settings.schedule[mode][timer-1].start==121 && settings.schedule[mode][timer-1].end==181);
+        CHECK(application.settings_dirty);
+        CHECK(!memcmp(&other,&settings.schedule[1-mode][timer-1],sizeof(other)));
+        tap(KEY_STOP);CHECK(settings.selected==SELECT_STOP && !application.motor_requested);++cases;
     }
-    for(mode=0;mode<2;++mode) {
-        /* Auto idle does not start mid-menu when a matching interval is
-           enabled. STOP remains effective and live edits are retained. */
-        fresh(mode,INPUT_OFF);settings.prime_minutes[0]=settings.prime_minutes[1]=0;
-        for(i=0;i<3;++i)settings.schedule[mode][i].enabled=0;
-        settings.schedule[mode][0].start=60;settings.schedule[mode][0].end=120;
-        app_select(SELECT_AUTO);app_second();CHECK(!application.motor_requested);
-        enter_timer(1);tap(KEY_UP);CHECK(settings.schedule[mode][0].enabled);
-        app_second();CHECK(!application.motor_requested && !application.active_schedule);
-        for(i=0;i<6;++i)tap(KEY_OK);
-        app_second();CHECK(!application.motor_requested);
-        tap(KEY_SET);tap(KEY_SET);app_second();CHECK(application.motor_requested && application.active_schedule==1);
-        enter_timer(1);tap(KEY_DOWN);tap(KEY_STOP);
-        CHECK(settings.selected==SELECT_STOP && !application.motor_requested);
-        CHECK(!settings.schedule[mode][0].enabled);
-        app_select(SELECT_AUTO);app_second();CHECK(!application.motor_requested);
-        ++cases;
+    /* Every schedule field can be abandoned; no live setting is rolled back. */
+    for(mode=0;mode<2;++mode)for(timer=1;timer<=3;++timer)for(field=0;field<6;++field) {
+        fresh(mode,INPUT_OFF);before=settings.schedule[mode][timer-1];
+        enter_timer(timer);for(i=0;i<field;++i)tap(KEY_OK);
+        tap(KEY_UP);CHECK(!memcmp(&before,&settings.schedule[mode][timer-1],sizeof(before)));
+        tap(KEY_STOP);CHECK(!memcmp(shown,root_digits[1],4));
+        CHECK(!memcmp(&before,&settings.schedule[mode][timer-1],sizeof(before)));
+        CHECK(settings.selected==SELECT_STOP && !application.motor_requested);++cases;
     }
+    /* Final OK changes only edited fields, preserving an app update received
+       while the editor was open, including the other half of a clock field. */
+    fresh(MODE_POWER,INPUT_OFF);enter_timer(1);tap(KEY_OK);tap(KEY_UP);
+    settings.schedule[0][0].start=123;settings.schedule[0][0].end=456;
+    settings.schedule[0][1].target=42;
+    for(i=0;i<5;++i)tap(KEY_OK);
+    CHECK(settings.schedule[0][0].target==61 && settings.schedule[0][0].start==123);
+    CHECK(settings.schedule[0][0].end==456 && settings.schedule[0][1].target==42);++cases;
 }
+
 static void app_mode_menu_exit_tests(void)
 {
     u8 mode;
@@ -430,7 +402,7 @@ static void menu_arrow_tests(void)
         tap(KEY_UP);tap(KEY_OK); /* S1. */
         item=1;
         for(i=0;i<3;++i) {
-            tap(button);item=(u8)((item-1+(direction?1:2))%3+1);
+            tap(button);item=(u8)((item-1+(direction?2:1))%3+1);
             display(0x6d,0,item==1?0x06:item==2?0x5b:0x4f,0);
         }
         ++cases;
@@ -438,7 +410,8 @@ static void menu_arrow_tests(void)
     for(mode=0;mode<2;++mode)for(source=0;source<4;++source)for(direction=0;direction<2;++direction) {
         fresh(mode,source);enter_mode();tap(KEY_OK);
         button=direction?KEY_UP:KEY_DOWN;expected=(u8)((source+(direction?1:3))%4);
-        tap(button);CHECK(settings.input==expected);source_display(expected);++cases;
+        tap(button);CHECK(settings.input==source);source_display(expected);
+        tap(KEY_OK);CHECK(settings.input==expected);++cases;
     }
 }
 static void analogue_menu_order_tests(void)
@@ -462,39 +435,37 @@ static void prime_live_tests(void)
     u16 base,expected;
     for(mode=0;mode<2;++mode)for(field=0;field<2;++field)
     for(direction=0;direction<2;++direction)for(confirm=0;confirm<2;++confirm) {
-        fresh(mode,INPUT_OFF);
-        settings.prime_target[mode]=mode?1500:60;
+        fresh(mode,INPUT_OFF);settings.prime_target[mode]=mode?1500:60;
         settings.prime_minutes[0]=settings.prime_minutes[1]=5;
-        enter_menu();tap(KEY_OK);if(field)tap(KEY_OK);
+        application.settings_dirty=0;enter_menu();tap(KEY_OK);if(field)tap(KEY_OK);
         base=field?5:mode?1500:60;
         expected=(u16)(base+(direction?1:-1)*(mode && !field?50:1));
-        button=direction?KEY_UP:KEY_DOWN;application.settings_dirty=0;
-        tap(button);
-        if(field)CHECK(settings.prime_minutes[0]==expected && settings.prime_minutes[1]==expected);
-        else CHECK(settings.prime_target[mode]==expected);
-        tap(confirm?KEY_OK:KEY_SET);
-        if(field)CHECK(settings.prime_minutes[0]==expected && settings.prime_minutes[1]==expected);
-        else CHECK(settings.prime_target[mode]==expected);
-        CHECK(application.settings_dirty);
-        if(!confirm || field)CHECK(!memcmp(shown,root_digits[0],4));
-        ++cases;
+        button=direction?KEY_UP:KEY_DOWN;tap(button);tap(KEY_SET);
+        CHECK(settings.prime_target[mode]==(mode?1500:60));
+        CHECK(settings.prime_minutes[0]==5 && settings.prime_minutes[1]==5 && !application.settings_dirty);
+        if(confirm) { if(!field)tap(KEY_OK);tap(KEY_OK); }
+        else tap(KEY_STOP);
+        if(field)CHECK(settings.prime_minutes[0]==(confirm?expected:base) && settings.prime_minutes[1]==(confirm?expected:base));
+        else CHECK(settings.prime_target[mode]==(confirm?expected:base));
+        CHECK(!memcmp(shown,root_digits[0],4));++cases;
     }
 }
+
 static void stop_live_tests(void)
 {
     u8 mode,initial,direction,confirm,expected;
     for(mode=0;mode<2;++mode)for(initial=0;initial<3;++initial)
     for(direction=0;direction<2;++direction)for(confirm=0;confirm<2;++confirm) {
-        fresh(mode,INPUT_OFF);settings.stop_contact=initial;
-        enter_root(3);tap(KEY_OK);application.settings_dirty=0;
-        expected=(u8)((initial+(direction?1:2))%3);
-        tap(direction?KEY_UP:KEY_DOWN);
-        CHECK(settings.stop_contact==expected);
-        tap(confirm?KEY_OK:KEY_SET);
-        CHECK(settings.stop_contact==expected && application.settings_dirty);
+        fresh(mode,INPUT_OFF);settings.stop_contact=initial;application.settings_dirty=0;
+        enter_root(3);tap(KEY_OK);expected=(u8)((initial+(direction?1:2))%3);
+        tap(direction?KEY_UP:KEY_DOWN);tap(KEY_SET);
+        CHECK(settings.stop_contact==initial && !application.settings_dirty);
+        tap(confirm?KEY_OK:KEY_STOP);
+        CHECK(settings.stop_contact==(confirm?expected:initial));
         CHECK(!memcmp(shown,root_digits[3],4));++cases;
     }
 }
+
 static void preset_priming_arrow_tests(void)
 {
     u8 mode,preset,direction,remaining;
@@ -513,6 +484,61 @@ static void preset_priming_arrow_tests(void)
         ++cases;
     }
 }
+static void transaction_key_tests(void)
+{
+    static const u8 fields[5]={2,7,2,1,2};
+    u8 item,field,i,bits;
+    Settings before;
+    for(item=0;item<5;++item)for(field=0;field<fields[item];++field) {
+        fresh(MODE_POWER,INPUT_OFF);app_select(1);application.settings_dirty=0;
+        before=settings;enter_root(item);tap(KEY_OK);
+        for(i=0;i<field;++i)tap(KEY_OK);
+        tap(KEY_UP);CHECK(!memcmp(&settings,&before,sizeof(settings)));
+        CHECK(!application.settings_dirty && !application.clock_dirty);
+        /* A fresh SET hold started inside any setup screen has no effect,
+           even past the factory-reset threshold. */
+        keys(1<<KEY_SET,600);keys(0,8);
+        CHECK(!application.factory_request && !application.settings_dirty);
+        CHECK(!memcmp(&settings,&before,sizeof(settings)) && application.minute==100);
+        /* A simultaneous OK must not reopen an editor after red cancelled. */
+        bits=(u8)((1<<KEY_STOP)|(1<<KEY_OK));keys(bits,8);keys(0,8);
+        CHECK(!memcmp(shown,root_digits[item],4));
+        CHECK(!application.motor_requested && settings.selected==SELECT_STOP);
+        CHECK(application.minute==100 && !application.clock_dirty);
+        CHECK(settings.prime_target[0]==before.prime_target[0]);
+        CHECK(!memcmp(settings.schedule,before.schedule,sizeof(settings.schedule)));
+        CHECK(settings.stop_contact==before.stop_contact && settings.mode==before.mode && settings.input==before.input);
+        tap(KEY_STOP);display(0,0x3f,0x71,0x71);++cases;
+    }
+    fresh(MODE_POWER,INPUT_OFF);enter_menu();application.settings_dirty=0;
+    keys(1<<KEY_SET,600);keys(0,8);display(0,0x73,0x50,0x10);
+    CHECK(!application.factory_request && !application.settings_dirty);++cases;
+    for(item=0;item<3;++item) {
+        fresh(MODE_POWER,INPUT_OFF);app_select(1);
+        if(item==1) {enter_menu();tap(KEY_OK);tap(KEY_DOWN);}
+        if(item==2) {keys((1<<KEY_UP)|(1<<KEY_DOWN),255);keys(0,8);CHECK(application.pairing_request);}
+        keys((1<<KEY_STOP)|(1<<KEY_UP)|(1<<KEY_DOWN),8);keys(0,8);
+        CHECK(!application.motor_requested && settings.selected==SELECT_STOP && !application.pairing_request);
+        if(item==1)CHECK(!memcmp(shown,root_digits[0],4));
+        else display(0,0x3f,0x71,0x71);++cases;
+    }
+    /* Preset and forced app-mode exits discard unfinished transactions. */
+    fresh(MODE_POWER,INPUT_OFF);enter_menu();tap(KEY_OK);tap(KEY_DOWN);tap(KEY_2);
+    CHECK(settings.prime_target[0]==100 && settings.selected==2);++cases;
+    fresh(MODE_POWER,INPUT_OFF);enter_menu();tap(KEY_OK);tap(KEY_DOWN);
+    CHECK(dp_set(102,DP_ENUM,MODE_SPEED));keys(0,8);
+    CHECK(settings.prime_target[0]==100 && settings.mode==MODE_SPEED && !application.ui_exit_request);++cases;
+    /* Commit both Cont choices only on its final OK. */
+    fresh(MODE_POWER,INPUT_OFF);application.settings_dirty=0;enter_mode();tap(KEY_UP);tap(KEY_OK);tap(KEY_UP);
+    CHECK(settings.mode==MODE_POWER && settings.input==INPUT_OFF && !application.settings_dirty);
+    tap(KEY_OK);CHECK(settings.mode==MODE_SPEED && settings.input==INPUT_DIO && application.settings_dirty);
+    CHECK(!memcmp(shown,root_digits[4],4));++cases;
+    fresh(MODE_POWER,INPUT_OFF);
+    keys((1<<KEY_UP)|(1<<KEY_DOWN),255);keys(0,8);
+    for(i=0;i<179;++i)ui_second();keys(0,4);display(0,0x77,0x73,0);
+    ui_second();application.ui_wake_request=1;keys(0,4);display(0,0x3f,0x71,0x71);++cases;
+}
+
 int main(int argc,char **argv)
 {
     CHECK(sizeof(u8)==1 && sizeof(u16)==2 && sizeof(u32)==4);
@@ -529,6 +555,7 @@ int main(int argc,char **argv)
         else if(!strcmp(argv[1],"analog_status"))analogue_status_tests();
         else if(!strcmp(argv[1],"menu_arrows"))menu_arrow_tests();
         else if(!strcmp(argv[1],"analog_menu_order"))analogue_menu_order_tests();
+        else if(!strcmp(argv[1],"transactions"))transaction_key_tests();
         else if(!strcmp(argv[1],"prime_live"))prime_live_tests();
         else if(!strcmp(argv[1],"stop_live"))stop_live_tests();
         else if(!strcmp(argv[1],"priming_arrows"))preset_priming_arrow_tests();
@@ -542,8 +569,8 @@ int main(int argc,char **argv)
         app_wake_tests();
         analogue_status_tests();
         menu_arrow_tests();analogue_menu_order_tests();prime_live_tests();
-        stop_live_tests();preset_priming_arrow_tests();
+        stop_live_tests();preset_priming_arrow_tests();transaction_key_tests();
     }
-    printf("PASS: preferred-v2 UI %u key-path cases, %u assertions\n",cases,checks);
+    printf("PASS: BEN5 transactional UI %u key-path cases, %u assertions\n",cases,checks);
     return 0;
 }

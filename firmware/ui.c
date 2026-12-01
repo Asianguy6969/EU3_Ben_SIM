@@ -1,18 +1,19 @@
 #include "include/eu3.h"
 
-/* Preferred r3.04-v2 menu transitions: mode is a draft until final SET at
- * the root (native3F5B); input arrows act immediately (7864/786C).
- * Glyphs/clock/key layout retain the previously checked panel behavior.
- */
+/* Local setup uses per-editor drafts: only the final OK applies an edit.
+ * Red OFF stops demand and cancels the editor; SET is inactive in setup.
+ * Glyphs/clock/key layout retain the previously checked panel behavior. */
 enum { STATUS, ROOT, PRIME_TARGET, PRIME_TIME, TIMER_PICK, TIMER_ENABLE,
        TIMER_TARGET, ON_HOUR, ON_MINUTE, OFF_HOUR, OFF_MINUTE,
        CLOCK_HOUR, CLOCK_MINUTE, STOP_KIND, CONTROL_MODE, CONTROL_INPUT };
 static u8 screen, root_item, timer_item, stable, candidate, debounce;
 static u8 segments[4], pairing, clock_show, value_show, blink, clock_colon, auto_show;
 static u16 held[8], pair_held, edit, time_edit, inactivity, pairing_seconds, set_started;
-static u8 set_long, reset_done, pair_done, clock_blocked;
+static u8 set_long, set_from_status, reset_done, pair_done, clock_blocked;
 static u8 schedule_mode, schedule_id, schedule_editing;
-static u8 menu_mode, menu_editing;
+static u8 menu_mode, draft_mode, draft_input, draft_minutes, draft_mask;
+static u16 draft_target;
+static Schedule draft_schedule;
 /* Nonblocking boot/reset acknowledgement: original reset counter0391=250
  * four-ms ticks, then startup version counter01C5=375 ticks. The old
  * firmware rebooted between these; the rewrite keeps UART/control services
@@ -66,35 +67,66 @@ static void factory_begin(u16 now)
     application.pairing_request=0;
     application.ui_exit_request=application.ui_wake_request=0;
     screen=STATUS; root_item=timer_item=0;
-    schedule_editing=menu_editing=0; menu_mode=settings.mode;
+    schedule_editing=draft_mask=set_from_status=0; menu_mode=settings.mode;
     pairing=clock_show=value_show=auto_show=0;
     pair_held=pairing_seconds=inactivity=0;
     clock_blocked=1; set_long=reset_done=1;
     reset_started=now; reset_phase=1;
     application.factory_request=1; /* Consumed once by main; no ledger refill. */
 }
-static void schedule_changed(void)
+static void draft_changed(void)
+{
+    /* Never expose a draft to control, Tuya or the EEPROM snapshot. */
+    switch(screen) {
+    case PRIME_TARGET: draft_target=edit; draft_mask|=1; break;
+    case PRIME_TIME: draft_minutes=(u8)edit; draft_mask|=2; break;
+    case TIMER_ENABLE: draft_schedule.enabled=(u8)edit; draft_mask|=1; break;
+    case TIMER_TARGET: draft_schedule.target=edit; draft_mask|=2; break;
+    case ON_HOUR: draft_schedule.start=edit*60+draft_schedule.start%60; draft_mask|=4; break;
+    case ON_MINUTE: draft_schedule.start=(draft_schedule.start/60)*60+edit; draft_mask|=8; break;
+    case OFF_HOUR: draft_schedule.end=edit*60+draft_schedule.end%60; draft_mask|=16; break;
+    case OFF_MINUTE: draft_schedule.end=(draft_schedule.end/60)*60+edit; draft_mask|=32; break;
+    case CONTROL_MODE: menu_mode=(u8)edit; draft_mask|=1; break;
+    case CONTROL_INPUT: draft_input=(u8)edit; draft_mask|=2; break;
+    case STOP_KIND: draft_mask|=1; break;
+    }
+}
+static void editor_root(void)
+{
+    screen=ROOT; schedule_editing=draft_mask=0;
+}
+static void commit_editor(void)
 {
     Schedule *s;
-    if(!schedule_editing) return;
-    s=&settings.schedule[schedule_mode][schedule_id];
-    /* Native3607..3A03 writes the displayed field immediately. The separate
-       setup hold at0182.1 freezes interval selection, not these settings. */
+    /* Merge only edited fields: unrelated app changes must survive OK.
+       A cancelled editor never copies old settings back over live state. */
     switch(screen) {
-    case TIMER_ENABLE: s->enabled=(u8)edit; break;
-    case TIMER_TARGET: s->target=edit; break;
-    case ON_HOUR: s->start=edit*60+s->start%60; break;
-    case ON_MINUTE: s->start=(s->start/60)*60+edit; break;
-    case OFF_HOUR: s->end=edit*60+s->end%60; break;
-    case OFF_MINUTE: s->end=(s->end/60)*60+edit; break;
-    default: return;
+    case PRIME_TIME:
+        if(draft_mask&1) settings.prime_target[draft_mode]=draft_target;
+        if(draft_mask&2) settings.prime_minutes[0]=settings.prime_minutes[1]=draft_minutes;
+        break;
+    case OFF_MINUTE:
+        s=&settings.schedule[schedule_mode][schedule_id];
+        if(draft_mask&1) s->enabled=draft_schedule.enabled;
+        if(draft_mask&2) s->target=draft_schedule.target;
+        if(draft_mask&4) s->start=(draft_schedule.start/60)*60+s->start%60;
+        if(draft_mask&8) s->start=(s->start/60)*60+draft_schedule.start%60;
+        if(draft_mask&16) s->end=(draft_schedule.end/60)*60+s->end%60;
+        if(draft_mask&32) s->end=(s->end/60)*60+draft_schedule.end%60;
+        break;
+    case STOP_KIND: if(draft_mask) settings.stop_contact=(u8)edit; break;
+    case CONTROL_INPUT:
+        if(draft_mask&2) app_set_input(draft_input);
+        if(draft_mask&1) app_set_local_mode(menu_mode);
+        break;
     }
-    app_evaluate();
+    if(draft_mask) { application.settings_dirty=1; app_evaluate(); }
+    editor_root();
 }
 static void adjust(int delta)
 {
-    u16 lo=0, hi=0, step=1;
-    u8 mode=screen==TIMER_TARGET && schedule_editing ? schedule_mode:settings.mode;
+    u16 lo=0, hi=0, step=1, previous=edit;
+    u8 mode=screen==TIMER_TARGET && schedule_editing ? schedule_mode:draft_mode;
     switch(screen) {
     case ROOT:
         /* Native physical UP(6)->3B20, DOWN(4)->3A04. Analogue control
@@ -102,12 +134,12 @@ static void adjust(int delta)
         root_item=(root_item+5+delta)%5;
         if(settings.input>=INPUT_VOLTAGE && root_item==1) root_item+=delta;
         return;
-    case TIMER_PICK: timer_item=(timer_item+3+delta)%3; return;
+    case TIMER_PICK: timer_item=(timer_item+3-delta)%3; return;
     case PRIME_TARGET: case TIMER_TARGET:
         lo=mode ? 1000:5; hi=mode ? 2850:100; step=mode ? 50:1; break;
     case PRIME_TIME: hi=10; break;
     case TIMER_ENABLE:
-        edit=delta>0; schedule_changed(); return; /* UP=On, DOWN=Off. */
+        edit=delta>0; if(edit!=previous) draft_changed(); return; /* UP=On, DOWN=Off. */
     case CONTROL_MODE: hi=1; break;
     case ON_HOUR: case OFF_HOUR: case CLOCK_HOUR: hi=23; break;
     case ON_MINUTE: case OFF_MINUTE: case CLOCK_MINUTE: hi=59; break;
@@ -131,72 +163,66 @@ static void adjust(int delta)
     if(screen==PRIME_TARGET || screen==TIMER_TARGET || screen==PRIME_TIME) {
         if(delta>0) edit=clamp16(edit+step,lo,hi);
         else edit=edit<lo+step ? lo:edit-step;
-        /* Native3AC8/3BE1 and3AD4/3BED update live Pri settings. Both
-           OK and SET retain them; only mode selection uses a draft. */
-        if(screen==PRIME_TARGET) settings.prime_target[mode]=edit;
-        if(screen==PRIME_TIME) settings.prime_minutes[0]=settings.prime_minutes[1]=(u8)edit;
-        if(screen==PRIME_TARGET || screen==PRIME_TIME) app_evaluate();
-        schedule_changed();
+        if(edit!=previous) draft_changed();
         return;
     }
     if(delta>0) edit=edit>=hi ? lo:clamp16(edit+step,lo,hi);
     else edit=edit<=lo ? hi:(edit<lo+step ? lo:edit-step);
-    if(screen==CONTROL_MODE) menu_mode=(u8)edit;
-    if(screen==CONTROL_INPUT) app_set_input((u8)edit);
-    if(screen==STOP_KIND) settings.stop_contact=(u8)edit; /* Native3A34/3B50. */
-    schedule_changed();
+    if(edit!=previous) draft_changed();
 }
 static void ok(void)
 {
     switch(screen) {
     case STATUS: break; /* Clock follows the held OK key, not a timed overlay. */
     case ROOT:
+        draft_mask=0; draft_mode=settings.mode;
         switch(root_item) {
-        case 0: begin(PRIME_TARGET,settings.prime_target[settings.mode]); break;
+        case 0:
+            draft_target=settings.prime_target[draft_mode];
+            draft_minutes=settings.prime_minutes[draft_mode];
+            begin(PRIME_TARGET,draft_target); break;
         case 1: screen=TIMER_PICK; timer_item=0; schedule_editing=0; return;
         case 2: time_edit=application.minute; begin(CLOCK_HOUR,time_edit/60); break;
         case 3: begin(STOP_KIND,settings.stop_contact); break;
-        case 4: begin(CONTROL_MODE,menu_mode); return;
+        case 4:
+            menu_mode=settings.mode; draft_input=settings.input;
+            begin(CONTROL_MODE,menu_mode); return;
         }
         break;
     case PRIME_TARGET:
-        settings.prime_target[settings.mode]=edit;
-        begin(PRIME_TIME,settings.prime_minutes[settings.mode]); break;
-    case PRIME_TIME:
-        /* Native DP111/119 and the local editor share RAM0284/0285. */
-        settings.prime_minutes[0]=settings.prime_minutes[1]=(u8)edit;
-        screen=ROOT; break;
+        begin(PRIME_TIME,draft_minutes); return;
+    case PRIME_TIME: commit_editor(); return;
     case TIMER_PICK:
         schedule_mode=settings.mode; schedule_id=timer_item;
-        schedule_editing=1;
-        begin(TIMER_ENABLE,settings.schedule[schedule_mode][schedule_id].enabled); return;
+        schedule_editing=1; draft_mask=0;
+        draft_schedule.enabled=settings.schedule[schedule_mode][schedule_id].enabled;
+        draft_schedule.target=settings.schedule[schedule_mode][schedule_id].target;
+        draft_schedule.start=settings.schedule[schedule_mode][schedule_id].start;
+        draft_schedule.end=settings.schedule[schedule_mode][schedule_id].end;
+        begin(TIMER_ENABLE,draft_schedule.enabled); return;
     case TIMER_ENABLE:
-        begin(TIMER_TARGET,settings.schedule[schedule_mode][schedule_id].target); return;
+        begin(TIMER_TARGET,draft_schedule.target); return;
     case TIMER_TARGET:
-        time_edit=settings.schedule[schedule_mode][schedule_id].start;
+        time_edit=draft_schedule.start;
         begin(ON_HOUR,time_edit/60); return;
     case ON_HOUR:
-        time_edit=settings.schedule[schedule_mode][schedule_id].start;
+        time_edit=draft_schedule.start;
         begin(ON_MINUTE,time_edit%60); return;
     case ON_MINUTE:
-        time_edit=settings.schedule[schedule_mode][schedule_id].end;
+        time_edit=draft_schedule.end;
         begin(OFF_HOUR,time_edit/60); return;
     case OFF_HOUR:
-        time_edit=settings.schedule[schedule_mode][schedule_id].end;
+        time_edit=draft_schedule.end;
         begin(OFF_MINUTE,time_edit%60); return;
-    case OFF_MINUTE:
-        schedule_editing=0;
-        screen=TIMER_PICK; return;
+    case OFF_MINUTE: commit_editor(); return;
     case CLOCK_HOUR: time_edit=edit*60+time_edit%60; begin(CLOCK_MINUTE,time_edit%60); break;
     case CLOCK_MINUTE:
-        dp_set(123,DP_VALUE,(time_edit/60)*60+edit); screen=ROOT; break;
-    case STOP_KIND: settings.stop_contact=(u8)edit; screen=ROOT; break;
+        dp_set(123,DP_VALUE,(time_edit/60)*60+edit); editor_root(); return;
+    case STOP_KIND: commit_editor(); return;
     case CONTROL_MODE:
-        menu_mode=(u8)edit; begin(CONTROL_INPUT,settings.input); return;
-    case CONTROL_INPUT: screen=ROOT; return;
+        begin(CONTROL_INPUT,draft_input); return;
+    case CONTROL_INPUT: commit_editor(); return;
     }
-    if(screen!=STATUS) application.settings_dirty=1;
-    app_evaluate();
 }
 static void pressed(u8 k)
 {
@@ -205,10 +231,9 @@ static void pressed(u8 k)
         pairing=0; auto_show=value_show=clock_show=0; clock_blocked=1;
         pairing_seconds=0; application.pairing_request=0;
         application.paused=0; app_stop(1);
-        /* Preferred7802/7780 clears analogue demand but retains EB>2 menu
-           state. Keep the unfinished local edits visible as well. */
-        if(settings.input>=INPUT_VOLTAGE && screen!=STATUS) return;
-        app_set_menu_hold(0); schedule_editing=menu_editing=0; screen=STATUS; return;
+        set_long=1; set_from_status=0;
+        if(screen!=STATUS && screen!=ROOT) { editor_root(); return; }
+        app_set_menu_hold(0); schedule_editing=draft_mask=0; screen=STATUS; return;
     }
     if(k==KEY_SET) return; /* Resolve short/long press without selecting Auto first. */
     if(k==KEY_OK) { ok(); return; }
@@ -217,7 +242,7 @@ static void pressed(u8 k)
     if(k>=KEY_1 && k<=KEY_3) {
         if(settings.input>=INPUT_VOLTAGE && k!=KEY_1) return;
         screen=STATUS; auto_show=value_show=schedule_editing=0;
-        menu_editing=0; app_set_menu_hold(0);
+        draft_mask=set_from_status=0; set_long=1; app_set_menu_hold(0);
         /* A physical preset always leaves Auto. In analogue mode the
            application maps preset1 to permission/resume, as before. */
         app_select(k);
@@ -326,10 +351,10 @@ void ui_init(void)
 {
     u8 i;
     screen=STATUS; root_item=timer_item=stable=candidate=debounce=0;
-    pairing=clock_show=value_show=set_long=reset_done=pair_done=0;
+    pairing=clock_show=value_show=set_long=set_from_status=reset_done=pair_done=0;
     auto_show=clock_colon=clock_blocked=0;
     schedule_mode=schedule_id=schedule_editing=0;
-    menu_mode=settings.mode; menu_editing=0;
+    menu_mode=settings.mode; draft_mask=0;
     reset_phase=0; reset_started=0;
     app_set_menu_hold(0);
     application.ui_wake_request=0;
@@ -361,60 +386,48 @@ void ui_tick20(u8 keys)
         /* Native changed APP-mode path7F04 closes EB and saved menu EB.
            An unchanged DP102 deliberately leaves the local draft alone. */
         application.ui_exit_request=0;
-        screen=STATUS; schedule_editing=menu_editing=0;
+        screen=STATUS; schedule_editing=draft_mask=set_from_status=0;
         auto_show=value_show=clock_show=0; clock_blocked=1;
         set_long=1; /* A held/released SET cannot commit the discarded draft. */
         app_set_menu_hold(0);
     }
     /* Record each raw rising edge. A release/bounce restarts the continuous
        hold; a stable press is still required before either action can fire. */
-    if((keys&(1<<KEY_SET)) && !(candidate&(1<<KEY_SET))) set_started=now;
+    if((keys&(1<<KEY_SET)) && !(candidate&(1<<KEY_SET))) {
+        set_started=now; set_from_status=screen==STATUS;
+    }
     if(candidate!=keys) { candidate=keys; debounce=0; }
     else if(debounce<3) ++debounce;
     old=stable;
     if(debounce==3) stable=candidate;
     for(k=0;k<8;++k) {
         mask=(u8)(1<<k);
+        /* Red remains the stop/cancel action even with another key held. */
+        if(k!=KEY_STOP && (keys&(1<<KEY_STOP))) { held[k]=0; continue; }
         if(stable&mask) {
             if(!(old&mask)) {
                 held[k]=0;
                 if(k==KEY_SET) { set_long=0; reset_done=0; }
-                if(!(stable&(1<<KEY_DOWN)) || !(stable&(1<<KEY_UP))) pressed(k);
+                if(k==KEY_STOP || !(stable&(1<<KEY_DOWN)) || !(stable&(1<<KEY_UP))) pressed(k);
             }
             if(held[k]<1000) ++held[k];
-            if(k==KEY_SET && (keys&mask) && !set_long && (u16)(now-set_started)>=750) {
+            if(k==KEY_SET && set_from_status && (keys&mask) && !set_long && (u16)(now-set_started)>=750) {
                 screen=ROOT; root_item=0; set_long=1; inactivity=0; schedule_editing=0;
-                menu_mode=settings.mode; menu_editing=1;
+                menu_mode=settings.mode; draft_mask=0;
                 app_set_menu_hold(1);
             }
-            if(k==KEY_SET && (keys&mask) && (u16)(now-set_started)>=2500 && !reset_done) {
+            if(k==KEY_SET && set_from_status && (keys&mask) && (u16)(now-set_started)>=2500 && !reset_done) {
                 factory_begin(now); paint(); return;
             }
             if(k==KEY_STOP && held[k]==150) app_stop(1);
             if((k==KEY_UP || k==KEY_DOWN) && held[k]>25 && held[k]%5==0 &&
                 !(stable==(u8)((1<<KEY_DOWN)|(1<<KEY_UP)))) adjust(k==KEY_UP ? 1:-1);
         } else if(old&mask) {
-            if(k==KEY_SET && !set_long) {
-                if(screen==CONTROL_MODE) {
-                    /* Native3F55: SET, like OK, advances mode to input. */
-                    menu_mode=(u8)edit; begin(CONTROL_INPUT,settings.input);
-                } else if(screen>=TIMER_ENABLE && screen<=OFF_MINUTE) {
-                    /* Native3EF2 has no EB8 transition: SET within the
-                       schedule fields does not cancel or leave the editor. */
-                } else if(screen!=STATUS) {
-                    schedule_editing=0;
-                    if(screen==ROOT) {
-                        if(menu_editing) app_set_local_mode(menu_mode);
-                        app_set_menu_hold(0); menu_editing=0; screen=STATUS;
-                    } else {
-                        if(screen==TIMER_PICK || screen==PRIME_TARGET ||
-                           screen==PRIME_TIME || screen==STOP_KIND)
-                            application.settings_dirty=1;
-                        screen=ROOT;
-                    }
-                } else if(held[k] && settings.input<INPUT_VOLTAGE) {
+            if(k==KEY_SET) {
+                if(set_from_status && !set_long && screen==STATUS && held[k] && settings.input<INPUT_VOLTAGE) {
                     app_select(SELECT_AUTO); value_show=0; auto_show=1;
                 }
+                set_from_status=0;
             }
             held[k]=0;
         }
@@ -424,10 +437,10 @@ void ui_tick20(u8 keys)
     if(!(keys&(1<<KEY_OK))) clock_blocked=0;
     clock_show=!clock_blocked && screen==STATUS && (stable&keys&(1<<KEY_OK));
     if(clock_show) inactivity=0;
-    if((stable&0xc0)==0xc0 && screen==STATUS) {
+    if((stable&0xc0)==0xc0 && !(keys&(1<<KEY_STOP)) && screen==STATUS) {
         if(pair_held<250) ++pair_held;
         if(pair_held==250 && !pair_done) {
-            pairing=1; pairing_seconds=170; pair_done=1; application.pairing_request=1;
+            pairing=1; pairing_seconds=180; pair_done=1; application.pairing_request=1;
         }
     } else { pair_held=0; pair_done=0; }
     blink=(now/125)&1;

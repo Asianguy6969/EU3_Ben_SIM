@@ -1,23 +1,32 @@
 flowchart TD
     NORMAL["Normal status"] -->|"Hold SET 3 seconds"| ROOT["Setup root: Pri / SCHE / Cloc / StoP / Cont"]
-    ROOT -->|"Select Pri, OK"| PT["Priming target<br/>Power 5-100% or Speed 1000-2850 RPM"]
-    PT -->|"OK"| PM["Priming duration 00-10 minutes<br/>Two middle digits"]
-    PM -->|"OK"| ROOT
-    ROOT -->|"Select SCHE, OK<br/>Off/digital sources only"| S["Select S1 / S2 / S3"]
-    S -->|"OK"| EN["On / Off"]
-    EN -->|"OK"| ST["Schedule target"]
+    ROOT -->|"Select Pri, OK"| PT["Draft priming target<br/>Power 5-100% / Speed 1000-2850 RPM"]
+    PT -->|"OK: next field"| PM["Draft duration 00-10 minutes"]
+    PM -->|"OK: save Pri"| ROOT
+    ROOT -->|"Select SCHE, OK<br/>Off/digital sources only"| S1["S1"]
+    S1 -->|"DOWN"| S2["S2"]
+    S2 -->|"DOWN"| S3["S3"]
+    S3 -->|"DOWN"| S1
+    S1 -->|"UP"| S3
+    S3 -->|"UP"| S2
+    S2 -->|"UP"| S1
+    S1 -->|"OK"| EN["Draft On / Off"]
+    S2 -->|"OK"| EN
+    S3 -->|"OK"| EN
+    EN -->|"OK"| ST["Draft schedule target"]
     ST -->|"OK"| OH["ON hour"]
     OH -->|"OK"| OM["ON minute"]
     OM -->|"OK"| FH["OFF hour"]
     FH -->|"OK"| FM["OFF minute"]
-    FM -->|"OK"| S
-    S -->|"SET"| ROOT
-    ROOT -->|"Select Cloc, OK"| CH["Clock hour"]
-    CH -->|"OK"| CM["Clock minute"]
-    CM -->|"OK"| ROOT
-    ROOT -->|"Select StoP, OK"| STOP["CL / OP / NOT"]
-    STOP -->|"OK or SET"| ROOT
-    ROOT -->|"Select Cont, OK"| MODE["n = Speed / P = Power<br/>Pending local mode"]
-    MODE -->|"OK or SET"| INPUT["OFF / din / 0-10 / 4-20<br/>Input changes apply immediately"]
-    INPUT -->|"OK or SET"| ROOT
-    ROOT -->|"Final SET: apply local mode and reevaluate Auto"| NORMAL
+    FM -->|"OK: save complete schedule"| ROOT
+    ROOT -->|"Select Cloc, OK"| CH["Draft clock hour"]
+    CH -->|"OK"| CM["Draft clock minute"]
+    CM -->|"OK: save clock"| ROOT
+    ROOT -->|"Select StoP, OK"| STOP["Draft CL / OP / NOT"]
+    STOP -->|"OK: save stop-contact setting"| ROOT
+    ROOT -->|"Select Cont, OK"| MODE["Draft n = Speed / P = Power"]
+    MODE -->|"OK"| INPUT["Draft OFF / din / 0-10 / 4-20"]
+    INPUT -->|"OK: save mode and input"| ROOT
+    CANCEL["Red OFF from any editor or schedule selector<br/>Discard unfinished draft; stop pump"] --> ROOT
+    ROOT -->|"Red OFF: stop pump and leave setup"| NORMAL
+    SET["New SET press inside setup: no action<br/>Final OK saves only the open editor"]
