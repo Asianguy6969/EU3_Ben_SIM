@@ -1,0 +1,16 @@
+flowchart LR
+    K["Eight buttons and four-digit display"] <--> UI["Panel and menus<br/>ui.c / board_ht66f2370.c"]
+    DI["Digital contacts"] --> APP["Control state and settings<br/>application.c / settings.c"]
+    AI["0-10 V / 4-20 mA"] --> ADC["ADC and filtering<br/>adc_filter.c"]
+    ADC --> APP
+    UI <--> APP
+    RTC["RTC<br/>rtc.c"] <--> APP
+    EE["EEPROM journals<br/>storage.c"] <--> APP
+    APP <--> MOTOR["Motor protocol<br/>motor.c"]
+    MOTOR <-->|"UART1: 2400 baud, 8N1"| DRIVE["Existing motor-driver board"]
+    DRIVE <--> PUMP["Motor and pump"]
+    APP <--> TUYA["DP commands, state replies and report budget<br/>tuya.c"]
+    TUYA -->|"Validated connection status: exit AP"| UI
+    TUYA <-->|"UART2: 9600 baud, 8N1"| WBR["WBR3 Wi-Fi module"]
+    WBR <--> CLOUD["Tuya Cloud"]
+    CLOUD <--> PHONE["Smart Life"]

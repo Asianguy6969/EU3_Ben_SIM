@@ -1,0 +1,196 @@
+{
+  "passed": true,
+  "hardware_tested": false,
+  "all_recorded_sources_match": true,
+  "scope": "Final native MTP EEPROM write trigger, interrupt and pointer state preservation. Instruction timing follows Holtek documentation; actual EEPROM retention and Tuya reporting require board testing.",
+  "mtp_sha256": "b713ea439afc40c4633d35ab268fe6d644a496d683ec52d1dde18a5d1e1a8a89",
+  "map_sha256": "fe8c7fa480851f5236e08ea417146e1dfc1510e1f3f538916ac54682a74a832b",
+  "native_build_report_sha256": "3631045df044fe52b13d8328e0f62cb7822cea9007b6a8f2bc0507dcc64c1513",
+  "source_sha256": {
+    "adc_filter.c": "d41ecf7d4ff641745399510baaf02711546163b8c8a761f7b978f573b12bc8ba",
+    "application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
+    "board_ht66f2370.c": "530d32fb30a8a493fd45eee3023da6682607a7a5639b402d938e294360a1dd1d",
+    "main.c": "896532c0e55e630cc0db4ac75d99acc9a338610f2cc054c625ff6c10a81e93d2",
+    "motor.c": "149a805a478721a0886a08211b12680f2e0da086ca143cd192f3c99755664d68",
+    "rtc.c": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
+    "settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
+    "storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
+    "tuya.c": "3229bbe8997d2bc0fba9ca718b1cdbc03358c24cb6cd38a64a43f859b9dd07b5",
+    "ui.c": "7c7b8a80a43366511bcf1477b5f9a9d6ae750347bae22270a8b0fbeb871c6544",
+    "include\\adc_filter.h": "a9db8b8d85ea03f68e880158a1aaca373936e0eb0c47dd289cf95ca67a922545",
+    "include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
+    "include\\reporting.h": "960e442e7e6e65e14ff3e5890cb8818e9641b5877436c76a48d1ff5f471eda04",
+    "startup0_l.asm": "b89c0d195d08521a698970b27f5966dc3ffe67f680ad260e3e4132383398865e",
+    "EU3_C.pjtx": "69b8aa681f36c3adfe3ceef6748e77bc66cf6438d32e34df114f739843b4665d",
+    "EU3_C.opt": "ded125093f47600d840f81ed37598d072ebcf0867c0382ce905a28b67ff67270"
+  },
+  "tool_sha256": {
+    "tools\\audit_eu3_eeprom.py": "ed860a05b15e2676deeaa375c333a5a9d158bab9010ba32b1dcac1aed693a10b",
+    "tools\\audit_eu3_controls.py": "7d9d4857cc3da02c54e96669cd1b1f911a851e13988032c79d98658f8323701a",
+    "tools\\ht8_disasm.py": "c3456ea9309376baaa0afe2513c0aa8427ee7b9dad31652c836e1361ad7c6578",
+    "tools\\mtp_extract.py": "5cef639ef8d9f1193e23abb84e724e0710ab3e54bbc98741e40467fb3de66eb4"
+  },
+  "decoder_vendor_inputs": {
+    "tools\\vendor\\ide\\app\\MCU\\HT66F2370.fmt": "4ebf9dd9fdedc8b41c32fbcdd469b6d4038a5587c6228202e02f7bda3d03daf3",
+    "tools\\vendor\\ide\\app\\INCLUDE\\HT66F2370.inc": "c12c465d8a6be4f1f44fb7963c6273f716dd333d4b0dafdf7a9fee6bce07d4d2"
+  },
+  "write_sequence": {
+    "function_words": [
+      "045C",
+      "04B1"
+    ],
+    "critical_section": [
+      {
+        "address": 1138,
+        "text": "MOV A, [010H]",
+        "length": 1
+      },
+      {
+        "address": 1139,
+        "text": "AND A, 01H",
+        "length": 1
+      },
+      {
+        "address": 1140,
+        "text": "MOV [080H], A",
+        "length": 1
+      },
+      {
+        "address": 1141,
+        "text": "CLR [010H].0",
+        "length": 1
+      },
+      {
+        "address": 1142,
+        "text": "MOV A, [03H]",
+        "length": 1
+      },
+      {
+        "address": 1143,
+        "text": "MOV [082H], A",
+        "length": 1
+      },
+      {
+        "address": 1144,
+        "text": "MOV A, [04H]",
+        "length": 1
+      },
+      {
+        "address": 1145,
+        "text": "MOV [081H], A",
+        "length": 1
+      },
+      {
+        "address": 1146,
+        "text": "MOV A, 040H",
+        "length": 1
+      },
+      {
+        "address": 1147,
+        "text": "MOV [03H], A",
+        "length": 1
+      },
+      {
+        "address": 1148,
+        "text": "MOV A, 01H",
+        "length": 1
+      },
+      {
+        "address": 1149,
+        "text": "MOV [04H], A",
+        "length": 1
+      },
+      {
+        "address": 1150,
+        "text": "SET [02H].3",
+        "length": 1
+      },
+      {
+        "address": 1151,
+        "text": "SET [02H].2",
+        "length": 1
+      },
+      {
+        "address": 1152,
+        "text": "MOV A, [082H]",
+        "length": 1
+      },
+      {
+        "address": 1153,
+        "text": "MOV [03H], A",
+        "length": 1
+      },
+      {
+        "address": 1154,
+        "text": "MOV A, [081H]",
+        "length": 1
+      },
+      {
+        "address": 1155,
+        "text": "MOV [04H], A",
+        "length": 1
+      },
+      {
+        "address": 1156,
+        "text": "CLR [010H].0",
+        "length": 1
+      },
+      {
+        "address": 1157,
+        "text": "MOV A, [080H]",
+        "length": 1
+      },
+      {
+        "address": 1158,
+        "text": "ORM A, [010H]",
+        "length": 1
+      }
+    ],
+    "write_trigger_words": [
+      "3182",
+      "3102"
+    ],
+    "write_trigger_cycles": 2,
+    "indirect_address": "0140",
+    "concrete_state_cases": 131840,
+    "all_mp1_values_both_emi_states_restored": true,
+    "all_intc0_values_restored": true,
+    "interrupts_disabled_for_entire_trigger": true,
+    "no_call_or_branch_in_critical_section": true,
+    "acc_unchanged_by_inline_asm_pair": true,
+    "helper_inlined_no_added_hardware_stack_level": true
+  },
+  "negative_control": {
+    "version": "1.0.2",
+    "mtp_sha256": "14818d56bf2c8ab33388db3a74c440cd9ec3f8b4349fce7181ec9d1b8474fdee",
+    "map_sha256": "f62482988f285083e64cd94da444e54cedbb51f4c2dd517c3331f0cde3d60ded",
+    "expected_failure": true,
+    "rejected": true,
+    "reason": "Expected exactly one single-cycle SET IAR1.3 (WREN)",
+    "defective_instructions": [
+      {
+        "address": 813,
+        "text": "LSET WREN",
+        "length": 2
+      },
+      {
+        "address": 815,
+        "text": "LSET WR",
+        "length": 2
+      }
+    ],
+    "minimum_trigger_cycles": 4
+  },
+  "references": [
+    {
+      "url": "https://www.holtek.com/webapi/116745/an0535env110.pdf",
+      "section": "True EEPROM Operation Considerations, page2",
+      "finding": "WREN then WR must complete within two consecutive instruction cycles; LSET cannot be used. Disable EMI before WREN and restore after WR. Use indirect EEC access."
+    },
+    {
+      "url": "https://www.holtek.com/webapi/106680/Holtek_C_Compiler_V3_FAQ%281252%29.pdf",
+      "section": "5.5",
+      "finding": "Use inline assembly for strict EEPROM timing requirements."
+    }
+  ]
+}

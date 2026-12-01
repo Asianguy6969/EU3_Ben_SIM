@@ -1,0 +1,56 @@
+{
+  "exit": 0,
+  "start": 1795747608.8262458,
+  "hardware_programming": false,
+  "ide": "C:\\Program Files\\Holtek MCU Development Tools\\HT-IDE3000V8.x\\BIN\\HT-IDE3000.EXE",
+  "source_sha256": {
+    "adc_filter.c": "d41ecf7d4ff641745399510baaf02711546163b8c8a761f7b978f573b12bc8ba",
+    "application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
+    "board_ht66f2370.c": "530d32fb30a8a493fd45eee3023da6682607a7a5639b402d938e294360a1dd1d",
+    "main.c": "896532c0e55e630cc0db4ac75d99acc9a338610f2cc054c625ff6c10a81e93d2",
+    "motor.c": "149a805a478721a0886a08211b12680f2e0da086ca143cd192f3c99755664d68",
+    "rtc.c": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
+    "settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
+    "storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
+    "tuya.c": "3229bbe8997d2bc0fba9ca718b1cdbc03358c24cb6cd38a64a43f859b9dd07b5",
+    "ui.c": "7c7b8a80a43366511bcf1477b5f9a9d6ae750347bae22270a8b0fbeb871c6544",
+    "include\\adc_filter.h": "a9db8b8d85ea03f68e880158a1aaca373936e0eb0c47dd289cf95ca67a922545",
+    "include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
+    "include\\reporting.h": "960e442e7e6e65e14ff3e5890cb8818e9641b5877436c76a48d1ff5f471eda04",
+    "startup0_l.asm": "b89c0d195d08521a698970b27f5966dc3ffe67f680ad260e3e4132383398865e",
+    "EU3_C.pjtx": "69b8aa681f36c3adfe3ceef6748e77bc66cf6438d32e34df114f739843b4665d",
+    "EU3_C.opt": "ded125093f47600d840f81ed37598d072ebcf0867c0382ce905a28b67ff67270"
+  },
+  "outputs": {
+    "MTP": {
+      "bytes": 66233,
+      "fresh": true,
+      "sha256": "b713ea439afc40c4633d35ab268fe6d644a496d683ec52d1dde18a5d1e1a8a89"
+    },
+    "MAP": {
+      "bytes": 134340,
+      "fresh": true,
+      "sha256": "f47b73aa995b6cf3faa6346a419dd2d2b58f7b13821060053f7a2a72de14bc15"
+    },
+    "TSK": {
+      "bytes": 65584,
+      "fresh": true,
+      "sha256": "ceae8bd32620b92ffda4d8adb4e52e9b066067c3277d8689aaf54908ac4c2ed9"
+    },
+    "MEM": {
+      "bytes": 514,
+      "fresh": true,
+      "sha256": "381073caa65cf859c1812467625861776a8b6f9666f9d2ae786d63ca7ec9a726"
+    },
+    "list": {
+      "bytes": 1264292,
+      "fresh": true,
+      "sha256": "ea55ddacd0dc9a5d66d9c0d7087a5455bb067ae5ad2c0ae4307c1108d94af7b2"
+    }
+  },
+  "stdout": "Syntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nError: expect '{'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\nSyntax Error: unexpect '}'\r\n",
+  "stderr": "",
+  "zero_link_errors": true,
+  "zero_link_warnings": true,
+  "sources_unchanged": true
+}

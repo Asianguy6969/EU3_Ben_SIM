@@ -1,0 +1,28 @@
+EU3 BEN4 / Tuya 4.0.0 reporting policy, 26 November 2026
+
+Authoritative current rules, thresholds, platform settings and checks:
+docs/REPORTING_BEN4.md
+
+Change-driven measurements: I max(0.10 A,10%); U max(2 V,2%);
+P1 max(5 W,10%); RPM max(50,3%); P.lvl 5 percentage points.
+Compare against last successfully transmitted value. Early reports are
+eligible without preceding controls, at least 5 seconds apart per DP,
+using a shared 30-credit pool refilling one every 180 seconds. Stable
+measurements recover at 300 seconds. Confirmed run/stop transitions
+bypass tolerance for I/W/RPM/P.lvl, but retain pacing and budget.
+A later zero sample while stopped or nonzero sample while running can
+settle the state after separately arriving motor frames.
+
+Energy accumulates all consumption locally, uploads whole Wh normally
+every 600 seconds plus one eligible stop flush. No fast energy bursts.
+Clock request occurs once per boot; no periodic clock upload.
+
+Every attempted DP is charged against the persistent 3200/day MCU cap,
+including failures and queries. Background cannot use the last 1000
+credits reserved for control/state/fault feedback. The actual Tuya
+billed total <=3500/day still requires a full board/cloud test.
+
+Startup/factory indication: rE5. then bEn4. Ordinary startup retains
+settings; only the 10-second SET hold invokes factory reset.
+
+Historical 3.14 rules remain in docs/REPORTING_3_14.md.

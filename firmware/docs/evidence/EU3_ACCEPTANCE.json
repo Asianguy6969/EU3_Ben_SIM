@@ -1,0 +1,202 @@
+{
+  "purpose": "Acceptance contract for an editable C replacement of the selected working MTP. A successful build or a subset of comparisons is not full behavioral equivalence.",
+  "created_date": "2026-11-24",
+  "assessed_release": "1.1.3",
+  "reference": {
+    "path": "evidence/preferred-v2/EU3_r3.04_EXPERIMENTAL_v2_ANALOG_PRIMING.MTP",
+    "sha256": "0ef5aa4b30991dd451a2cf1b2da980f14eb765b6ff5cfaf1f1c5393f3d6c20c8",
+    "authority": "User-selected working behavior reference; manuals and earlier rewrite tests are supporting evidence, not substitutes for its behavior."
+  },
+  "authorized_behavior_change": {
+    "purpose": "Reduce Tuya DP traffic to fit the stated daily limit.",
+    "allowed": [
+      "Suppress unchanged normal reports",
+      "Reduce periodic telemetry reporting",
+      "Count and limit reporting attempts"
+    ],
+    "must_preserve": [
+      "Accepted control commands",
+      "Effective controller state",
+      "DP meanings and units",
+      "Motor control and protection behavior",
+      "Panel behavior"
+    ],
+    "not_automatically_accepted": [
+      "Different source-transition behavior",
+      "Different menu behavior",
+      "Different malformed-command responses",
+      "Loss or altered restoration of retained settings/history"
+    ]
+  },
+  "comparison_record_required_fields": [
+    "Reference and candidate MTP hashes",
+    "Starting settings, stored data and controller state",
+    "Ordered input events and the explicitly modeled timing",
+    "Per-step display, run/mode/owner/target and priming state",
+    "Motor command bytes, DP state/replies and persistence changes where relevant",
+    "Reference instruction paths and actual compiled candidate paths executed",
+    "Modeled peripherals, substituted functions and excluded behavior",
+    "Mismatch details and explicit reason for any allowed reporting difference"
+  ],
+  "evidence_levels": {
+    "reference_to_host_c": "Original instructions compared with C compiled for the PC. Does not validate Holtek compiler output.",
+    "reference_to_compiled_candidate": "Original instruction behavior compared with actual newly compiled MTP instructions in a bounded model. Does not validate the entire board or all interrupt schedules.",
+    "hardware_cloud": "Observed on the board and, where applicable, WBR3/Smart Life. Not currently available."
+  },
+  "offline_release_gate": [
+    "Known mismatches in the release's claimed scope are resolved or the scope is explicitly not accepted",
+    "Expected behavior comes from the selected MTP or an explicit user requirement",
+    "Changed behavior is checked in the actual compiled candidate, with the prior failing image retained as a negative control where applicable",
+    "Complete named sequences include later service calls, Stop/resume, mode/source changes and relevant fault recovery",
+    "All required evidence hashes match the source and MTP being delivered",
+    "No missing area is silently treated as matched"
+  ],
+  "final_acceptance": "Requires completing the behavior matrix and later board/cloud checks. The current release has not met it.",
+  "behaviors": [
+    {
+      "id": "B01",
+      "behavior": "Startup, motor link, E-66 and recovery",
+      "status": "unverified_as_complete_sequence",
+      "existing_evidence": [
+        "controls_native_audit.json",
+        "uart_tests.json",
+        "main_integration_tests.json"
+      ],
+      "known_scope": "UART instruction/queue checks and C main-loop simulations exist.",
+      "next_check": "Compare startup and timed loss/recovery sequences through both compiled programs with the same driver responses."
+    },
+    {
+      "id": "B02",
+      "behavior": "Physical button mapping and normal panel control",
+      "status": "partially_compared",
+      "existing_evidence": [
+        "key_tests.json",
+        "controls_native_audit.json",
+        "ui_preset_auto_regression.json",
+        "analysis/preferred-v2/compiled_ui_smoke.json"
+      ],
+      "known_scope": "Key matrix mapping and selected host-C panel sequences; compiled key/ISR audit and 20 bounded compiled UI sequences using logical key inputs.",
+      "next_check": "Execute compiled UI sequences including Auto-to-preset, Stop, inactivity and wake; retain the logical-key/physical-input boundary."
+    },
+    {
+      "id": "B03",
+      "behavior": "Menus, edits, confirmation, clock and timeout",
+      "status": "different",
+      "existing_evidence": [
+        "ui_menu_native.json",
+        "ui_menu_regression.json",
+        "v2_all_tests.json",
+        "analysis/preferred-v2/compiled_ui_smoke.json",
+        "analysis/preferred-v2/ui_remaining_mismatches.json",
+        "analysis/preferred-v2/ui_acceptance_coverage.json"
+      ],
+      "known_scope": "104 native key cases and host-C regressions for five corrected groups. Added20 compiled UI sequences now pass; unchanged1.1.2 fails16 relevant cases. Logical keys and explicit tick samples are supplied; full interrupt/main-loop timing is excluded. The three remaining UI differences have now also been reproduced in actual1.1.3 instructions; the UI report explicitly does not pass full parity.",
+      "known_differences": [
+        "Clock hour edit followed by SET is retained and requests an RTC write in the reference; current C discards it.",
+        "The reference can restore the prior Pri edit value on inactivity timeout; current C keeps the changed value/editor.",
+        "After the normal preset editor expires, the first arrow activates editing without changing the value in the reference; current C changes it immediately."
+      ],
+      "next_check": "Fix and regress complete clock-edit/SET, timeout rollback and editor-activation sequences in the compiled candidate, then cover the remaining recorded UI gaps."
+    },
+    {
+      "id": "B04",
+      "behavior": "Analogue ADC conversion, minimum speed and Stop/resume",
+      "status": "matched_in_recorded_subset",
+      "existing_evidence": [
+        "native_analog_adc_fixed.json",
+        "analog_sequence_native_c.json",
+        "analog_display_native.json"
+      ],
+      "known_scope": "608 actual compiled ADC boundary/state cases match the native oracle. Wider host-C arithmetic and selected source/Stop/resume sequences also match.",
+      "next_check": "Complete timed sequences and signal/filter/priming interactions; physical calibration remains a separate check."
+    },
+    {
+      "id": "B05",
+      "behavior": "Leaving running analogue control for Off or digital input",
+      "status": "different",
+      "existing_evidence": [
+        "control_sequences_v112.json",
+        "analysis/compiled_handoff_v114/baseline_v113.json",
+        "analysis/handoff_oracle_v114/native_sequences.json",
+        "analysis/handoff_oracle_v114/state_contract.json",
+        "analysis/compiled_handoff_v114/expanded_baseline_v113.json"
+      ],
+      "known_scope": "Reference retains demand/priming; actual compiled1.1.3 stops. The new compiled baseline reproduces528 mismatched observations across32 scenarios. Existing comparisons exclude subsequent digital contact service and post-handoff local-mode/fault behavior. The expanded original contract now covers120 scenarios/2744 states, including local/app mode, digital contacts, communication loss and driver-fault handling. Expanded actual compiled1.1.3 comparison is complete:120 scenarios/2744 observations,1600 mismatching observations. These repeated and correlated observations are not1600 distinct bugs. Explicit Stop and app-mode-change sequences agree after their preceding handoff mismatch. Motor bytes and DP101 are compared; physical drive protection is unmodeled.",
+      "next_check": "Implement the recovered retained-demand/priming/request distinctions, with explicit source, mode, Stop, digital-takeover and communication-gate boundaries; compare the candidate against all frozen sequences and surrounding owner cases before acceptance."
+    },
+    {
+      "id": "B06",
+      "behavior": "Digital inputs and stop-contact arbitration",
+      "status": "partially_compared",
+      "existing_evidence": [
+        "digital_c_comparison.json",
+        "bool_stop_native_probe.json"
+      ],
+      "known_scope": "Selected native-versus-host-C contact sequences match.",
+      "next_check": "Compiled contact sequences combined with source/mode changes, menus and faults."
+    },
+    {
+      "id": "B07",
+      "behavior": "Auto schedules, midnight/overlap and schedule edits",
+      "status": "partially_compared",
+      "existing_evidence": [
+        "schedule_ui_probe.json",
+        "control_sequences_v112.json",
+        "main_integration_tests.json"
+      ],
+      "known_scope": "Selected native/host-C schedule and menu-hold sequences match; time was supplied explicitly.",
+      "next_check": "Compare compiled RTC-driven schedule sequences, invalid/lost clock, mode/source changes and power restoration."
+    },
+    {
+      "id": "B08",
+      "behavior": "Motor targets, telemetry and fault handling",
+      "status": "partially_compared",
+      "existing_evidence": [
+        "native_motor_target_check.json",
+        "native_motor_response_check.json"
+      ],
+      "known_scope": "2952 compiled target values match the reference oracle;15 compiled power-response values match C arithmetic intent. Those scopes do not establish full telemetry/fault equivalence.",
+      "next_check": "Native reference-versus-candidate driver response and fault/recovery sequences with emitted commands."
+    },
+    {
+      "id": "B09",
+      "behavior": "Tuya controls, state replies and app feedback",
+      "status": "partially_compared_cloud_unverified",
+      "existing_evidence": [
+        "native_storage_tuya_v113.json",
+        "native_tuya_mixed_commands_v113.json",
+        "status_projection_native.json"
+      ],
+      "known_scope": "Selected original state projections and compiled candidate parser/reply tests; WBR3/cloud/Smart Life were not executed.",
+      "next_check": "Matched original/candidate command sequences and later WBR3/cloud observations, especially Power-to-Speed and Stop feedback."
+    },
+    {
+      "id": "B10",
+      "behavior": "Reduced Tuya reporting",
+      "status": "intentional_change_tested_in_model",
+      "existing_evidence": [
+        "v2_all_tests.json",
+        "native_storage_tuya_v113.json",
+        "TUYA_REPORTING.txt"
+      ],
+      "known_scope": "Noisy/quiet day, repeated-query, quota/restart checks pass in software. Exact cloud billing/day boundary remains unverified.",
+      "next_check": "Retain control correctness while counting every DP and later measure a real device day."
+    },
+    {
+      "id": "B11",
+      "behavior": "Saved settings, energy, calibration and power restoration",
+      "status": "partially_compared_format_different",
+      "existing_evidence": [
+        "native_storage_tuya_v113.json",
+        "eeprom_native_audit.json"
+      ],
+      "known_scope": "New journal save/reload is tested in compiled code. Original settings/history migration is absent; calibration constants come from the supplied image.",
+      "next_check": "Define and verify retained behavior across restart/upgrade and per-board calibration; distinguish internal record layout from user-visible data loss."
+    }
+  ],
+  "artifact_roots": {
+    "assessed_release": "deliverables/EU3_C_v2_reference_1.1.3_2026-11-24",
+    "release_reports": "deliverables/EU3_C_v2_reference_1.1.3_2026-11-24/prebuilt",
+    "workspace_analysis": "analysis"
+  }
+}

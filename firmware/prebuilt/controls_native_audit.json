@@ -1,0 +1,373 @@
+{
+  "status": "passed static native audit; no board execution",
+  "hardware_tested": false,
+  "mtp_sha256": "b713ea439afc40c4633d35ab268fe6d644a496d683ec52d1dde18a5d1e1a8a89",
+  "map_sha256": "fe8c7fa480851f5236e08ea417146e1dfc1510e1f3f538916ac54682a74a832b",
+  "native_list_sha256": "eee0649612447246e036c9412fdb759ec328898714c14a0d10ab2cba347ab6f6",
+  "source_sha256": {
+    "adc_filter.c": "d41ecf7d4ff641745399510baaf02711546163b8c8a761f7b978f573b12bc8ba",
+    "application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
+    "board_ht66f2370.c": "530d32fb30a8a493fd45eee3023da6682607a7a5639b402d938e294360a1dd1d",
+    "main.c": "896532c0e55e630cc0db4ac75d99acc9a338610f2cc054c625ff6c10a81e93d2",
+    "motor.c": "149a805a478721a0886a08211b12680f2e0da086ca143cd192f3c99755664d68",
+    "rtc.c": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
+    "settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
+    "storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
+    "tuya.c": "3229bbe8997d2bc0fba9ca718b1cdbc03358c24cb6cd38a64a43f859b9dd07b5",
+    "ui.c": "7c7b8a80a43366511bcf1477b5f9a9d6ae750347bae22270a8b0fbeb871c6544",
+    "include\\adc_filter.h": "a9db8b8d85ea03f68e880158a1aaca373936e0eb0c47dd289cf95ca67a922545",
+    "include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
+    "include\\reporting.h": "960e442e7e6e65e14ff3e5890cb8818e9641b5877436c76a48d1ff5f471eda04",
+    "startup0_l.asm": "b89c0d195d08521a698970b27f5966dc3ffe67f680ad260e3e4132383398865e",
+    "EU3_C.pjtx": "69b8aa681f36c3adfe3ceef6748e77bc66cf6438d32e34df114f739843b4665d",
+    "EU3_C.opt": "ded125093f47600d840f81ed37598d072ebcf0867c0382ce905a28b67ff67270"
+  },
+  "runner_sha256": "7d9d4857cc3da02c54e96669cd1b1f911a851e13988032c79d98658f8323701a",
+  "dependencies_sha256": {
+    "mtp_extract.py": "5cef639ef8d9f1193e23abb84e724e0710ab3e54bbc98741e40467fb3de66eb4",
+    "ht8_disasm.py": "c3456ea9309376baaa0afe2513c0aa8427ee7b9dad31652c836e1361ad7c6578"
+  },
+  "decoder_provenance": {
+    "tools\\vendor\\ide\\app\\MCU\\HT66F2370.fmt": "4ebf9dd9fdedc8b41c32fbcdd469b6d4038a5587c6228202e02f7bda3d03daf3",
+    "tools\\vendor\\ide\\app\\INCLUDE\\HT66F2370.inc": "c12c465d8a6be4f1f44fb7963c6273f716dd333d4b0dafdf7a9fee6bce07d4d2"
+  },
+  "baseline": {
+    "mtp_sha256": "dc695193a9ed7c66b494429b6360fa669125e66bf8df35f30f92d5f51b51d87a",
+    "map_sha256": "826564d8c9f21821940359752eba428ad2ea50c02304962ac4a21406d66e50e0",
+    "version": "1.0.1"
+  },
+  "native_build_zero_errors_warnings": true,
+  "all_recorded_sources_match": true,
+  "programming_options_unchanged": true,
+  "board_source_unchanged_outside_keys_and_eeprom": true,
+  "motor_parser_source_compared": false,
+  "motor_scope": "Motor command and application changes are checked by the applicable host suite; this audit covers board keys, UART instructions and memory bounds.",
+  "native_key_map": {
+    "matrix_cases": 256,
+    "all_passed": true,
+    "row_release_all_passed": true,
+    "physical_arrow_chord": "C0",
+    "eight_single_key_negative_controls_failed": true,
+    "old_mapping_mismatches": 254,
+    "old_mapping_interpreter_control_passed": true,
+    "function_words": [
+      "0x1e9e",
+      "0x1ec6"
+    ],
+    "instructions": [
+      {
+        "address": 7838,
+        "text": "MOV A, 040H",
+        "length": 1
+      },
+      {
+        "address": 7839,
+        "text": "MOV PD, A",
+        "length": 1
+      },
+      {
+        "address": 7840,
+        "text": "CALL 08H",
+        "length": 1
+      },
+      {
+        "address": 7841,
+        "text": "CPLA PD",
+        "length": 1
+      },
+      {
+        "address": 7842,
+        "text": "MOV [093H], A",
+        "length": 1
+      },
+      {
+        "address": 7843,
+        "text": "MOV A, 020H",
+        "length": 1
+      },
+      {
+        "address": 7844,
+        "text": "MOV PD, A",
+        "length": 1
+      },
+      {
+        "address": 7845,
+        "text": "CALL 08H",
+        "length": 1
+      },
+      {
+        "address": 7846,
+        "text": "CPLA PD",
+        "length": 1
+      },
+      {
+        "address": 7847,
+        "text": "MOV [094H], A",
+        "length": 1
+      },
+      {
+        "address": 7848,
+        "text": "MOV A, 060H",
+        "length": 1
+      },
+      {
+        "address": 7849,
+        "text": "MOV PD, A",
+        "length": 1
+      },
+      {
+        "address": 7850,
+        "text": "SZ [093H].0",
+        "length": 1
+      },
+      {
+        "address": 7851,
+        "text": "JMP 01EAEH",
+        "length": 1
+      },
+      {
+        "address": 7852,
+        "text": "CLR [080H]",
+        "length": 1
+      },
+      {
+        "address": 7853,
+        "text": "JMP 01EB0H",
+        "length": 1
+      },
+      {
+        "address": 7854,
+        "text": "MOV A, 040H",
+        "length": 1
+      },
+      {
+        "address": 7855,
+        "text": "MOV [080H], A",
+        "length": 1
+      },
+      {
+        "address": 7856,
+        "text": "SNZ [093H].1",
+        "length": 1
+      },
+      {
+        "address": 7857,
+        "text": "JMP 01EB3H",
+        "length": 1
+      },
+      {
+        "address": 7858,
+        "text": "SET [080H].5",
+        "length": 1
+      },
+      {
+        "address": 7859,
+        "text": "SNZ [093H].2",
+        "length": 1
+      },
+      {
+        "address": 7860,
+        "text": "JMP 01EB6H",
+        "length": 1
+      },
+      {
+        "address": 7861,
+        "text": "SET [080H].7",
+        "length": 1
+      },
+      {
+        "address": 7862,
+        "text": "SNZ [093H].3",
+        "length": 1
+      },
+      {
+        "address": 7863,
+        "text": "JMP 01EB9H",
+        "length": 1
+      },
+      {
+        "address": 7864,
+        "text": "SET [080H].1",
+        "length": 1
+      },
+      {
+        "address": 7865,
+        "text": "SNZ [094H].0",
+        "length": 1
+      },
+      {
+        "address": 7866,
+        "text": "JMP 01EBCH",
+        "length": 1
+      },
+      {
+        "address": 7867,
+        "text": "SET [080H].2",
+        "length": 1
+      },
+      {
+        "address": 7868,
+        "text": "SNZ [094H].1",
+        "length": 1
+      },
+      {
+        "address": 7869,
+        "text": "JMP 01EBFH",
+        "length": 1
+      },
+      {
+        "address": 7870,
+        "text": "SET [080H].3",
+        "length": 1
+      },
+      {
+        "address": 7871,
+        "text": "SNZ [094H].2",
+        "length": 1
+      },
+      {
+        "address": 7872,
+        "text": "JMP 01EC2H",
+        "length": 1
+      },
+      {
+        "address": 7873,
+        "text": "SET [080H].4",
+        "length": 1
+      },
+      {
+        "address": 7874,
+        "text": "SNZ [094H].3",
+        "length": 1
+      },
+      {
+        "address": 7875,
+        "text": "JMP 01EC5H",
+        "length": 1
+      },
+      {
+        "address": 7876,
+        "text": "SET [080H].0",
+        "length": 1
+      },
+      {
+        "address": 7877,
+        "text": "MOV A, [080H]",
+        "length": 1
+      },
+      {
+        "address": 7878,
+        "text": "RET",
+        "length": 1
+      }
+    ]
+  },
+  "uart_body_byte_identical_to_1_0_1": false,
+  "uart_matches_1_0_1_after_verified_ram_relocation": true,
+  "uart_matches_1_0_1_after_verified_ram_and_code_relocation": true,
+  "uart_verified_code_relocation": {
+    "before": [
+      "0x9f",
+      "0x111"
+    ],
+    "after": [
+      "0x9f",
+      "0x111"
+    ],
+    "word_delta": 0
+  },
+  "uart_verified_ram_relocations": {
+    "@HCCINIT0_head1": {
+      "before": "0xd8",
+      "after": "0xf8",
+      "bytes": 1
+    },
+    "@HCCINIT0_tail1": {
+      "before": "0xd7",
+      "after": "0xf7",
+      "bytes": 1
+    },
+    "@HCCINIT0_head2": {
+      "before": "0xd6",
+      "after": "0xf6",
+      "bytes": 1
+    },
+    "@HCCINIT0_tail2": {
+      "before": "0xd5",
+      "after": "0xf5",
+      "bytes": 1
+    },
+    "@HCCINIT0_overflow1": {
+      "before": "0xd4",
+      "after": "0xf4",
+      "bytes": 1
+    },
+    "@HCCINIT0_overflow2": {
+      "before": "0xd3",
+      "after": "0xf3",
+      "bytes": 1
+    },
+    "@HCCINIT0_rx1": {
+      "before": "0xd9",
+      "after": "0x1c9",
+      "bytes": 32
+    },
+    "@data_r33c": {
+      "before": "0x5f9",
+      "after": "0x8eb",
+      "bytes": 1
+    },
+    "@data_r43c": {
+      "before": "0x5fa",
+      "after": "0x8ec",
+      "bytes": 1
+    },
+    "@data_r53c": {
+      "before": "0x5fb",
+      "after": "0x8ed",
+      "bytes": 1
+    }
+  },
+  "uart_instructions_compared": 99,
+  "uart_context_save_restore_verified": true,
+  "uart_buffer_pointer_loads_match_linker_symbols": true,
+  "uart_vector_byte_identical_to_1_0_1": true,
+  "uart_vector_matches_verified_isr_entry": true,
+  "uart_internal_branch_offsets_and_instruction_boundaries_verified": true,
+  "uart_negative_controls": {
+    "different_internal_control_flow_edge": "rejected",
+    "branch_leaving_isr": "rejected",
+    "wrong_receive_buffer_pointer": "rejected",
+    "wrong_hardware_request_clear": "rejected",
+    "vector_to_wrong_isr_instruction": "rejected"
+  },
+  "uart_channels": [
+    {
+      "uart": 1,
+      "request_clear_dominates_read": true,
+      "status_read_dominates_data": true,
+      "fifo_drain_loop": true
+    },
+    {
+      "uart": 2,
+      "request_clear_dominates_read": true,
+      "status_read_dominates_data": true,
+      "fifo_drain_loop": true
+    }
+  ],
+  "stack_counts": {
+    "app_resume": 4,
+    "app_inputs": 5,
+    "timer_isr": 1,
+    "uart_isr": 0,
+    "main": 10
+  },
+  "stack_bound_with_interrupt": 12,
+  "rom_words": 19560,
+  "ram_bytes": 1134,
+  "limitations": [
+    "Static native-instruction and source/hash checks only.",
+    "Key interpreter models ideal matrix inputs and identifies settling calls; it does not model MCU timing, switch bounce or ghosting.",
+    "Full UI behavior is covered separately by host integration tests; this audit does not emulate the complete firmware."
+  ]
+}

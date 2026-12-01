@@ -1,0 +1,5066 @@
+{
+  "all_passed": true,
+  "inputs_unchanged": true,
+  "inputs_sha256": {
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\analysis\\ben5\\native_tolerance.py": "7e102c70c1567964d21dd14fa01cb2139a572e92d4682984797e94b733093db2",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\analysis\\r3.11\\probe_repeated_native.py": "a609eba1e3c16b41a880bcde9c1ec36a7a535614ad30c9aa1e212e019320b71e",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\analysis\\bugfix-1.1.0\\native_tuya_reply.py": "f6c931e5d672d5904b5673abda4ef4f9a5d5d5619aaf61e32a4456c00cffbc07",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\Hex file decoding\\eu3_holtek_project\\tools\\ht8_cpu.py": "010fa4ced6e47efe057b43598d39877eeb0625d38fcda2c5873b5560e4554ca4",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\analysis\\bugfix-1.1.0\\native_tuya_quota_v111.py": "600c689eee227f314373a31577ee9d77768e4460354dd201ecb3826a0f96f612",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\analysis\\reporting-3.13\\native_reporting.py": "a499cc7ac056ca3ad0d2e82632320d9007612f73fe5e4de2c140b29f83b0e0dc",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\ide_build.json": "3631045df044fe52b13d8328e0f62cb7822cea9007b6a8f2bc0507dcc64c1513",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\adc_filter.c": "d41ecf7d4ff641745399510baaf02711546163b8c8a761f7b978f573b12bc8ba",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\board_ht66f2370.c": "530d32fb30a8a493fd45eee3023da6682607a7a5639b402d938e294360a1dd1d",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\main.c": "896532c0e55e630cc0db4ac75d99acc9a338610f2cc054c625ff6c10a81e93d2",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\motor.c": "149a805a478721a0886a08211b12680f2e0da086ca143cd192f3c99755664d68",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\rtc.c": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tuya.c": "3229bbe8997d2bc0fba9ca718b1cdbc03358c24cb6cd38a64a43f859b9dd07b5",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\ui.c": "7c7b8a80a43366511bcf1477b5f9a9d6ae750347bae22270a8b0fbeb871c6544",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\include\\adc_filter.h": "a9db8b8d85ea03f68e880158a1aaca373936e0eb0c47dd289cf95ca67a922545",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\include\\reporting.h": "960e442e7e6e65e14ff3e5890cb8818e9641b5877436c76a48d1ff5f471eda04",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\startup0_l.asm": "b89c0d195d08521a698970b27f5966dc3ffe67f680ad260e3e4132383398865e",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\EU3_C.pjtx": "69b8aa681f36c3adfe3ceef6748e77bc66cf6438d32e34df114f739843b4665d",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\EU3_C.opt": "ded125093f47600d840f81ed37598d072ebcf0867c0382ce905a28b67ff67270",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\EU3_C.MTP": "b713ea439afc40c4633d35ab268fe6d644a496d683ec52d1dde18a5d1e1a8a89",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\EU3_C.MAP": "fe8c7fa480851f5236e08ea417146e1dfc1510e1f3f538916ac54682a74a832b",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\EU3_C.list": "eee0649612447246e036c9412fdb759ec328898714c14a0d10ab2cba347ab6f6"
+  },
+  "mtp_sha256": "b713ea439afc40c4633d35ab268fe6d644a496d683ec52d1dde18a5d1e1a8a89",
+  "case_count": 344,
+  "cases": [
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35973,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35973,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 0,
+      "current": 9,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35973,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 0,
+      "current": 10,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 10
+        }
+      ],
+      "steps": 50467,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 0,
+      "current": 11,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 11
+        }
+      ],
+      "steps": 50467,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1,
+      "current": 10,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1,
+      "current": 11,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 11
+        }
+      ],
+      "steps": 50480,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1,
+      "current": 12,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 12
+        }
+      ],
+      "steps": 50480,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 50,
+      "current": 50,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 50,
+      "current": 50,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 50,
+      "current": 41,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 50,
+      "current": 59,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 50,
+      "current": 40,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 40
+        }
+      ],
+      "steps": 50584,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 50,
+      "current": 60,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 60
+        }
+      ],
+      "steps": 50584,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 50,
+      "current": 39,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 39
+        }
+      ],
+      "steps": 50584,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 50,
+      "current": 61,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 61
+        }
+      ],
+      "steps": 50584,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 99,
+      "current": 99,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 99,
+      "current": 99,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 99,
+      "current": 90,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 99,
+      "current": 108,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 99,
+      "current": 89,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 89
+        }
+      ],
+      "steps": 50609,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 99,
+      "current": 109,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 109
+        }
+      ],
+      "steps": 50609,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 99,
+      "current": 88,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 88
+        }
+      ],
+      "steps": 50609,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 99,
+      "current": 110,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 110
+        }
+      ],
+      "steps": 50609,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 100,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 100,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 100,
+      "current": 91,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 100,
+      "current": 109,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 100,
+      "current": 90,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 90
+        }
+      ],
+      "steps": 50602,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 100,
+      "current": 110,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 110
+        }
+      ],
+      "steps": 50602,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 100,
+      "current": 89,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 89
+        }
+      ],
+      "steps": 50602,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 100,
+      "current": 111,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 111
+        }
+      ],
+      "steps": 50602,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 101,
+      "current": 101,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 101,
+      "current": 101,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 101,
+      "current": 91,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36362,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 101,
+      "current": 111,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36362,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 101,
+      "current": 90,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 90
+        }
+      ],
+      "steps": 50609,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 101,
+      "current": 112,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 112
+        }
+      ],
+      "steps": 50609,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 101,
+      "current": 89,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 89
+        }
+      ],
+      "steps": 50609,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 101,
+      "current": 113,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 113
+        }
+      ],
+      "steps": 50609,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 255,
+      "current": 255,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 255,
+      "current": 255,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 255,
+      "current": 230,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36408,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 255,
+      "current": 280,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36408,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 255,
+      "current": 229,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 229
+        }
+      ],
+      "steps": 50655,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 255,
+      "current": 281,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 281
+        }
+      ],
+      "steps": 50655,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 255,
+      "current": 228,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 228
+        }
+      ],
+      "steps": 50655,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 255,
+      "current": 282,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 282
+        }
+      ],
+      "steps": 50655,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 500,
+      "current": 500,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 500,
+      "current": 500,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 500,
+      "current": 451,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36412,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 500,
+      "current": 549,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36412,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 500,
+      "current": 450,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 450
+        }
+      ],
+      "steps": 50659,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 500,
+      "current": 550,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 550
+        }
+      ],
+      "steps": 50659,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 500,
+      "current": 449,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 449
+        }
+      ],
+      "steps": 50659,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 500,
+      "current": 551,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 551
+        }
+      ],
+      "steps": 50659,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1000,
+      "current": 1000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1000,
+      "current": 1000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1000,
+      "current": 901,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36430,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1000,
+      "current": 1099,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36430,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1000,
+      "current": 900,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 900
+        }
+      ],
+      "steps": 50677,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1000,
+      "current": 1100,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 1100
+        }
+      ],
+      "steps": 50677,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1000,
+      "current": 899,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 899
+        }
+      ],
+      "steps": 50677,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 1000,
+      "current": 1101,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 1101
+        }
+      ],
+      "steps": 50677,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 20000,
+      "current": 20000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 20000,
+      "current": 20000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 20000,
+      "current": 18001,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36513,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 20000,
+      "current": 21999,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36513,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 20000,
+      "current": 18000,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 18000
+        }
+      ],
+      "steps": 50760,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 20000,
+      "current": 22000,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 22000
+        }
+      ],
+      "steps": 50760,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 20000,
+      "current": 17999,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 17999
+        }
+      ],
+      "steps": 50760,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 3,
+      "last": 20000,
+      "current": 22001,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 22001
+        }
+      ],
+      "steps": 50760,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 0,
+      "current": 19,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 0,
+      "current": 20,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 20
+        }
+      ],
+      "steps": 50463,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 0,
+      "current": 21,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 21
+        }
+      ],
+      "steps": 50463,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1,
+      "current": 20,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1,
+      "current": 21,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 21
+        }
+      ],
+      "steps": 50470,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1,
+      "current": 22,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 22
+        }
+      ],
+      "steps": 50470,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 999,
+      "current": 999,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 999,
+      "current": 999,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 999,
+      "current": 980,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 999,
+      "current": 1018,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 999,
+      "current": 979,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 979
+        }
+      ],
+      "steps": 50681,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 999,
+      "current": 1019,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 1019
+        }
+      ],
+      "steps": 50681,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 999,
+      "current": 978,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 978
+        }
+      ],
+      "steps": 50681,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 999,
+      "current": 1020,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 1020
+        }
+      ],
+      "steps": 50681,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1000,
+      "current": 1000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1000,
+      "current": 1000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1000,
+      "current": 981,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1000,
+      "current": 1019,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1000,
+      "current": 980,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 980
+        }
+      ],
+      "steps": 50667,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1000,
+      "current": 1020,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 1020
+        }
+      ],
+      "steps": 50667,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1000,
+      "current": 979,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 979
+        }
+      ],
+      "steps": 50667,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1000,
+      "current": 1021,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 1021
+        }
+      ],
+      "steps": 50667,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1001,
+      "current": 1001,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1001,
+      "current": 1001,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1001,
+      "current": 981,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36394,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1001,
+      "current": 1021,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36394,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1001,
+      "current": 980,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 980
+        }
+      ],
+      "steps": 50674,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1001,
+      "current": 1022,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 1022
+        }
+      ],
+      "steps": 50674,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1001,
+      "current": 979,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 979
+        }
+      ],
+      "steps": 50674,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 1001,
+      "current": 1023,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 1023
+        }
+      ],
+      "steps": 50674,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 2300,
+      "current": 2300,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 2300,
+      "current": 2300,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 2300,
+      "current": 2255,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36430,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 2300,
+      "current": 2345,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36430,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 2300,
+      "current": 2254,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 2254
+        }
+      ],
+      "steps": 50710,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 2300,
+      "current": 2346,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 2346
+        }
+      ],
+      "steps": 50710,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 2300,
+      "current": 2253,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 2253
+        }
+      ],
+      "steps": 50710,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 2300,
+      "current": 2347,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 2347
+        }
+      ],
+      "steps": 50710,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 3811,
+      "current": 3811,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 3811,
+      "current": 3811,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 3811,
+      "current": 3735,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36437,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 3811,
+      "current": 3887,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36437,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 3811,
+      "current": 3734,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 3734
+        }
+      ],
+      "steps": 50717,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 3811,
+      "current": 3888,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 3888
+        }
+      ],
+      "steps": 50717,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 3811,
+      "current": 3733,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 3733
+        }
+      ],
+      "steps": 50717,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 3811,
+      "current": 3889,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 3889
+        }
+      ],
+      "steps": 50717,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 5000,
+      "current": 5000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 5000,
+      "current": 5000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 5000,
+      "current": 4901,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36434,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 5000,
+      "current": 4900,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 4900
+        }
+      ],
+      "steps": 50714,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 4,
+      "last": 5000,
+      "current": 4899,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 4899
+        }
+      ],
+      "steps": 50714,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35985,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35985,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 0,
+      "current": 49,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35985,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 0,
+      "current": 50,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 50
+        }
+      ],
+      "steps": 50524,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 0,
+      "current": 51,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 51
+        }
+      ],
+      "steps": 50524,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1,
+      "current": 50,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1,
+      "current": 51,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 51
+        }
+      ],
+      "steps": 50537,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1,
+      "current": 52,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 52
+        }
+      ],
+      "steps": 50537,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 499,
+      "current": 499,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 499,
+      "current": 499,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 499,
+      "current": 450,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 499,
+      "current": 548,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 499,
+      "current": 449,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 449
+        }
+      ],
+      "steps": 50723,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 499,
+      "current": 549,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 549
+        }
+      ],
+      "steps": 50723,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 499,
+      "current": 448,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 448
+        }
+      ],
+      "steps": 50723,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 499,
+      "current": 550,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 550
+        }
+      ],
+      "steps": 50723,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 500,
+      "current": 500,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 500,
+      "current": 500,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 500,
+      "current": 451,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 500,
+      "current": 549,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 500,
+      "current": 450,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 450
+        }
+      ],
+      "steps": 50716,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 500,
+      "current": 550,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 550
+        }
+      ],
+      "steps": 50716,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 500,
+      "current": 449,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 449
+        }
+      ],
+      "steps": 50716,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 500,
+      "current": 551,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 551
+        }
+      ],
+      "steps": 50716,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 501,
+      "current": 501,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 501,
+      "current": 501,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 501,
+      "current": 451,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36431,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 501,
+      "current": 551,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36431,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 501,
+      "current": 450,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 450
+        }
+      ],
+      "steps": 50723,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 501,
+      "current": 552,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 552
+        }
+      ],
+      "steps": 50723,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 501,
+      "current": 449,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 449
+        }
+      ],
+      "steps": 50723,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 501,
+      "current": 553,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 553
+        }
+      ],
+      "steps": 50723,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1000,
+      "current": 1000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1000,
+      "current": 1000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1000,
+      "current": 901,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36442,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1000,
+      "current": 1099,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36442,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1000,
+      "current": 900,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 900
+        }
+      ],
+      "steps": 50734,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1000,
+      "current": 1100,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 1100
+        }
+      ],
+      "steps": 50734,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1000,
+      "current": 899,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 899
+        }
+      ],
+      "steps": 50734,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 1000,
+      "current": 1101,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 1101
+        }
+      ],
+      "steps": 50734,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 10000,
+      "current": 10000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 10000,
+      "current": 10000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 10000,
+      "current": 9001,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36507,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 10000,
+      "current": 10999,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36507,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 10000,
+      "current": 9000,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 9000
+        }
+      ],
+      "steps": 50799,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 10000,
+      "current": 11000,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 11000
+        }
+      ],
+      "steps": 50799,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 10000,
+      "current": 8999,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 8999
+        }
+      ],
+      "steps": 50799,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 10000,
+      "current": 11001,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 11001
+        }
+      ],
+      "steps": 50799,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 65535,
+      "current": 65535,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 65535,
+      "current": 65535,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 65535,
+      "current": 58982,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36620,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 65535,
+      "current": 72088,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36620,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 65535,
+      "current": 58981,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 58981
+        }
+      ],
+      "steps": 50912,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 65535,
+      "current": 72089,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 72089
+        }
+      ],
+      "steps": 50912,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 65535,
+      "current": 58980,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 58980
+        }
+      ],
+      "steps": 50912,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 65535,
+      "current": 72090,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 72090
+        }
+      ],
+      "steps": 50912,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 70000,
+      "current": 70000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 70000,
+      "current": 70000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 70000,
+      "current": 63001,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36568,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 70000,
+      "current": 76999,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36568,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 70000,
+      "current": 63000,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 63000
+        }
+      ],
+      "steps": 50860,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 70000,
+      "current": 77000,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 77000
+        }
+      ],
+      "steps": 50860,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 70000,
+      "current": 62999,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 62999
+        }
+      ],
+      "steps": 50860,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 70000,
+      "current": 77001,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 77001
+        }
+      ],
+      "steps": 50860,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 90000,
+      "current": 90000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 90000,
+      "current": 90000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 90000,
+      "current": 81001,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36589,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 90000,
+      "current": 98999,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36589,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 90000,
+      "current": 81000,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 81000
+        }
+      ],
+      "steps": 50881,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 90000,
+      "current": 99000,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 99000
+        }
+      ],
+      "steps": 50881,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 90000,
+      "current": 80999,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 80999
+        }
+      ],
+      "steps": 50881,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 90000,
+      "current": 99001,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 99001
+        }
+      ],
+      "steps": 50881,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 99999,
+      "current": 99999,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 99999,
+      "current": 99999,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 99999,
+      "current": 90000,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36596,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 99999,
+      "current": 89999,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 89999
+        }
+      ],
+      "steps": 50888,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 5,
+      "last": 99999,
+      "current": 89998,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 89998
+        }
+      ],
+      "steps": 50888,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35989,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35989,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 0,
+      "current": 49,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35989,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 0,
+      "current": 50,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 50
+        }
+      ],
+      "steps": 50662,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 0,
+      "current": 51,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 51
+        }
+      ],
+      "steps": 50662,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1,
+      "current": 50,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1,
+      "current": 51,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 51
+        }
+      ],
+      "steps": 50675,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1,
+      "current": 52,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 52
+        }
+      ],
+      "steps": 50675,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1666,
+      "current": 1666,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1666,
+      "current": 1666,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1666,
+      "current": 1617,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1666,
+      "current": 1715,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1666,
+      "current": 1616,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1616
+        }
+      ],
+      "steps": 50876,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1666,
+      "current": 1716,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1716
+        }
+      ],
+      "steps": 50876,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1666,
+      "current": 1615,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1615
+        }
+      ],
+      "steps": 50876,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1666,
+      "current": 1717,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1717
+        }
+      ],
+      "steps": 50876,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1667,
+      "current": 1667,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1667,
+      "current": 1667,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1667,
+      "current": 1617,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36457,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1667,
+      "current": 1717,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36457,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1667,
+      "current": 1616,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1616
+        }
+      ],
+      "steps": 50883,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1667,
+      "current": 1718,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1718
+        }
+      ],
+      "steps": 50883,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1667,
+      "current": 1615,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1615
+        }
+      ],
+      "steps": 50883,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1667,
+      "current": 1719,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1719
+        }
+      ],
+      "steps": 50883,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1800,
+      "current": 1800,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1800,
+      "current": 1800,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1800,
+      "current": 1747,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36450,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1800,
+      "current": 1853,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36450,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1800,
+      "current": 1746,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1746
+        }
+      ],
+      "steps": 50876,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1800,
+      "current": 1854,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1854
+        }
+      ],
+      "steps": 50876,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1800,
+      "current": 1745,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1745
+        }
+      ],
+      "steps": 50876,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 1800,
+      "current": 1855,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1855
+        }
+      ],
+      "steps": 50876,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 2850,
+      "current": 2850,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 2850,
+      "current": 2850,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 2850,
+      "current": 2765,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36475,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 2850,
+      "current": 2935,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36475,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 2850,
+      "current": 2764,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 2764
+        }
+      ],
+      "steps": 50901,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 2850,
+      "current": 2936,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 2936
+        }
+      ],
+      "steps": 50901,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 2850,
+      "current": 2763,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 2763
+        }
+      ],
+      "steps": 50901,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 2850,
+      "current": 2937,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 2937
+        }
+      ],
+      "steps": 50901,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 3500,
+      "current": 3500,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 3500,
+      "current": 3500,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 3500,
+      "current": 3396,
+      "expected_report": false,
+      "reports": [],
+      "steps": 36489,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 3500,
+      "current": 3395,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 3395
+        }
+      ],
+      "steps": 50915,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 103,
+      "last": 3500,
+      "current": 3394,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 3394
+        }
+      ],
+      "steps": 50915,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35955,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 0,
+      "current": 0,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35955,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 0,
+      "current": 4,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35955,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 0,
+      "current": 5,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 5
+        }
+      ],
+      "steps": 50668,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 0,
+      "current": 6,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 6
+        }
+      ],
+      "steps": 50668,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 1,
+      "current": 5,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 1,
+      "current": 6,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 6
+        }
+      ],
+      "steps": 50681,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 1,
+      "current": 7,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 7
+        }
+      ],
+      "steps": 50681,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 4,
+      "current": 4,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 4,
+      "current": 4,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 4,
+      "current": 0,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "steps": 50413,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 4,
+      "current": 8,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 4,
+      "current": 9,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 9
+        }
+      ],
+      "steps": 50717,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 4,
+      "current": 10,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 10
+        }
+      ],
+      "steps": 50717,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 5,
+      "current": 5,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 5,
+      "current": 5,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 5,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 5,
+      "current": 9,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 5,
+      "current": 0,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "steps": 50413,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 5,
+      "current": 10,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 10
+        }
+      ],
+      "steps": 50724,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 5,
+      "current": 11,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 11
+        }
+      ],
+      "steps": 50724,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 50,
+      "current": 50,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 50,
+      "current": 50,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 50,
+      "current": 46,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 50,
+      "current": 54,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 50,
+      "current": 45,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 45
+        }
+      ],
+      "steps": 50785,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 50,
+      "current": 55,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 55
+        }
+      ],
+      "steps": 50785,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 50,
+      "current": 44,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 44
+        }
+      ],
+      "steps": 50785,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 50,
+      "current": 56,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 56
+        }
+      ],
+      "steps": 50785,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 95,
+      "current": 95,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 95,
+      "current": 95,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 95,
+      "current": 91,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 95,
+      "current": 99,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 95,
+      "current": 90,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 90
+        }
+      ],
+      "steps": 50824,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 95,
+      "current": 100,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 100
+        }
+      ],
+      "steps": 50824,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 95,
+      "current": 89,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 89
+        }
+      ],
+      "steps": 50824,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 100,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 100,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 100,
+      "current": 96,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 100,
+      "current": 95,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 95
+        }
+      ],
+      "steps": 50803,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "boundary",
+      "dp": 104,
+      "last": 100,
+      "current": 94,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 94
+        }
+      ],
+      "steps": 50803,
+      "max_stack": 8,
+      "spent_delta": 1
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 3,
+      "last": 1,
+      "current": 1,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "steps": 50148,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "was_running": 0,
+      "running": 1
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 3,
+      "last": 1,
+      "current": 1,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "steps": 50151,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "was_running": 1,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 3,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35979,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 0,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 3,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35972,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 1,
+      "running": 1
+    },
+    {
+      "name": "minimum_age_blocks_change",
+      "dp": 3,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35843,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "age": 4
+    },
+    {
+      "name": "empty_pool_blocks_early_change",
+      "dp": 3,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35844,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "credits": 0
+    },
+    {
+      "name": "max_age_refreshes_unchanged_without_pool",
+      "dp": 3,
+      "last": 100,
+      "current": 100,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 100
+        }
+      ],
+      "steps": 50084,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "age": 300,
+      "credits": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 4,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 0,
+      "running": 1
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 4,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 1,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 4,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 0,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 4,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35936,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 1,
+      "running": 1
+    },
+    {
+      "name": "minimum_age_blocks_change",
+      "dp": 4,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35843,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "age": 4
+    },
+    {
+      "name": "empty_pool_blocks_early_change",
+      "dp": 4,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35844,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "credits": 0
+    },
+    {
+      "name": "max_age_refreshes_unchanged_without_pool",
+      "dp": 4,
+      "last": 100,
+      "current": 100,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 4,
+          "type": 2,
+          "value": 100
+        }
+      ],
+      "steps": 50117,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "age": 300,
+      "credits": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 5,
+      "last": 1,
+      "current": 1,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "steps": 50205,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "was_running": 0,
+      "running": 1
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 5,
+      "last": 1,
+      "current": 1,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "steps": 50208,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "was_running": 1,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 5,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35991,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 0,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 5,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35984,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 1,
+      "running": 1
+    },
+    {
+      "name": "minimum_age_blocks_change",
+      "dp": 5,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35843,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "age": 4
+    },
+    {
+      "name": "empty_pool_blocks_early_change",
+      "dp": 5,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35844,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "credits": 0
+    },
+    {
+      "name": "max_age_refreshes_unchanged_without_pool",
+      "dp": 5,
+      "last": 100,
+      "current": 100,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 100
+        }
+      ],
+      "steps": 50129,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "age": 300,
+      "credits": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 103,
+      "last": 1,
+      "current": 1,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "steps": 50345,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "was_running": 0,
+      "running": 1
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 103,
+      "last": 1,
+      "current": 1,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "steps": 50348,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "was_running": 1,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 103,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35995,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 0,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 103,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35988,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 1,
+      "running": 1
+    },
+    {
+      "name": "minimum_age_blocks_change",
+      "dp": 103,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35843,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "age": 4
+    },
+    {
+      "name": "empty_pool_blocks_early_change",
+      "dp": 103,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35844,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "credits": 0
+    },
+    {
+      "name": "max_age_refreshes_unchanged_without_pool",
+      "dp": 103,
+      "last": 100,
+      "current": 100,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 100
+        }
+      ],
+      "steps": 50263,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "age": 300,
+      "credits": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 104,
+      "last": 1,
+      "current": 1,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "steps": 50391,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "was_running": 0,
+      "running": 1
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 104,
+      "last": 1,
+      "current": 1,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "steps": 50394,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "was_running": 1,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 104,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35961,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 0,
+      "running": 0
+    },
+    {
+      "name": "run_edge_unchanged_measurement",
+      "dp": 104,
+      "last": 1,
+      "current": 1,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35954,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "was_running": 1,
+      "running": 1
+    },
+    {
+      "name": "minimum_age_blocks_change",
+      "dp": 104,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35843,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "age": 4
+    },
+    {
+      "name": "empty_pool_blocks_early_change",
+      "dp": 104,
+      "last": 0,
+      "current": 100,
+      "expected_report": false,
+      "reports": [],
+      "steps": 35844,
+      "max_stack": 8,
+      "spent_delta": 0,
+      "credits": 0
+    },
+    {
+      "name": "max_age_refreshes_unchanged_without_pool",
+      "dp": 104,
+      "last": 100,
+      "current": 100,
+      "expected_report": true,
+      "reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 100
+        }
+      ],
+      "steps": 50303,
+      "max_stack": 8,
+      "spent_delta": 1,
+      "age": 300,
+      "credits": 0
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 3,
+      "running": 0,
+      "run_edge_reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "later_sample_reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "reverse_jitter_reports": [],
+      "steps": 136294,
+      "max_stack": 8
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 3,
+      "running": 1,
+      "run_edge_reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "later_sample_reports": [
+        {
+          "command": 7,
+          "id": 3,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "reverse_jitter_reports": [],
+      "steps": 136307,
+      "max_stack": 8
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 4,
+      "running": 0,
+      "run_edge_reports": [],
+      "later_sample_reports": [],
+      "reverse_jitter_reports": [],
+      "steps": 107808,
+      "max_stack": 8
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 4,
+      "running": 1,
+      "run_edge_reports": [],
+      "later_sample_reports": [],
+      "reverse_jitter_reports": [],
+      "steps": 107808,
+      "max_stack": 8
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 5,
+      "running": 0,
+      "run_edge_reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "later_sample_reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "reverse_jitter_reports": [],
+      "steps": 136420,
+      "max_stack": 8
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 5,
+      "running": 1,
+      "run_edge_reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "later_sample_reports": [
+        {
+          "command": 7,
+          "id": 5,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "reverse_jitter_reports": [],
+      "steps": 136433,
+      "max_stack": 8
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 103,
+      "running": 0,
+      "run_edge_reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "later_sample_reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "reverse_jitter_reports": [],
+      "steps": 136704,
+      "max_stack": 8
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 103,
+      "running": 1,
+      "run_edge_reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "later_sample_reports": [
+        {
+          "command": 7,
+          "id": 103,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "reverse_jitter_reports": [],
+      "steps": 136717,
+      "max_stack": 8
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 104,
+      "running": 0,
+      "run_edge_reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "later_sample_reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "reverse_jitter_reports": [],
+      "steps": 136762,
+      "max_stack": 8
+    },
+    {
+      "name": "staggered_run_then_measurement",
+      "dp": 104,
+      "running": 1,
+      "run_edge_reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 0
+        }
+      ],
+      "later_sample_reports": [
+        {
+          "command": 7,
+          "id": 104,
+          "type": 2,
+          "value": 1
+        }
+      ],
+      "reverse_jitter_reports": [],
+      "steps": 136775,
+      "max_stack": 8
+    },
+    {
+      "name": "slow_drift_against_last_report",
+      "dp": 3,
+      "last": 1000,
+      "current": 1100,
+      "expected_report": true,
+      "steps": 195946,
+      "max_stack": 8
+    }
+  ],
+  "replaced_firmware_functions": [],
+  "hardware_tested": false,
+  "scope": "Execute BEN5's compiled, inlined measurement threshold through tuya_service.\n\nUses actual firmware instructions, including quota, DP conversion and UART TX.\nOnly peripherals are modeled. Seeds caches/ages explicitly, so this is a bounded\nthreshold/scheduler test, not a 24h replay, motor simulation or cloud acceptance.\n",
+  "fixtures": [
+    "Native caches, run-state mask, telemetry, ages and tokens explicitly seeded.",
+    "live_changed is compiler-inlined; checks execute it through actual tuya_service.",
+    "No ISR preemption, physical motor, WBR3, Smart Life or cloud-count simulation."
+  ]
+}

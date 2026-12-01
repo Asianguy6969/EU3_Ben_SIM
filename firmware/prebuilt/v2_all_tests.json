@@ -1,0 +1,299 @@
+{
+  "suite": "all",
+  "hardware_tested": false,
+  "results": [
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\vendor\\host_c\\tcc\\tcc.exe",
+        "-Wall",
+        "-IC:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tests\\test_firmware.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\application.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\settings.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\motor.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\rtc.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\storage.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tuya.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\ui.c",
+        "-o",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_firmware.exe"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_firmware.exe"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 208899 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_firmware.exe",
+        "mode"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 3205 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_firmware.exe",
+        "day"
+      ],
+      "exit_code": 0,
+      "output": "24h noisy-telemetry simulation: 1647 DP reports; energy intervals 144\nMost-written energy commit cell: 42 writes/day\nPASS: 14920 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_firmware.exe",
+        "quiet"
+      ],
+      "exit_code": 0,
+      "output": "24h unchanged stopped device: 1507 DP reports, bounded measurement refresh; no duplicate status/error/clock reports\nPASS: 11300 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_firmware.exe",
+        "storm"
+      ],
+      "exit_code": 0,
+      "output": "Resync/reconnect flood: 2200 background DPs; command, fault and heartbeat checks pass\nPASS: 15030 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\vendor\\host_c\\tcc\\tcc.exe",
+        "-Wall",
+        "-IC:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tests\\test_v2_control.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\application.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\settings.c",
+        "-o",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_v2_control.exe"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_v2_control.exe"
+      ],
+      "exit_code": 0,
+      "output": "PASS v2 control: 3927 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\vendor\\host_c\\tcc\\tcc.exe",
+        "-Wall",
+        "-IC:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tests\\test_v2_ui.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\ui.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\application.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\settings.c",
+        "-o",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_v2_ui.exe"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_v2_ui.exe"
+      ],
+      "exit_code": 0,
+      "output": "PASS: preferred-v2 UI 585 key-path cases, 7930 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\vendor\\host_c\\tcc\\tcc.exe",
+        "-Wall",
+        "-IC:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tests\\test_ui_display.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\ui.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\application.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\settings.c",
+        "-o",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "labels"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 7 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "timer_labels"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 4 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "submenu_labels"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 13 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "numeric_blink"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 26 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "numeric_limits"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 18 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "clock_separator"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 3 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "clock_release"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 5 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "held_clock"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 7 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "clock_edit"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 13 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "preset_targets"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 134 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "off_exits_auto"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 43 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "centered_prime_time"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 30 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_ui_display.exe",
+        "set_elapsed"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 1 UI display groups, 14 assertions\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\vendor\\host_c\\tcc\\tcc.exe",
+        "-Wall",
+        "-IC:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tests\\test_tuya_wire.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tuya.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\application.c",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\settings.c",
+        "-o",
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_tuya_wire.exe"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_tuya_wire.exe"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 24242 assertions; 46 writable DPs (all enum indices, min/max, wrong type and out-of-range), 23 read-only DPs\n"
+    },
+    {
+      "suite": "main",
+      "exit_code": 0
+    },
+    {
+      "suite": "keys",
+      "exit_code": 0
+    },
+    {
+      "suite": "uart",
+      "exit_code": 0
+    }
+  ],
+  "all_passed": true,
+  "sources_unchanged": true,
+  "source_sha256": {
+    "adc_filter.c": "d41ecf7d4ff641745399510baaf02711546163b8c8a761f7b978f573b12bc8ba",
+    "application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
+    "board_ht66f2370.c": "530d32fb30a8a493fd45eee3023da6682607a7a5639b402d938e294360a1dd1d",
+    "main.c": "896532c0e55e630cc0db4ac75d99acc9a338610f2cc054c625ff6c10a81e93d2",
+    "motor.c": "149a805a478721a0886a08211b12680f2e0da086ca143cd192f3c99755664d68",
+    "rtc.c": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
+    "settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
+    "storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
+    "tuya.c": "3229bbe8997d2bc0fba9ca718b1cdbc03358c24cb6cd38a64a43f859b9dd07b5",
+    "ui.c": "7c7b8a80a43366511bcf1477b5f9a9d6ae750347bae22270a8b0fbeb871c6544",
+    "include\\adc_filter.h": "a9db8b8d85ea03f68e880158a1aaca373936e0eb0c47dd289cf95ca67a922545",
+    "include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
+    "include\\reporting.h": "960e442e7e6e65e14ff3e5890cb8818e9641b5877436c76a48d1ff5f471eda04",
+    "tests\\test_ap_pairing.c": "b49fef7570d097421720d260959fadae374405ea153b6ebb8a951f9dfccc4b8d",
+    "tests\\test_board_keys.c": "fd4f68c69737665769a699dabacdc188ece84c2f7d9609e0eb149940446b94ae",
+    "tests\\test_board_uart.c": "185241b89cad029e0f13a77ff145d6bb8a73f2f71dd7431c922f83a8eb8fb019",
+    "tests\\test_boot_brand.c": "dbe5f4044bb896b86a87d7dc74a5cc63472e54287d561009bbbe0ebe71228b9f",
+    "tests\\test_factory_reset.c": "8523a1cd0c556df3718e636cf15a1e4a6d4e51adff176da508af86680f43a5e6",
+    "tests\\test_firmware.c": "32c2b779e2d9a3d291ee18b4f50cdf72eebeca9b1e1eda5bcb5b908b2b15b43d",
+    "tests\\test_main_integration.c": "5a43d31c459986b39f962b045d8ccfd45bea0a9accf1f3d8b24d5847f13f02d5",
+    "tests\\test_quota_date.c": "0a137d62f5c049acc2d99eb3ac1393a362bc28f0bfbb0adde27324219e56a473",
+    "tests\\test_r311_tuya.c": "37044b674bec744f1d0ba160c7b58909bb3ead4d64a2053c5a5edf5bc8b6adbe",
+    "tests\\test_reporting_adaptive.c": "d9939976a8aa982f7e1b07d63fea9746e290838f7b89e1b960b521665be15b18",
+    "tests\\test_rtc_datetime.c": "e79b293834d36dc155cde6a2c8b86b930f2420e2b2ee7acc64f824f6c76adcbe",
+    "tests\\test_tuya_wire.c": "91915d8969c4ae112c8f31cc7cdcc39ea5c2f14a40b08d8dd79b4dabb3c487ee",
+    "tests\\test_ui_display.c": "4b3d4fb12581b5954547edb6a938d5cd1afdf3bb340c0c2ba31656b7e4babd70",
+    "tests\\test_v2_adc.c": "34364aca1ecfb479d00e5f55d488d901528297d1f310d0f3d10f174c36b56d38",
+    "tests\\test_v2_control.c": "2225d27a728c2aa48d69e4e5c56e11defa9d7689935453c1d49740b9c5d0ef8b",
+    "tests\\test_v2_motor.c": "d0b5cb7c69fb788a211c2b55b29b829b580122f115575b4a40d3c62985d09eba",
+    "tests\\test_v2_ui.c": "da14802bc93c008b507a2f40b43b22bc679e881dfe80546c81fb09aa8df6242e",
+    "tests\\mock_hw\\HT66F2370.h": "39684ce3f987874fba2244909988e09f6a42295a2713de87ab1baa7ae0ea4c2b",
+    "tests\\tuya_schema_vectors.h": "2478e9481c9a7ac7872f816308d6a9754c1a0c1b2a9e0c74781f1f6f3ba0d946",
+    "tests\\v2_motor_oracle.h": "e6d540f326cb6ee20d2a97273e76502aec52c56248a7b2d3c8537e871ab846bc"
+  },
+  "runner_sha256": "6e8e5fcf9ef8460787d0597e263ba720ccd8b3765fa6f4792a13050fefac1d29",
+  "scope": "Host C integration and retained regressions. Preferred-instruction equivalence report is separate."
+}

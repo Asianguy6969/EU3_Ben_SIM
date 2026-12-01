@@ -1,0 +1,15 @@
+flowchart TD
+    EVENT["Button, app command, schedule or external-input event"] --> STATE["Resolve control state<br/>source, selection, permission and run request"]
+    STATE --> DEMAND["Normal demand<br/>preset, schedule, analogue or retained demand"]
+    DEMAND --> PRIME{"Priming still active?"}
+    PRIME -->|"Yes"| PT["Use priming target temporarily"]
+    PRIME -->|"No"| NT["Use normal demand"]
+    PT --> COMM{"Communication output inhibited?"}
+    NT --> COMM
+    COMM -->|"Yes"| ZERO["Transmit zero target<br/>Retain reference request and remaining prime"]
+    COMM -->|"No"| CMD["Generate motor request"]
+    ZERO --> DRIVE["Separate motor-driver board<br/>Physical protection is outside this model"]
+    CMD --> DRIVE
+    STATE --> VIEW["Panel and Tuya state projection"]
+    DRIVE --> FEEDBACK["Measured values and driver fault indication"]
+    FEEDBACK --> VIEW

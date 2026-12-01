@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1000" height="1414" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1000" height="1414"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-1414)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1000" height="1414" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="45" y="1370" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,2740) scale(1,-1)">EU3 / BEN5 5.0.0</text>
+			<text x="45" y="1335" style="font-family: Arial-Bold; font-size: 29px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2670) scale(1,-1)">Operating flow &amp; live reporting</text>
+			<text x="45" y="1309" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,2618) scale(1,-1)">Read top to bottom. Local control and communications keep running together.</text>
+			<polyline points="45 1290, 955 1290" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polyline points="45 50, 955 50" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<text x="45" y="29" style="font-family: Arial; font-size: 11px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,58) scale(1,-1)">SOURCE: original source/eu3-c-v2  |  Reviewed 01 Dec 2026  |  Bench candidate</text>
+			<text x="941.65234375" y="29" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,58) scale(1,-1)">02</text>
+			<rect x="45" y="1193" width="240" height="64" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="126.1103515625" y="1229.62" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2459) scale(1,-1)">POWER ON</text>
+			<text x="62.7001953125" y="1210.72" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2421) scale(1,-1)">Initialise hardware / ADC / RTC</text>
+			<rect x="380" y="1193" width="240" height="64" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="433.87939453125" y="1229.62" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2459) scale(1,-1)">RESTORE EEPROM</text>
+			<text x="392.25537109375" y="1210.72" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2421) scale(1,-1)">Settings + energy + report quota</text>
+			<rect x="715" y="1193" width="240" height="64" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="774.32421875" y="1229.62" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2459) scale(1,-1)">START SERVICES</text>
+			<text x="769.63134765625" y="1210.72" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2421) scale(1,-1)">rE5. 1 s / bEn5 1.5 s</text>
+			<polyline points="285 1225, 380 1225" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="380 1225, 373 1228.36, 373 1221.64" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="620 1225, 715 1225" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="715 1225, 708 1228.36, 708 1221.64" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="835 1193, 835 1159, 500 1159, 500 1124" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="500 1124, 503.36 1131, 496.64 1131" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<rect x="330" y="1072" width="340" height="52" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="374.0" y="1093.24" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,2186) scale(1,-1)">READ COMMANDS / SELECT OWNER</text>
+			<text x="45" y="1049" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,2098) scale(1,-1)">Panel + app + selected input source</text>
+			<polyline points="500 1072, 500 1031, 180 1031, 180 1009" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="180 1009, 183.36 1016, 176.64 1016" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="500 1072, 500 1031, 500 1031, 500 1009" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="500 1009, 503.36 1016, 496.64 1016" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="500 1072, 500 1031, 820 1031, 820 1009" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="820 1009, 823.36 1016, 816.64 1016" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<rect x="45" y="881" width="270" height="128" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="108.455078125" y="968.38" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1936) scale(1,-1)">MANUAL / OFF or din</text>
+			<text x="133.3037109375" y="949.48" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1898) scale(1,-1)">Preset 1 / 2 / 3</text>
+			<text x="81.794921875" y="930.5799999999999" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1861) scale(1,-1)">din only: STOP + startup gate</text>
+			<text x="95.97607421875" y="911.6800000000001" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1823) scale(1,-1)">Contact priority: 3 &gt; 2 &gt; 1</text>
+			<rect x="365" y="881" width="270" height="128" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="438.95166015625" y="968.38" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1936) scale(1,-1)">AUTO / OFF or din</text>
+			<text x="409.9365234375" y="949.48" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1898) scale(1,-1)">Valid clock + enabled timer</text>
+			<text x="386.79345703125" y="930.5799999999999" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1861) scale(1,-1)">Not paused; overlap: S3 &gt; S2 &gt; S1</text>
+			<text x="404.296875" y="911.6800000000001" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1823) scale(1,-1)">ON inclusive / OFF exclusive</text>
+			<rect x="685" y="881" width="270" height="128" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="735.2001953125" y="968.38" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1936) scale(1,-1)">ANALOGUE / 0-10 or 4-20</text>
+			<text x="716.32958984375" y="949.48" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1898) scale(1,-1)">Permission ON + filtered signal</text>
+			<text x="726.24853515625" y="930.5799999999999" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1861) scale(1,-1)">Apply start / stop hysteresis</text>
+			<text x="721.20703125" y="911.6800000000001" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1823) scale(1,-1)">Map to Power or Speed target</text>
+			<polyline points="180 881, 180 844, 500 844, 500 814" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="500 814, 503.36 821, 496.64 821" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="500 881, 500 844, 500 844, 500 814" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="500 814, 503.36 821, 496.64 821" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="820 881, 820 844, 500 844, 500 814" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="500 814, 503.36 821, 496.64 821" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<rect x="330" y="762" width="340" height="52" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="394.783935546875" y="782.9" style="font-family: Arial-Bold; font-size: 15px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1565) scale(1,-1)">NORMAL TARGET / 0 = STOP</text>
+			<text x="286.8623046875" y="733" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,1466) scale(1,-1)">Setup holds Auto interval / analogue demand; digital contact processing pauses.</text>
+			<polyline points="500 762, 500 751" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polyline points="500 720, 500 700" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="500 700, 503.36 707, 496.64 707" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<rect x="330" y="636" width="340" height="64" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="427.27587890625" y="672.62" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1345) scale(1,-1)">DRIVER AVAILABLE?</text>
+			<text x="388.16064453125" y="653.72" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1307) scale(1,-1)">Online + acceptable status / fault*</text>
+			<polyline points="330 668, 305 668, 305 454, 330 454" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="330 454, 323 457.36, 323 450.64" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<text x="186" y="681" style="font-family: Arial; font-size: 12px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,1362) scale(1,-1)">NO: zero target</text>
+			<polyline points="500 636, 500 592" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="500 592, 503.36 599, 496.64 599" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<text x="517" y="610" style="font-family: Arial-Bold; font-size: 11px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,1220) scale(1,-1)">YES</text>
+			<rect x="330" y="518" width="340" height="74" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="435.82080078125" y="569.0" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1138) scale(1,-1)">PRIMING / 0-10 min</text>
+			<text x="368.93115234375" y="550.1" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1100) scale(1,-1)">New nonzero request starts countdown</text>
+			<text x="379.41748046875" y="531.2" style="font-family: Arial-Bold; font-size: 14px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1062) scale(1,-1)">Use prime target, then normal target</text>
+			<polyline points="500 518, 500 484" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="500 484, 503.36 491, 496.64 491" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<rect x="330" y="424" width="340" height="60" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="390.214111328125" y="458.2900000000001" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,916) scale(1,-1)">UART1 / EXISTING MOTOR DRIVER</text>
+			<text x="372.485107421875" y="440.7400000000001" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,881) scale(1,-1)">Power command 07 / Speed command 03</text>
+			<rect x="733" y="518" width="222" height="72" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="781.523193359375" y="567.0" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1134) scale(1,-1)">DRIVER FEEDBACK</text>
+			<text x="770.325927734375" y="549.45" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1098) scale(1,-1)">Current / V / W / rpm / %</text>
+			<text x="801.3818359375" y="531.9" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,1063) scale(1,-1)">Status / faults</text>
+			<polyline points="670 454, 844 454, 844 518" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="844 518, 840.64 511, 847.36 511" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="844 590, 844 668, 670 668" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="670 668, 677 664.64, 677 671.36" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<text x="720" y="697" style="font-family: Arial; font-size: 12px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,1394) scale(1,-1)">No valid reply ~2 s: E66</text>
+			<rect x="45" y="494" width="230" height="101" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="59" y="572" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,1144) scale(1,-1)">ALL SOURCES</text>
+			<text x="59" y="550.0" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,1100) scale(1,-1)">OFF clears the run request.</text>
+			<text x="59" y="533.8" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,1067) scale(1,-1)">Zero demand cancels priming.</text>
+			<text x="59" y="517.6" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,1035) scale(1,-1)">Link recovery can re-prime.</text>
+			<text x="45" y="389" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,778) scale(1,-1)">* Code permits E02; driver states 5 / 10-13, other faults or offline status block demand.</text>
+			<text x="45" y="359" style="font-family: Arial-Bold; font-size: 15px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,718) scale(1,-1)">PARALLEL: TUYA / WBR3 REPORTING</text>
+			<rect x="45" y="268" width="200" height="66" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="82.1611328125" y="304.96000000000004" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,609) scale(1,-1)">TELEMETRY + STATE</text>
+			<text x="60.63671875" y="288.76" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,577) scale(1,-1)">Latest values / control replies</text>
+			<rect x="285" y="268" width="200" height="66" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="300.8212890625" y="304.96000000000004" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,609) scale(1,-1)">PRIORITY + REPORT POLICY</text>
+			<text x="310.6357421875" y="288.76" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,577) scale(1,-1)">Live values: change gates</text>
+			<rect x="525" y="268" width="190" height="66" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="578.66796875" y="304.96000000000004" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,609) scale(1,-1)">DAILY QUOTA</text>
+			<text x="548.2783203125" y="288.76" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,577) scale(1,-1)">3200 DPs / 1000 reserved</text>
+			<rect x="755" y="268" width="200" height="66" rx="6" ry="6" style="stroke: rgb(61%,71%,48%); stroke-linecap: butt; stroke-width: 1.5; fill: rgb(93%,94%,90%); fill-rule: evenodd;"/>
+			<text x="805.6669921875" y="304.96000000000004" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,609) scale(1,-1)">UART2 TO WBR3</text>
+			<text x="782.2998046875" y="288.76" style="font-family: Arial-Bold; font-size: 12px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,577) scale(1,-1)">252 ms DP frame spacing</text>
+			<polyline points="245 301, 285 301" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="285 301, 278 304.36, 278 297.64" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="485 301, 525 301" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="525 301, 518 304.36, 518 297.64" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="715 301, 755 301" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="755 301, 748 304.36, 748 297.64" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<polyline points="955 554, 974 554, 974 347, 145 347, 145 334" style="stroke: rgb(32%,49%,63%); stroke-linecap: butt; stroke-width: 1.35; fill: None; fill-rule: evenodd;"/>
+			<polygon points="145 334, 148.36 341, 141.64 341" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,49%,63%); fill-rule: evenodd;"/>
+			<text x="45" y="239.0" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,478) scale(1,-1)">Meaningful online changes can report anytime; a 300 s refresh also recovers unchanged readings.</text>
+			<text x="45" y="222.79999999999995" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,445) scale(1,-1)">The 30 s window is only for unknown-network control leases. Reporting limits do not stop local control.</text>
+			<rect x="45" y="85" width="285" height="104" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="59" y="166" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,332) scale(1,-1)">EEPROM JOURNALS</text>
+			<text x="59" y="144.0" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,288) scale(1,-1)">Settings: delayed incremental save</text>
+			<text x="59" y="127.79999999999995" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,255) scale(1,-1)">Energy + quota: separate records</text>
+			<text x="59" y="111.59999999999991" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,223) scale(1,-1)">CRC + commit-last recovery</text>
+			<rect x="352" y="85" width="292" height="104" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="366" y="166" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,332) scale(1,-1)">ENERGY / DP166</text>
+			<text x="366" y="144.0" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,288) scale(1,-1)">Integrate measured input power</text>
+			<text x="366" y="127.79999999999995" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,255) scale(1,-1)">Whole Wh: 600 s or run-to-stop</text>
+			<text x="366" y="111.59999999999991" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,223) scale(1,-1)">Persist before send; ACK tracked</text>
+			<rect x="666" y="85" width="289" height="104" rx="5" ry="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="680" y="166" style="font-family: Arial-Bold; font-size: 13px;fill: rgb(32%,49%,63%); stroke:none;" transform="translate(0,332) scale(1,-1)">MAIN LOOP CADENCE</text>
+			<text x="680" y="144.0" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,288) scale(1,-1)">Contacts 4 ms; UI / driver 20 ms</text>
+			<text x="680" y="127.79999999999995" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,255) scale(1,-1)">Analogue demand 100 ms</text>
+			<text x="680" y="111.59999999999991" style="font-family: Arial; font-size: 12px;fill: rgb(38%,45%,52%); stroke:none;" transform="translate(0,223) scale(1,-1)">Clock / priming / report timers 1 s</text>
+		</g>
+	</g>
+</svg>

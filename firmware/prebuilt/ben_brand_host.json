@@ -1,0 +1,55 @@
+{
+  "all_passed": true,
+  "inputs_unchanged": true,
+  "inputs_sha256": {
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\test_eu3_ben_brand.py": "2918c7bfa6b6323fdcfe9c0d04019d5efd99abb5cbef669d30f16b100969f717",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\vendor\\host_c\\tcc\\tcc.exe": "e9cb3e89e20a9efead83cc9e6b100314275634c2f705056da71f424ea9b0cdf0",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\deliverables\\EU3_C_r3.11_2026-11-25\\ui.c": "339f288a35a8af675f6006ec02137e259c7a8401258358035c3dcbfce6428925",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\ui.c": "7c7b8a80a43366511bcf1477b5f9a9d6ae750347bae22270a8b0fbeb871c6544",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tests\\test_factory_reset.c": "8523a1cd0c556df3718e636cf15a1e4a6d4e51adff176da508af86680f43a5e6",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tests\\test_boot_brand.c": "dbe5f4044bb896b86a87d7dc74a5cc63472e54287d561009bbbe0ebe71228b9f",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f"
+  },
+  "rows": [
+    {
+      "label": "current_boot",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "output": "PASS: BEN5 boot 37 sequences, 382 assertions\n"
+    },
+    {
+      "label": "current_factory",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "output": "PASS: factory reset 9 sequences, 181 assertions\n"
+    },
+    {
+      "label": "prior_r311_factory",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "output": "FAIL line17: shown[0]==a && shown[1]==b && shown[2]==c && shown[3]==d && leds==l\n"
+    }
+  ],
+  "negative_control_byte_identical": true,
+  "prior_boot_entry_absent": true,
+  "hardware_tested": false,
+  "reset_digits": [
+    80,
+    121,
+    237,
+    0
+  ],
+  "brand_digits": [
+    124,
+    121,
+    84,
+    109
+  ],
+  "reset_led_mask": 63,
+  "first_phase_ticks": 250,
+  "brand_ticks": 375,
+  "scope": "Display-only power-on overlay preserves supplied settings/application state; ten-second factory reset retains its own action path. Logical key/tick tests cover normal and wrapping clocks, held keys, OFF and app controls.",
+  "limits": "PC C tests do not execute physical startup, peripheral timing or actual saved-record load. Compiled overlay and startup-call checks are separate. No new full baseline-parity or hardware claim."
+}

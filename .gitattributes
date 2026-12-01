@@ -1,0 +1,5 @@
+# Preserve release bytes and checksum evidence across platforms.
+firmware/** -text
+*.pdf binary
+*.opt binary
+*.MTP binary

@@ -1,0 +1,23 @@
+flowchart TD
+    NORMAL["Normal status"] -->|"Hold SET 3 seconds"| ROOT["Setup root: Pri / SCHE / Cloc / StoP / Cont"]
+    ROOT -->|"Select Pri, OK"| PT["Priming target<br/>Power 5-100% or Speed 1000-2850 RPM"]
+    PT -->|"OK"| PM["Priming duration 00-10 minutes<br/>Two middle digits"]
+    PM -->|"OK"| ROOT
+    ROOT -->|"Select SCHE, OK<br/>Off/digital sources only"| S["Select S1 / S2 / S3"]
+    S -->|"OK"| EN["On / Off"]
+    EN -->|"OK"| ST["Schedule target"]
+    ST -->|"OK"| OH["ON hour"]
+    OH -->|"OK"| OM["ON minute"]
+    OM -->|"OK"| FH["OFF hour"]
+    FH -->|"OK"| FM["OFF minute"]
+    FM -->|"OK"| S
+    S -->|"SET"| ROOT
+    ROOT -->|"Select Cloc, OK"| CH["Clock hour"]
+    CH -->|"OK"| CM["Clock minute"]
+    CM -->|"OK"| ROOT
+    ROOT -->|"Select StoP, OK"| STOP["CL / OP / NOT"]
+    STOP -->|"OK or SET"| ROOT
+    ROOT -->|"Select Cont, OK"| MODE["n = Speed / P = Power<br/>Pending local mode"]
+    MODE -->|"OK or SET"| INPUT["OFF / din / 0-10 / 4-20<br/>Input changes apply immediately"]
+    INPUT -->|"OK or SET"| ROOT
+    ROOT -->|"Final SET: apply local mode and reevaluate Auto"| NORMAL

@@ -1,0 +1,125 @@
+{
+  "all_passed": true,
+  "inputs_unchanged": true,
+  "inputs_sha256": {
+    "source\\eu3-c-v2\\tuya.c": "3229bbe8997d2bc0fba9ca718b1cdbc03358c24cb6cd38a64a43f859b9dd07b5",
+    "source\\eu3-c-v2\\settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
+    "source\\eu3-c-v2\\application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
+    "source\\eu3-c-v2\\storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
+    "source\\eu3-c-v2\\rtc.c": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
+    "source\\eu3-c-v2\\include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
+    "source\\eu3-c-v2\\include\\reporting.h": "960e442e7e6e65e14ff3e5890cb8818e9641b5877436c76a48d1ff5f471eda04",
+    "source\\eu3-c-v2\\tests\\test_reporting_adaptive.c": "d9939976a8aa982f7e1b07d63fea9746e290838f7b89e1b960b521665be15b18",
+    "tools\\vendor\\host_c\\tcc\\tcc.exe": "e9cb3e89e20a9efead83cc9e6b100314275634c2f705056da71f424ea9b0cdf0",
+    "tools\\test_eu3_reporting_adaptive.py": "0e5aa80fc3d5a402b2f008fcdb8809cc4954cdee27e6ac874f4ba5d2f288aed0"
+  },
+  "results": [
+    {
+      "group": "steady",
+      "exit_code": 0,
+      "output": "steady24h reports=1876 measurements=1670 energy=143 clock=1\nPASS steady cases=1 assertions=1146123\n",
+      "seconds": 1.36
+    },
+    {
+      "group": "quiet",
+      "exit_code": 0,
+      "output": "quiet24h reports=1504 measurements=1441 maximum_age_refresh=yes control_duplicates=no\nPASS quiet cases=1 assertions=1139021\n",
+      "seconds": 1.312
+    },
+    {
+      "group": "noise",
+      "exit_code": 0,
+      "output": "noisy24h reports=1876 early_measurements=510 early_energy=0\nPASS noise cases=1 assertions=1146259\n",
+      "seconds": 1.313
+    },
+    {
+      "group": "burst",
+      "exit_code": 0,
+      "output": "burst early_measurements=5 early_energy=0 repeated_control_ack=yes\nPASS burst cases=1 assertions=3967\n",
+      "seconds": 0.015
+    },
+    {
+      "group": "energy",
+      "exit_code": 0,
+      "output": "energy_600s_and_stop reports=2 pending_wh=103\nPASS energy cases=1 assertions=10887\n",
+      "seconds": 0.032
+    },
+    {
+      "group": "quota",
+      "exit_code": 0,
+      "output": "quota background=2200 priority=1000 wire_ceiling=3200 reboot_refill=no\nPASS quota cases=2 assertions=116318\n",
+      "seconds": 0.031
+    },
+    {
+      "group": "clock",
+      "exit_code": 0,
+      "output": "clock startup_once=yes invalid_rejected=yes duplicate_rejected=yes periodic_dp123=no query_and_set=yes\nPASS clock cases=2 assertions=66744\n",
+      "seconds": 0.094
+    },
+    {
+      "group": "recovery",
+      "exit_code": 0,
+      "output": "stable_receiver_recovery all_five_latest=yes within305s=yes clock_unchanged=yes\nPASS recovery cases=1 assertions=6239\n",
+      "seconds": 0.031
+    },
+    {
+      "group": "uart_recovery",
+      "exit_code": 0,
+      "output": "UART_failure1800 attempts=30 first_retry_within60s=yes latest_within65s=yes heartbeats=30\nPASS uart_recovery cases=1 assertions=27198\n",
+      "seconds": 0.0
+    },
+    {
+      "group": "tolerances",
+      "exit_code": 0,
+      "output": "tolerance_boundaries vectors=15 both_directions=yes fractional_percent=yes high_power32bit=yes controls_required=no\nPASS tolerances cases=30 assertions=64232\n",
+      "seconds": 0.047
+    },
+    {
+      "group": "drift",
+      "exit_code": 0,
+      "output": "gradual_change reference=last_reported percentage_reference_updates=yes\nPASS drift cases=1 assertions=2570\n",
+      "seconds": 0.016
+    },
+    {
+      "group": "zero",
+      "exit_code": 0,
+      "output": "zero_noise suppressed=yes confirmed_stop_start_feedback=yes voltage_not_forced=yes\nPASS zero cases=1 assertions=2411\n",
+      "seconds": 0.0
+    },
+    {
+      "group": "coalescing",
+      "exit_code": 0,
+      "output": "measurement_gap minimum5s=yes latest_pending_value=yes\nPASS coalescing cases=1 assertions=2047\n",
+      "seconds": 0.016
+    },
+    {
+      "group": "failed_reference",
+      "exit_code": 0,
+      "output": "failed_measurement cache_not_advanced=yes failure_charged=yes retry_backoff=yes\nPASS failed_reference cases=1 assertions=2929\n",
+      "seconds": 0.015
+    },
+    {
+      "group": "staggered",
+      "exit_code": 0,
+      "output": "staggered_status_then_samples stop_zero=yes start_positive=yes opposite_noise_suppressed=yes voltage_not_forced=yes\nPASS staggered cases=1 assertions=3143\n",
+      "seconds": 0.016
+    }
+  ],
+  "compile_command": [
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\tools\\vendor\\host_c\\tcc\\tcc.exe",
+    "-Wall",
+    "-IC:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tests\\test_reporting_adaptive.c",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\tuya.c",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\settings.c",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\application.c",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\storage.c",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\rtc.c",
+    "-o",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\reporting_adaptive.exe"
+  ],
+  "compile_output": "",
+  "hardware_tested": false,
+  "scope": "Real application/settings/Tuya/RTC/persistent quota and energy C; 24-hour quiet, noisy steady and continuous-activity simulations; bounded unchanged-measurement refresh after modeled downstream loss; UART-failure backoff and latest-value recovery; percentage and absolute tolerance boundaries in both directions, slow drift from the last successful report, no-control measurement triggers, near-zero noise suppression, confirmed run transitions including status-before-measurement stop/start samples and suppressed opposite-direction zero noise, coalescing and failed-send cache retention; finite shared early-update pool; prompt commands; one-shot stopped-energy flush; persistent total and priority allowance; startup-only time acquisition and nonperiodic clock DP.",
+  "limits": "PC compiler with physical UART, EEPROM and I2C mocks. No Holtek machine-code execution, electrical timing, WBR3 protocol implementation, Tuya cloud billing, or Smart Life UI is modeled."
+}

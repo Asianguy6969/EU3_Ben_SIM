@@ -1,0 +1,886 @@
+{
+  "schema_version": 1,
+  "firmware_version": "1.1.3",
+  "reference_sha256": "0ef5aa4b30991dd451a2cf1b2da980f14eb765b6ff5cfaf1f1c5393f3d6c20c8",
+  "compiled_MTP_sha256": "cfe66b6a0e8b7606deb4a9be5edbd24576f80831c62d9ccc5d635a8edd9b2070",
+  "hardware_tested": false,
+  "full_UI_equivalence_established": false,
+  "known_unresolved_mismatch_count": 3,
+  "behavior_count": 29,
+  "entries": [
+    {
+      "id": "physical_keys",
+      "behavior": "All eight physical keys map to their intended actions.",
+      "requirement_origin": "user bug report",
+      "exact_reference_evidence": [
+        "Preferred3F6B..3FB3; ROM byte table07C0..07ED; dispatch6000/6061..6068."
+      ],
+      "current_C_tests": [
+        "tests/test_board_keys.c: matrix_tests and panel_tests; build/key_tests.json"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled UI receives logical masks; native physical scanner and actual electrical switch/row behavior are not executed here."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "root_labels",
+      "behavior": "Pri left-side i, lowercase o in StoP, and exact root labels.",
+      "requirement_origin": "user bug report",
+      "exact_reference_evidence": [
+        "Preferred2C05..2C29 literal glyph arguments; analysis/button-map/baseline-audit.json"
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_ui_display.c: labels"
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "case_ids": [
+          "root_up_mode0",
+          "analog_skip_SCHE_mode0_source2",
+          "analog_skip_SCHE_mode0_source3",
+          "root_up_mode1",
+          "analog_skip_SCHE_mode1_source2",
+          "analog_skip_SCHE_mode1_source3"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "boundary": "Logical UI masks and supplied ticks; real display buffer, no replaced firmware functions."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled smoke asserts Pri/SCHE/Cloc; remaining label variants rely on host checks and original literals."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "bounded_compiled_UI_pass",
+      "hardware_tested": false
+    },
+    {
+      "id": "submenu_labels",
+      "behavior": "Match S1/S2/S3 and input/Stop/mode submenu glyphs and positions.",
+      "requirement_origin": "exact preferred baseline",
+      "exact_reference_evidence": [
+        "Preferred265E..266D,29AB..29EE,2A6C..2A8E,2BA2..2BAF."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_ui_display.c: timer_labels, submenu_labels"
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "case_ids": [
+          "timer_up_mode0",
+          "timer_up_mode1"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "boundary": "Logical UI masks and supplied ticks; real display buffer, no replaced firmware functions."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "All submenu combinations, blink phases and mode/input changes are not run from the compiled MTP."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "bounded_compiled_UI_pass",
+      "hardware_tested": false
+    },
+    {
+      "id": "numeric_blink",
+      "behavior": "Blink the selected numeric setting while editing.",
+      "requirement_origin": "user bug report",
+      "exact_reference_evidence": [
+        "Original display routines use181.2 blink state; individual glyph patterns previously recovered."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_ui_display.c: numeric_blink, numeric_limits, clock_edit"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "No compiled all-editor blink-phase matrix; native blink cadence and concurrent main-loop work not compared."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "prime_duration_center",
+      "behavior": "Priming duration is exactly two centered digits:00,05,10.",
+      "requirement_origin": "user bug report",
+      "exact_reference_evidence": [
+        "Preferred2C48..2C93."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_ui_display.c: centered_prime_time"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled priming-duration smoke verifies setting mutations, not all centered numeral patterns/blink phases."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "held_clock",
+      "behavior": "Clock separator and time are shown while OK is held; release removes the clock immediately.",
+      "requirement_origin": "user bug report",
+      "exact_reference_evidence": [
+        "Preferred231E..24AE;24AE sets second-digit bit7; F7 copied at2D00..2D01. Immediate release is also an explicit user requirement."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_ui_display.c: clock_separator, clock_release, held_clock; source/eu3-c-v2/tests/test_v2_ui.c: analogue_status_tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "case_ids": [
+          "held_clock_mode0",
+          "clock_release_mode0",
+          "held_clock_mode1",
+          "clock_release_mode1"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "boundary": "Logical UI masks and supplied ticks; real display buffer, no replaced firmware functions."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled cases cover stopped12:34; long hold, invalid RTC, fault/Auto/menu interactions remain host-only."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "bounded_compiled_UI_pass",
+      "hardware_tested": false
+    },
+    {
+      "id": "SET_setup_threshold",
+      "behavior": "SET enters setup after3seconds of continuous hold.",
+      "requirement_origin": "user bug report and supplied diagram",
+      "exact_reference_evidence": [
+        "Supplied menu diagram says3seconds; preferred setup entry3403 sets menu hold."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_ui_display.c: set_elapsed; tests/test_main_integration.c: set_load"
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "case_ids": [
+          "root_up_mode0",
+          "prime_live_SET_mode0_field0",
+          "prime_live_SET_mode0_field1",
+          "root_up_mode1",
+          "prime_live_SET_mode1_field0",
+          "prime_live_SET_mode1_field1"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "boundary": "Logical UI masks and supplied ticks; real display buffer, no replaced firmware functions."
+      },
+      "timed_main_host_cases": [
+        "set_load"
+      ],
+      "sequences_or_timing_not_covered": [
+        "Compiled smoke asserts749/750 supplied4ms ticks after debounce; physical bounce, ISR preemption and native main latency are not simulated."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "bounded_compiled_UI_pass",
+      "hardware_tested": false
+    },
+    {
+      "id": "quick_SET_auto",
+      "behavior": "A short SET selects Auto when permitted.",
+      "requirement_origin": "user requirement",
+      "exact_reference_evidence": [
+        "Supplied menu diagram quickSET; preferred Auto handler619D and ownership gates in v2_reference_tests.json."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_firmware.c: ui_tests; tests/test_main_integration.c: set_short"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [
+        "set_short"
+      ],
+      "sequences_or_timing_not_covered": [
+        "No compiled physical-short-SET-to-Auto UI execution case; concurrent menu/held-clock interactions remain incomplete."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "factory_reset_hold",
+      "behavior": "Preferred-v2 factory reset uses the recovered10second threshold and persists reset request.",
+      "requirement_origin": "user-selected exact preferred baseline",
+      "exact_reference_evidence": [
+        "Native threshold evidence retained in prior v2 work; supplied older diagram says15seconds and is not used to override preferred-v2 behavior."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: factory_threshold_tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "No compiled threshold/reset/UI-plus-EEPROM-and-WiFi end-to-end test. Exact threshold source address is not bound in a dedicated native report here."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "pairing_chord",
+      "behavior": "Holding both arrows requests WiFi pairing and displays AP.",
+      "requirement_origin": "supplied diagram",
+      "exact_reference_evidence": [
+        "Original chord lookup07E7 returns keyID9; diagram specifies5seconds."
+      ],
+      "current_C_tests": [
+        "tests/test_board_keys.c: panel_tests; source/eu3-c-v2/tests/test_firmware.c: ui_tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Host call-count threshold; actual elapsed time under native load, network response and170second AP timeout are unverified."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "OFF_leaves_Auto",
+      "behavior": "Short OFF exits Auto and stops, rather than leaving a paused Auto selection.",
+      "requirement_origin": "explicit user override of earlier behavior",
+      "exact_reference_evidence": [
+        "This is an intentional user requirement; no exact preferred-behavior equivalence assertion."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_ui_display.c: off_exits_auto; source/eu3-c-v2/tests/test_firmware.c: ui_tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "No compiled OFF/Auto/clock/overlay matrix. App mode-stop native tests cover a different command path."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "presets_leave_Auto",
+      "behavior": "Physical1/2/3 leave Auto and select the corresponding manual preset.",
+      "requirement_origin": "explicit user override",
+      "exact_reference_evidence": [
+        "User-confirmed1.1.0 bug; deliberately replaces the earlier physical1-resumes-Auto inference."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: preset_exit_auto_tests; source/eu3-c-v2/tests/test_ui_display.c: preset_targets; build/ui_preset_auto_regression.json"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Host active/paused/no-interval matrix is covered; compiled physical UI Auto-to-manual selection is absent."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "manual_target_display",
+      "behavior": "Manual1/2/3 display configured targets in both modes, including priming, rather than stale measured feedback.",
+      "requirement_origin": "user bug report",
+      "exact_reference_evidence": [
+        "User explicit requirement; preferred target renderer29FD..2A4A supplies supporting commanded-target context."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_ui_display.c: preset_targets"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled smoke presses preset1 but does not assert all six target displays or feedback changes."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "analog_display",
+      "behavior": "Analogue enabled idle shows0; Stop showsOFF; enable/physical1 restores0 or signal value.",
+      "requirement_origin": "user clarification and exact preferred baseline",
+      "exact_reference_evidence": [
+        "analysis/preferred-v2/analog_display_native.json:64 complete original2CE7 display cases.",
+        "analog_sequence_native_c.json:56 native/control sequences."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: analogue_status_tests; build/ui_analog_regression.json; tests/test_main_integration.c: analog_display"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [
+        "analog_display mode0/1 source2/3 ADC0/2000"
+      ],
+      "sequences_or_timing_not_covered": [
+        "Actual-new-MTP analogue numeric execution exists separately, but physical display/Stop/enable sequence is not executed from the new MTP."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "app_wakes_display",
+      "behavior": "Accepted app controls wake a panel blanked after180seconds without changing its menu by wake alone.",
+      "requirement_origin": "user bug report",
+      "exact_reference_evidence": [
+        "Explicit user requirement; no full preferred wake-sequence comparison asserted."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: app_wake_tests; tests/test_tuya_wire.c; build/ui_preset_auto_regression.json"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "UI flag consumption and Tuya acceptance are separate host checks; compiled command-to-sleeping-panel wake sequence absent."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "display_sleep",
+      "behavior": "Status display blanks after180seconds, with fault/held-clock exceptions.",
+      "requirement_origin": "existing reconstructed behavior",
+      "exact_reference_evidence": [
+        "Preferred018B countdown6AF4..6B04; original wake paths6000 and network path3FCC."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: app_wake_tests; source/eu3-c-v2/tests/test_ui_display.c: held_clock"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "No exhaustive native sleep comparison including fault, network state, simultaneous keys or menus."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "local_vs_app_mode",
+      "behavior": "Local mode draft commits at final rootSET; changed app mode stops and closes setup; same app mode preserves draft.",
+      "requirement_origin": "exact preferred baseline and user mode-stop bug",
+      "exact_reference_evidence": [
+        "Preferred7A00 local commit and7ED0 changedAPP mode; v2_reference_tests.json."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: local_mode_tests, app_mode_menu_exit_tests; tests/test_main_integration.c: mode_stop"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [
+        "mode_stop mode0/1",
+        "mode_stop_no_handshake mode0/1"
+      ],
+      "sequences_or_timing_not_covered": [
+        "Compiled native Tuya mode-stop replies are covered in separate reports; compiled UI menu draft/application exit consumption is not."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "schedule_live_hold",
+      "behavior": "Schedule fields change live while setup freezes interval selection until final rootSET; target/prime progression remain live.",
+      "requirement_origin": "exact preferred baseline overrides earlier transaction assumption",
+      "exact_reference_evidence": [
+        "schedule_ui_probe.json:3607..3A03,3403,65E9,1C4D..1CD7,6B1E..6B2B,3E1E,3F36,3F62."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: schedule_menu_tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "No new compiled UI full schedule-field walk, Auto boundary crossing, RTC change, command interleaving or persistence/power-cycle sequence."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "schedule_intervals",
+      "behavior": "Mode-specific schedules support overnight/full-day intervals, exclusive end and highest-numbered overlap priority.",
+      "requirement_origin": "exact preferred baseline",
+      "exact_reference_evidence": [
+        "schedule_ui_probe.json: comparator6423, scheduler64E2."
+      ],
+      "current_C_tests": [
+        "tests/test_v2_control.c; tests/test_firmware.c scheduler tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "No compiled UI-to-scheduler end-to-end day/overlap run. Host arithmetic and original routine cases are distinct evidence."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "menu_arrow_order",
+      "behavior": "Physical UP increments root/timer/input/Stop choices; DOWN decrements.",
+      "requirement_origin": "exact preferred baseline, corrected1.1.3",
+      "exact_reference_evidence": [
+        "ui_menu_native.json:6000/6061..6068,3A04,3B20;104 native-dispatch cases."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: menu_arrow_tests, stop_live_tests; tests/test_board_keys.c: native menu arrow order; build/ui_menu_regression.json"
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "case_ids": [
+          "root_up_mode0",
+          "timer_up_mode0",
+          "stop_live_SET_mode0",
+          "root_up_mode1",
+          "timer_up_mode1",
+          "stop_live_SET_mode1"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "boundary": "Logical UI masks and supplied ticks; real display buffer, no replaced firmware functions."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled input arrows and every wrap/direction are not in the20-case smoke; host/native-reference matrices cover them."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "bounded_compiled_UI_pass",
+      "hardware_tested": false
+    },
+    {
+      "id": "analog_SCHE_skip",
+      "behavior": "Analogue input root navigation omits SCHE.",
+      "requirement_origin": "exact preferred baseline, corrected1.1.3",
+      "exact_reference_evidence": [
+        "ui_menu_native.json:3A57..3A68 and3B72..3B86."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: analogue_menu_order_tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "case_ids": [
+          "analog_skip_SCHE_mode0_source2",
+          "analog_skip_SCHE_mode0_source3",
+          "analog_skip_SCHE_mode1_source2",
+          "analog_skip_SCHE_mode1_source3"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "boundary": "Logical UI masks and supplied ticks; real display buffer, no replaced firmware functions."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled smoke covers forward Pri\u2192Cloc; reverse and all root cycles are host/reference only."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "bounded_compiled_UI_pass",
+      "hardware_tested": false
+    },
+    {
+      "id": "prime_live_commit",
+      "behavior": "Pri target/shared duration update on arrows and survive SET orOK.",
+      "requirement_origin": "exact preferred baseline, corrected1.1.3",
+      "exact_reference_evidence": [
+        "ui_menu_native.json:3AC8/3BE1,3AD4/3BED,3F1B..3F35."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: prime_live_tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "case_ids": [
+          "prime_live_SET_mode0_field0",
+          "prime_live_SET_mode0_field1",
+          "prime_live_SET_mode1_field0",
+          "prime_live_SET_mode1_field1"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "boundary": "Logical UI masks and supplied ticks; real display buffer, no replaced firmware functions."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled smoke covers UP+SET in both modes/fields; DOWN, limits and EEPROM durability remain separate/host checks."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "bounded_compiled_UI_pass",
+      "hardware_tested": false
+    },
+    {
+      "id": "stop_live_commit",
+      "behavior": "Stop-contact setting updates on arrows and survives SET orOK.",
+      "requirement_origin": "exact preferred baseline, corrected1.1.3",
+      "exact_reference_evidence": [
+        "ui_menu_native.json:3A34/3B50 and3F50..3F5A."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: stop_live_tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "case_ids": [
+          "stop_live_SET_mode0",
+          "stop_live_SET_mode1"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "boundary": "Logical UI masks and supplied ticks; real display buffer, no replaced firmware functions."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled smoke covers CL\u2192OP viaUP+SET; contact signals during the edit and all enums/directions not integrated."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "bounded_compiled_UI_pass",
+      "hardware_tested": false
+    },
+    {
+      "id": "priming_arrow_guard",
+      "behavior": "Ignore status-screen preset arrows throughout priming.",
+      "requirement_origin": "exact preferred baseline, corrected1.1.3",
+      "exact_reference_evidence": [
+        "ui_menu_native.json:3AF5..3AF8 and3C10..3C13."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: preset_priming_arrow_tests"
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "case_ids": [
+          "priming_arrow_mode0",
+          "priming_arrow_mode1"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "boundary": "Logical UI masks and supplied ticks; real display buffer, no replaced firmware functions."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Compiled smoke covers preset1/UP in both modes; all presets/directions and final-second race are not compiled-tested."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "bounded_compiled_UI_pass",
+      "hardware_tested": false
+    },
+    {
+      "id": "clock_SET_commit",
+      "behavior": "Leaving clock editing with SET retains the edited clock and requests an RTC write.",
+      "requirement_origin": "exact preferred baseline",
+      "exact_reference_evidence": [
+        "ui_remaining_mismatches.json: original key6000\u21923BC9 then3F49..3F4F;181.7 consumed at6997."
+      ],
+      "current_C_tests": [
+        "analysis/preferred-v2/ui_remaining_probe.c: clock_SET; existing clock_edit test covers only OK confirmation."
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "matches_reference": false,
+        "case_ids": [
+          "clock_SET"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "case_collection": "known_parity_cases",
+        "actual": [
+          754,
+          0
+        ],
+        "preferred_expected": [
+          814,
+          1
+        ],
+        "boundary": "Actual immutable1.1.3 UI machine code, real board_display, supplied logical keys/ticks; no firmware function replacements."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Clock minute-phase SET, invalid RTC, write failure and simultaneous app/RTC changes are not covered."
+      ],
+      "known_mismatch": {
+        "repro": "12:34 \u2192 setup/Cloc \u2192 hourUP \u2192 SET",
+        "preferred": "13:34; RTC-write request set",
+        "current_C": "12:34; no RTC-write request",
+        "report": "analysis/preferred-v2/ui_remaining_mismatches.json",
+        "confirmed_in_compiled_new_MTP": true
+      },
+      "acceptance_status": "known_unresolved_mismatch",
+      "hardware_tested": false
+    },
+    {
+      "id": "prime_editor_timeout",
+      "behavior": "Stopped priming editor expires after its native30second inactivity timer.",
+      "requirement_origin": "exact preferred baseline",
+      "exact_reference_evidence": [
+        "ui_remaining_mismatches.json:0D48 initializes1CD=30;6B16 decrements;6276..62BF expiry restores savedSpeed Pri/duration and closes."
+      ],
+      "current_C_tests": [
+        "analysis/preferred-v2/ui_remaining_probe.c: idle_prime_editor; no passing equivalent production test."
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "matches_reference": false,
+        "case_ids": [
+          "idle_prime_editor"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "case_collection": "known_parity_cases",
+        "actual": [
+          1550,
+          2
+        ],
+        "preferred_expected": [
+          1500,
+          0
+        ],
+        "boundary": "Actual immutable1.1.3 UI machine code, real board_display, supplied logical keys/ticks; no firmware function replacements."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Only stoppedSpeed target case confirmed; running/Auto, power-mode rollback, all editor states and menu-hold cleanup need distinct evidence."
+      ],
+      "known_mismatch": {
+        "repro": "StoppedSpeed Pri1500 \u2192 UP1550 \u2192 wait30seconds",
+        "preferred": "Revert1500, close editor",
+        "current_C": "Retain1550 and remain in editor after31seconds",
+        "report": "analysis/preferred-v2/ui_remaining_mismatches.json",
+        "confirmed_in_compiled_new_MTP": true
+      },
+      "acceptance_status": "known_unresolved_mismatch",
+      "hardware_tested": false
+    },
+    {
+      "id": "preset_first_arrow_after_idle",
+      "behavior": "After the native preset-edit timer expires, the first arrow activates editing; the next changes the preset.",
+      "requirement_origin": "exact preferred baseline",
+      "exact_reference_evidence": [
+        "ui_remaining_mismatches.json:3C10..3C38,3508,181.3 editor flag and0D48 timer."
+      ],
+      "current_C_tests": [
+        "analysis/preferred-v2/ui_remaining_probe.c: preset_first_arrow; existing status-arrow tests assume immediate edit."
+      ],
+      "compiled_new_MTP_test": {
+        "present": true,
+        "matches_reference": false,
+        "case_ids": [
+          "preset_first_arrow"
+        ],
+        "report": "analysis/preferred-v2/compiled_ui_smoke.json",
+        "case_collection": "known_parity_cases",
+        "actual": [
+          61,
+          62
+        ],
+        "preferred_expected": [
+          60,
+          61
+        ],
+        "boundary": "Actual immutable1.1.3 UI machine code, real board_display, supplied logical keys/ticks; no firmware function replacements."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "Full elapsed native key/main sequence, opposite arrow, all presets/modes, Auto and transition from priming remain untested."
+      ],
+      "known_mismatch": {
+        "repro": "Manual60%, no priming \u2192 wait for edit timer expiry \u2192 UP \u2192 UP",
+        "preferred": "60 then61",
+        "current_C": "61 then62",
+        "report": "analysis/preferred-v2/ui_remaining_mismatches.json",
+        "confirmed_in_compiled_new_MTP": true
+      },
+      "acceptance_status": "known_unresolved_mismatch",
+      "hardware_tested": false
+    },
+    {
+      "id": "fault_display_priority",
+      "behavior": "Known and unknown faults retain priority over ordinary values; held clock priority follows user behavior.",
+      "requirement_origin": "user parity expectation",
+      "exact_reference_evidence": [
+        "Preferred fault/display literals and supplied DP fault list; complete priority matrix not independently recovered."
+      ],
+      "current_C_tests": [
+        "source/eu3-c-v2/tests/test_v2_ui.c: analogue_status_tests; source/eu3-c-v2/tests/test_ui_display.c: preset_targets"
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [],
+      "sequences_or_timing_not_covered": [
+        "No compiled fault/Auto/value/menu/clock/sleep priority matrix; alarm onset during editor or pairing not covered."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    },
+    {
+      "id": "whole_panel_main_flow",
+      "behavior": "Complete physical menu flows coexist correctly with UART, RTC, scheduler and persistence.",
+      "requirement_origin": "user functional-equivalence objective",
+      "exact_reference_evidence": [
+        "No single whole-original-controller execution oracle exists."
+      ],
+      "current_C_tests": [
+        "build/main_integration_tests.json:23 actual-production-main host scenarios; build/key_tests.json separately tests physical scan\u2192UI."
+      ],
+      "compiled_new_MTP_test": {
+        "present": false,
+        "case_ids": [],
+        "report": null,
+        "boundary": "No behavior-specific compiled UI execution test located."
+      },
+      "timed_main_host_cases": [
+        "set_load",
+        "set_short",
+        "6 command cases",
+        "4 mode_stop cases",
+        "8 analog_display cases",
+        "2 quota cases",
+        "eeprom_recovery"
+      ],
+      "sequences_or_timing_not_covered": [
+        "Main model only holdsSET/shortSET and app command sequences; no multi-key SCHE/Cloc/Cont editing, scheduler boundary during menus, injected native interrupts or physical board run."
+      ],
+      "known_mismatch": null,
+      "acceptance_status": "host_or_reference_only",
+      "hardware_tested": false
+    }
+  ],
+  "host_evidence_freshness": [
+    {
+      "report": "source\\eu3-c-v2\\build\\v2_all_tests.json",
+      "reported_checks_passed": true,
+      "recorded_current_sources_match": true,
+      "source_mismatches": [],
+      "recorded_source_count": 26
+    },
+    {
+      "report": "source\\eu3-c-v2\\build\\ui_menu_regression.json",
+      "reported_checks_passed": true,
+      "recorded_current_sources_match": true,
+      "source_mismatches": [],
+      "recorded_source_count": 5
+    },
+    {
+      "report": "source\\eu3-c-v2\\build\\main_integration_tests.json",
+      "reported_checks_passed": true,
+      "recorded_current_sources_match": true,
+      "source_mismatches": [],
+      "recorded_source_count": 13
+    },
+    {
+      "report": "source\\eu3-c-v2\\build\\key_tests.json",
+      "reported_checks_passed": true,
+      "recorded_current_sources_match": true,
+      "source_mismatches": [],
+      "recorded_source_count": 7
+    }
+  ],
+  "current_UI_source_matches_immutable_release": true,
+  "compiled_test_summary": {
+    "bounded_regression_cases": 20,
+    "bounded_regression_failed": 0,
+    "additional_parity_cases": 3,
+    "additional_parity_failed": 3,
+    "unchanged1_1_2_expected_failures": 16,
+    "report": "analysis/preferred-v2/compiled_ui_smoke.json"
+  },
+  "source_and_evidence_sha256": {
+    "analysis\\preferred-v2\\build_ui_acceptance_coverage.py": "96531e186ee177f80ecaa8606cd856c89e1369a2e60c846a5b827ab979c65862",
+    "analysis\\preferred-v2\\compiled_ui_smoke.json": "7e3dd0e8b96a82588b2c46acd2430339d505f63be89c1d7d7cf1e8a0dafaacfa",
+    "analysis\\preferred-v2\\ui_remaining_mismatches.json": "70460737df4de9e34c0c0956123914231fbaca0f194ca79b74eb14aa7be669f2",
+    "analysis\\preferred-v2\\ui_menu_native.json": "2c775e16c7ca1648d790a8f312a865e69f08a473a40c93b6068cf53bed7d0000",
+    "analysis\\preferred-v2\\schedule_ui_probe.json": "39589f0fd9a4a844d9cb3b3ba4c46b75d23d48965e3bc7ac95b389a7206933bc",
+    "analysis\\preferred-v2\\analog_display_native.json": "dc0f67f26a4187f0f20ff89e99cf40d14ae11f22548aabfc0ffd961f7c508086",
+    "analysis\\preferred-v2\\analog_sequence_native_c.json": "4eb2219b8cd5a1f1b610b482698fd8646bf6be591f8ea468324f5015baad3f2a",
+    "deliverables\\EU3_C_v2_reference_1.1.3_2026-11-24\\EU3_C.MTP": "cfe66b6a0e8b7606deb4a9be5edbd24576f80831c62d9ccc5d635a8edd9b2070",
+    "deliverables\\EU3_C_v2_reference_1.1.3_2026-11-24\\build\\ide_build.json": "e639b9de8dc52925febf0469e1a511d7ac7d0357724b753deaef6cbf9b9f4f82",
+    "source\\eu3-c-v2\\ui.c": "c68fbf7684622ba4ab38475ddee8b879e6c50484dc148540cbe37767b97ba663",
+    "source\\eu3-c-v2\\tests\\test_v2_ui.c": "55dd14eefb0308f5b75dbab1d3849e71d3513fb994a5fa261ecad6aa5c78c064",
+    "source\\eu3-c-v2\\tests\\test_ui_display.c": "b82da03b7ba0f2001f25c2e1a62aeb710e1a50b59e5dee74e4a6fe5bb2e10fd2",
+    "source\\eu3-c-v2\\tests\\test_firmware.c": "c549c2994ad6b287e39a2b57967feca2ed51da0e771af977c73b44eb43ef3fff",
+    "source\\eu3-c-v2\\tests\\test_board_keys.c": "a8da922b27771288e8b68260939fd073524015f56738d68a5381748e4b560f33",
+    "source\\eu3-c-v2\\tests\\test_main_integration.c": "0b909a434ca40c47f2ef3da7707e513a180e8548de6b6e6e1a7b7a95961b1474",
+    "source\\eu3-c-v2\\build\\v2_all_tests.json": "7ccfa8d7d5747a2caf38f494d89b1d16ad9ab349c5062f88ebae58e2437a55b5",
+    "source\\eu3-c-v2\\build\\ui_menu_regression.json": "769c48bcfdd2a64d2f0edf84e4e58ccdf057943d738a88dc43ac7df45c2e707a",
+    "source\\eu3-c-v2\\build\\main_integration_tests.json": "8ffdbc16f6f01ac8dad03a5083459940442b8d76a8009f5a8097636a4b9340bc",
+    "source\\eu3-c-v2\\build\\key_tests.json": "11c870d9cf0ccb9a1f2ea4a385e8980f8e173da35ba3cd8d5e145467a9023bb3"
+  },
+  "acceptance_note": "Passing bounded host/reference/native tests cannot substitute for the missing sequences. Three independently reproduced differences remain unresolved; no complete-match or board-validation claim is justified."
+}

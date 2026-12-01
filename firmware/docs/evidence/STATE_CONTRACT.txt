@@ -1,0 +1,98 @@
+Preferred-MTP analogue handoff: bounded state contract
+Reference SHA256: 0ef5aa4b30991dd451a2cf1b2da980f14eb765b6ff5cfaf1f1c5393f3d6c20c8
+
+Scope and evidence
+------------------
+oracle.py executes original instruction sequences from the exact selected MTP.
+native_sequences.json contains 120 scenarios and 2,744 observed states. Every
+event executes the ordinary motor query at1D55, including demand choice,
+conversion and checksum. Execution stops at1B62, before UART1 transmission.
+The actual display routine2CE7 and DP101 projection0991 run on copied state.
+check_contract.py verifies584 specific observations and writes state_contract.json.
+Both reports bind their inputs by SHA256 and verify them unchanged.
+
+This is not a full boot/system simulation. Initial RAM describes a normal
+communication state with all analog/DI service gates enabled. Filtered ADC
+counts, received driver frames and periodic services are explicit inputs.
+The analog service304D is invoked when an op2 event is supplied. A contact
+event invokes3306 exactly the specified number of times, corresponding to its
+4ms service opportunities. Each op7 is one explicit second-counter service.
+Contact calls do not silently advance the seconds counter. Motor command
+generation follows every event. Reports contain exact stopping boundaries.
+No motor-driver electronics, actual rotor response, UART electrical timing,
+cloud reception or complete ISR/main-loop interleaving is simulated.
+
+Observed rules
+--------------
+1. A running analogue owner can have selector0 and run1 simultaneously.
+   Changing input to Off or DI retains normal demandEC, run, selector and
+   remaining prime. Subsequent analog service does not erase that owner.
+   When prime expires, the ordinary motor query uses retained normal demand.
+
+2. Changing Power/Speed locally after this handoff keeps run1/selector0,
+   cancels prime, and uses preset1 of the destination mode. It does not
+   numerically convert the old analog demand. The fixture has1500RPM/60% as
+   preset1. Both mode directions and both analog sources are exercised.
+
+3. Changing mode through the app stops: run, selector, normal demand and
+   prime become zero. A following explicit manual start begins a full prime.
+
+4. Physical Stop or app selectorStop clears the retained request and prime.
+   Explicit manual restart selects its preset and starts a full prime.
+   Returning to an analog source first clears the prior owner; the next
+   valid analog service starts that source with a full prime when enabled.
+   Analog Stop disables permission; analog Enable waits for fresh service.
+
+5. Initial permitted DI contacts with no preset selected leave the retained
+   owner untouched. A newly accepted preset replaces normal demand and
+   selector while retaining the prime already in progress. With CL/OP stop
+   configuration, releasing that preset leaves it selected and running.
+   With NOT configuration, releasing an active preset stops and clears it.
+   Initial all-open NOT contacts with no cached preset do not stop a retained
+   owner. An actual configured Stop clears run, demand and prime. Releasing
+   Stop alone does not restart; a subsequent explicit start primes again.
+
+6. Communication timeout is a distinct output gate. The actual1DC1 routine
+   sets19F.1; the ordinary motor query transmits target0 and display showsE66,
+   while controller run, normal demand and prime remain. An explicit second
+   tick still reduces prime. Recovery clears the gate and resumes the
+   remaining prime or normal demand without a new start. DP101 stays1.
+
+7. A valid driver response with status10/tag5/error1 sets the original fault
+   indication and displaysE01. In this bounded normal-query path it retains
+   run, normal demand, remaining prime and the nonzero ordinary setpoint.
+   A healthy RPM response clears the indication without restarting prime.
+   This establishes the control board's request, not actual drive/rotor
+   behavior. The separate motor driver's protective behavior remains unknown.
+   No change to protection policy is authorized or implemented by this report.
+
+Minimum state distinctions required for a faithful implementation
+---------------------------------------------------------------
+- Controller run/request cannot be derived solely from selector1..3 or Auto.
+  A retained owner exists with selector0 after leaving analog control.
+- Normal demand and remaining prime must remain separate: prime temporarily
+  determines transmitted demand, while the retained normal demand survives.
+- Local-mode handoff needs its native destination-preset1 fallback even when
+  the public selector stays0. Changing mode via the app has different rules.
+- Explicit Stop, app mode change, accepted DI Stop/preset release in NOT,
+  and entry into a fresh analog owner clear/replace retained state as above.
+- Contact latch/cache, controller request, communication-loss output gate and
+  driver-fault indication are distinct. Collapsing these into a single
+  request=false transition loses reference behavior and remaining prime.
+
+Known comparison status
+-----------------------
+The earlier working-MTP versus C comparison already demonstrated the retained
+owner being lost in the rewrite. This report itself contains no compiled-C
+comparison and makes no claim that the replacement implements these rules.
+The separate compiled baseline probe must consume these exact observations
+before a production correction is accepted. Production source and all existing
+deliveries remain unchanged by this work.
+
+Reproduce, from the workspace with the bundled Python interpreter:
+  python -B analysis/handoff_oracle_v114/oracle.py
+  python -B analysis/handoff_oracle_v114/check_contract.py
+
+The unselected group option is required for the120-scenario full report.
+The partial local_mode.json file is only a development observation and is not
+the contract's authoritative input. native_sequences.json is authoritative.

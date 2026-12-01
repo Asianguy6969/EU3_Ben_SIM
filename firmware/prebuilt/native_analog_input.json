@@ -1,0 +1,435 @@
+{
+  "status": "pass",
+  "all_passed": true,
+  "inputs_unchanged": true,
+  "candidate_mtp_sha256": "b713ea439afc40c4633d35ab268fe6d644a496d683ec52d1dde18a5d1e1a8a89",
+  "reproduced_reported_bench_failure": false,
+  "hardware_tested": false,
+  "replaced_functions": [],
+  "limits": "ADC voltages/counts, completion delay, oscillator ready and timer ticks are modeled. No injected interrupts, physical analogue circuit, source wiring or pump test. Pass proves this modeled native route works; it does not identify the bench cause.",
+  "inputs_sha256": {
+    "source\\eu3-c-v2\\EU3_C.MTP": "b713ea439afc40c4633d35ab268fe6d644a496d683ec52d1dde18a5d1e1a8a89",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\EU3_C.MAP": "fe8c7fa480851f5236e08ea417146e1dfc1510e1f3f538916ac54682a74a832b",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\analysis\\ben5\\native_analog_input_probe.py": "f10c19055c9d4bf6a387c5c001fd6ba98d6823106ca40b9b22ea8593dabc11dd",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\analysis\\bugfix-1.1.0\\native_tuya_reply.py": "f6c931e5d672d5904b5673abda4ef4f9a5d5d5619aaf61e32a4456c00cffbc07",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\analysis\\bugfix-1.1.0\\native_tuya_quota_v111.py": "600c689eee227f314373a31577ee9d77768e4460354dd201ecb3826a0f96f612",
+    "C:\\Users\\Admin\\Documents\\ChatGPT\\Hex file decoding\\eu3_holtek_project\\tools\\ht8_cpu.py": "010fa4ced6e47efe057b43598d39877eeb0625d38fcda2c5873b5560e4554ca4"
+  },
+  "conversion": [
+    {
+      "voltage_raw": 0,
+      "current_raw": 806,
+      "actual": {
+        "millivolts": 0,
+        "microamps": 4000,
+        "target_rpm": 0,
+        "requested": 0
+      },
+      "expected_microamps": 4000,
+      "expected_millivolts": 0
+    },
+    {
+      "voltage_raw": 0,
+      "current_raw": 2400,
+      "actual": {
+        "millivolts": 0,
+        "microamps": 11990,
+        "target_rpm": 1400,
+        "requested": 1
+      },
+      "expected_microamps": 11990,
+      "expected_millivolts": 0
+    },
+    {
+      "voltage_raw": 0,
+      "current_raw": 3958,
+      "actual": {
+        "millivolts": 0,
+        "microamps": 20000,
+        "target_rpm": 2850,
+        "requested": 1
+      },
+      "expected_microamps": 20000,
+      "expected_millivolts": 0
+    },
+    {
+      "voltage_raw": 0,
+      "current_raw": 4095,
+      "actual": {
+        "millivolts": 0,
+        "microamps": 20000,
+        "target_rpm": 2850,
+        "requested": 1
+      },
+      "expected_microamps": 20000,
+      "expected_millivolts": 0
+    },
+    {
+      "voltage_raw": 100,
+      "current_raw": 806,
+      "actual": {
+        "millivolts": 240,
+        "microamps": 4000,
+        "target_rpm": 0,
+        "requested": 0
+      },
+      "expected_microamps": 4000,
+      "expected_millivolts": 240
+    },
+    {
+      "voltage_raw": 100,
+      "current_raw": 2400,
+      "actual": {
+        "millivolts": 240,
+        "microamps": 11990,
+        "target_rpm": 1400,
+        "requested": 1
+      },
+      "expected_microamps": 11990,
+      "expected_millivolts": 240
+    },
+    {
+      "voltage_raw": 100,
+      "current_raw": 3958,
+      "actual": {
+        "millivolts": 240,
+        "microamps": 20000,
+        "target_rpm": 2850,
+        "requested": 1
+      },
+      "expected_microamps": 20000,
+      "expected_millivolts": 240
+    },
+    {
+      "voltage_raw": 100,
+      "current_raw": 4095,
+      "actual": {
+        "millivolts": 240,
+        "microamps": 20000,
+        "target_rpm": 2850,
+        "requested": 1
+      },
+      "expected_microamps": 20000,
+      "expected_millivolts": 240
+    },
+    {
+      "voltage_raw": 2000,
+      "current_raw": 806,
+      "actual": {
+        "millivolts": 4880,
+        "microamps": 4000,
+        "target_rpm": 0,
+        "requested": 0
+      },
+      "expected_microamps": 4000,
+      "expected_millivolts": 4880
+    },
+    {
+      "voltage_raw": 2000,
+      "current_raw": 2400,
+      "actual": {
+        "millivolts": 4880,
+        "microamps": 11990,
+        "target_rpm": 1400,
+        "requested": 1
+      },
+      "expected_microamps": 11990,
+      "expected_millivolts": 4880
+    },
+    {
+      "voltage_raw": 2000,
+      "current_raw": 3958,
+      "actual": {
+        "millivolts": 4880,
+        "microamps": 20000,
+        "target_rpm": 2850,
+        "requested": 1
+      },
+      "expected_microamps": 20000,
+      "expected_millivolts": 4880
+    },
+    {
+      "voltage_raw": 2000,
+      "current_raw": 4095,
+      "actual": {
+        "millivolts": 4880,
+        "microamps": 20000,
+        "target_rpm": 2850,
+        "requested": 1
+      },
+      "expected_microamps": 20000,
+      "expected_millivolts": 4880
+    },
+    {
+      "voltage_raw": 4095,
+      "current_raw": 806,
+      "actual": {
+        "millivolts": 10000,
+        "microamps": 4000,
+        "target_rpm": 0,
+        "requested": 0
+      },
+      "expected_microamps": 4000,
+      "expected_millivolts": 10000
+    },
+    {
+      "voltage_raw": 4095,
+      "current_raw": 2400,
+      "actual": {
+        "millivolts": 10000,
+        "microamps": 11990,
+        "target_rpm": 1400,
+        "requested": 1
+      },
+      "expected_microamps": 11990,
+      "expected_millivolts": 10000
+    },
+    {
+      "voltage_raw": 4095,
+      "current_raw": 3958,
+      "actual": {
+        "millivolts": 10000,
+        "microamps": 20000,
+        "target_rpm": 2850,
+        "requested": 1
+      },
+      "expected_microamps": 20000,
+      "expected_millivolts": 10000
+    },
+    {
+      "voltage_raw": 4095,
+      "current_raw": 4095,
+      "actual": {
+        "millivolts": 10000,
+        "microamps": 20000,
+        "target_rpm": 2850,
+        "requested": 1
+      },
+      "expected_microamps": 20000,
+      "expected_millivolts": 10000
+    }
+  ],
+  "filters": [
+    {
+      "channel": 12,
+      "raw": 1000,
+      "samples": 33,
+      "filtered": 991,
+      "other_channel_unchanged": true
+    },
+    {
+      "channel": 12,
+      "raw": 2400,
+      "samples": 33,
+      "filtered": 2380,
+      "other_channel_unchanged": true
+    },
+    {
+      "channel": 12,
+      "raw": 3958,
+      "samples": 33,
+      "filtered": 3926,
+      "other_channel_unchanged": true
+    },
+    {
+      "channel": 13,
+      "raw": 1000,
+      "samples": 33,
+      "filtered": 991,
+      "other_channel_unchanged": true
+    },
+    {
+      "channel": 13,
+      "raw": 2400,
+      "samples": 33,
+      "filtered": 2380,
+      "other_channel_unchanged": true
+    },
+    {
+      "channel": 13,
+      "raw": 3958,
+      "samples": 33,
+      "filtered": 3926,
+      "other_channel_unchanged": true
+    }
+  ],
+  "acquisition": [
+    {
+      "current_raw": 2400,
+      "voltage_raw": 100,
+      "registers": {
+        "PHC": 12,
+        "PHPU": 0,
+        "PHS0": 240,
+        "SADC0": 48,
+        "SADC1": 2,
+        "SADC2": 0
+      },
+      "current_filtered": 2399,
+      "voltage_filtered": 99,
+      "actual": {
+        "millivolts": 240,
+        "microamps": 11980,
+        "target_rpm": 1400,
+        "requested": 1
+      },
+      "first_adc_events": [
+        {
+          "event": "start",
+          "channel": 12,
+          "raw": 2400,
+          "cycles": 1059
+        },
+        {
+          "event": "complete",
+          "channel": 12,
+          "raw": 2400,
+          "cycles": 1139
+        },
+        {
+          "event": "start",
+          "channel": 13,
+          "raw": 100,
+          "cycles": 4459
+        },
+        {
+          "event": "complete",
+          "channel": 13,
+          "raw": 100,
+          "cycles": 4539
+        },
+        {
+          "event": "start",
+          "channel": 12,
+          "raw": 2400,
+          "cycles": 8015
+        },
+        {
+          "event": "complete",
+          "channel": 12,
+          "raw": 2400,
+          "cycles": 8095
+        }
+      ],
+      "conversions": 112
+    },
+    {
+      "current_raw": 3958,
+      "voltage_raw": 0,
+      "registers": {
+        "PHC": 12,
+        "PHPU": 0,
+        "PHS0": 240,
+        "SADC0": 48,
+        "SADC1": 2,
+        "SADC2": 0
+      },
+      "current_filtered": 3957,
+      "voltage_filtered": 0,
+      "actual": {
+        "millivolts": 0,
+        "microamps": 19990,
+        "target_rpm": 2850,
+        "requested": 1
+      },
+      "first_adc_events": [
+        {
+          "event": "start",
+          "channel": 12,
+          "raw": 3958,
+          "cycles": 1059
+        },
+        {
+          "event": "complete",
+          "channel": 12,
+          "raw": 3958,
+          "cycles": 1139
+        },
+        {
+          "event": "start",
+          "channel": 13,
+          "raw": 0,
+          "cycles": 4772
+        },
+        {
+          "event": "complete",
+          "channel": 13,
+          "raw": 0,
+          "cycles": 4852
+        },
+        {
+          "event": "start",
+          "channel": 12,
+          "raw": 3958,
+          "cycles": 5449
+        },
+        {
+          "event": "complete",
+          "channel": 12,
+          "raw": 3958,
+          "cycles": 5529
+        }
+      ],
+      "conversions": 112
+    },
+    {
+      "current_raw": 806,
+      "voltage_raw": 4095,
+      "registers": {
+        "PHC": 12,
+        "PHPU": 0,
+        "PHS0": 240,
+        "SADC0": 48,
+        "SADC1": 2,
+        "SADC2": 0
+      },
+      "current_filtered": 805,
+      "voltage_filtered": 4094,
+      "actual": {
+        "millivolts": 10000,
+        "microamps": 4000,
+        "target_rpm": 0,
+        "requested": 0
+      },
+      "first_adc_events": [
+        {
+          "event": "start",
+          "channel": 12,
+          "raw": 806,
+          "cycles": 1059
+        },
+        {
+          "event": "complete",
+          "channel": 12,
+          "raw": 806,
+          "cycles": 1139
+        },
+        {
+          "event": "start",
+          "channel": 13,
+          "raw": 4095,
+          "cycles": 4841
+        },
+        {
+          "event": "complete",
+          "channel": 13,
+          "raw": 4095,
+          "cycles": 4921
+        },
+        {
+          "event": "start",
+          "channel": 12,
+          "raw": 806,
+          "cycles": 8585
+        },
+        {
+          "event": "complete",
+          "channel": 12,
+          "raw": 806,
+          "cycles": 8665
+        }
+      ],
+      "conversions": 112
+    }
+  ]
+}
