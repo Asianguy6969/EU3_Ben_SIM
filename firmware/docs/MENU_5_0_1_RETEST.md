@@ -1,5 +1,7 @@
 # BEN5 5.0.1 menu and persistence board checklist
 
+Historical 5.0.1 checklist, preserved for that candidate. For current SET Cancel/Back and red OFF behavior, use [MENU_5_0_2_RETEST.md](MENU_5_0_2_RETEST.md). The inactive-SET and red-OFF-to-root expectations below do not apply to 5.0.2.
+
 Test candidate, 1 December 2026. Panel `bEn5`, Tuya version `5.0.1`, HT66F2370. Record the tested MTP SHA-256, board/driver version, input wiring and results. This checklist defines board observations still needed; it does not report completed hardware tests. Use the test branch image `prebuilt/EU3_C_BEN5_5.0.1.MTP` and retain the previous working image for comparison.
 
 ## Navigation and button roles

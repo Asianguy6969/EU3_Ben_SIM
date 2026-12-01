@@ -375,6 +375,7 @@ static void menu_storage_tests(void)
     for(editor=0;editor<4;++editor) {
         fresh();settings.prime_target[0]=60;settings.prime_minutes[0]=settings.prime_minutes[1]=5;
         settings.preset[0][0]=67;application.settings_dirty=1;
+        telemetry.driver_status=4;app_select(1);
         old_target=settings.schedule[0][0].target;
         key(1<<KEY_SET,155);key(0,8);
         if(editor==1)tap(KEY_UP); /* SCHE */
@@ -387,13 +388,14 @@ static void menu_storage_tests(void)
         CHECK(!application.settings_dirty);
         CHECK(settings.prime_target[0]==60 && settings.stop_contact==STOP_CLOSED && settings.mode==MODE_POWER);
         CHECK(settings.schedule[0][0].target==old_target);
-        tap(KEY_STOP); /* The stop request itself is an intentional live save. */
+        tap(KEY_SET); /* Cancelling itself must not dirty or stop live settings. */
+        CHECK(!application.settings_dirty && settings.selected==1 && application.motor_requested);
         for(i=0;i<400;++i) {fake_tick+=5;storage_service();}
         storage_load();ui_init();
         CHECK(settings.preset[0][0]==67 && settings.prime_target[0]==60);
         CHECK(settings.schedule[0][0].target==old_target);
         CHECK(settings.stop_contact==STOP_CLOSED && settings.mode==MODE_POWER);
-        CHECK(settings.selected==SELECT_STOP);
+        CHECK(settings.selected==1);
     }
     /* Complete Pri with final OK; the committed target/duration do persist. */
     fresh();settings.prime_target[0]=60;settings.prime_minutes[0]=settings.prime_minutes[1]=5;
@@ -401,7 +403,7 @@ static void menu_storage_tests(void)
     tap(KEY_OK);tap(KEY_UP);tap(KEY_OK);tap(KEY_UP);
     CHECK(!application.settings_dirty && settings.prime_target[0]==60);
     tap(KEY_OK);CHECK(application.settings_dirty);
-    tap(KEY_UP);tap(KEY_UP);tap(KEY_UP);tap(KEY_OK);tap(KEY_UP);tap(KEY_STOP);
+    tap(KEY_UP);tap(KEY_UP);tap(KEY_UP);tap(KEY_OK);tap(KEY_UP);tap(KEY_SET);
     CHECK(settings.prime_target[0]==61 && settings.stop_contact==STOP_CLOSED);
     for(i=0;i<400;++i)storage_service();storage_load();
     CHECK(settings.prime_target[0]==61 && settings.prime_minutes[0]==6 && settings.prime_minutes[1]==6);

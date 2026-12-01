@@ -1,6 +1,6 @@
 {
   "review_date": "2026-12-01",
-  "version": "BEN5 / 5.0.1 test candidate",
+  "version": "BEN5 / 5.0.2 test candidate",
   "reference_image": "C:\\Users\\Admin\\Downloads\\EU3\\S__15212568.jpg",
   "source_sha256": {
     "firmware/adc_filter.c": "d41ecf7d4ff641745399510baaf02711546163b8c8a761f7b978f573b12bc8ba",
@@ -14,9 +14,9 @@
     "firmware/rtc.c": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
     "firmware/settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
     "firmware/storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
-    "firmware/tuya.c": "1be91ba81c221b5a4333a8efb16efe686f6bc5f2b0f458fe7c3f6684b75d1af7",
-    "firmware/ui.c": "11c24800fffa9d0f5119d6699149b574f6f1816dd0e98f6020274bb8c7c171b2"
+    "firmware/tuya.c": "8b3a1075f6ad9f15954e68ed4415bec69e9c4da7c66794cae07785f89bfda012",
+    "firmware/ui.c": "cab46f099ea849872501b7afec11e2d6768fcd01e2c7fd6794dc4c5bbbdd0ff1"
   },
   "generator": "tools/build_ben5_reference.py",
-  "scope": "BEN5 5.0.1 test-candidate behavior, including requested menu changes; not original-firmware parity or hardware acceptance; excludes OTA and size-optimization experiments"
+  "scope": "BEN5 5.0.2 test-candidate behavior, including requested menu changes; not original-firmware parity or hardware acceptance; excludes OTA and size-optimization experiments"
 }

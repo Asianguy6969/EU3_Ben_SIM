@@ -7,7 +7,7 @@
       "name": "corrected_matrix_and_ui",
       "exit_code": 0,
       "expected_failure": false,
-      "output": "PASS: 65034 checks (actual board key scan and physical-panel UI)"
+      "output": "PASS: 85116 checks (actual board key scan and physical-panel UI)"
     },
     {
       "name": "pre_fix_physical_key_1",
@@ -68,10 +68,10 @@
   ],
   "source_sha256": {
     "board_ht66f2370.c": "530d32fb30a8a493fd45eee3023da6682607a7a5639b402d938e294360a1dd1d",
-    "tests\\test_board_keys.c": "fc2834423ef0ba4088f1cb972f1883e67b794ee292a2b3428abf657254cd7d87",
+    "tests\\test_board_keys.c": "87a8419b88610dd173cf019105e2cf1d60a83cb148a2dd5b220a86935145e16e",
     "tests\\mock_hw\\HT66F2370.h": "39684ce3f987874fba2244909988e09f6a42295a2713de87ab1baa7ae0ea4c2b",
     "include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
-    "ui.c": "11c24800fffa9d0f5119d6699149b574f6f1816dd0e98f6020274bb8c7c171b2",
+    "ui.c": "cab46f099ea849872501b7afec11e2d6768fcd01e2c7fd6794dc4c5bbbdd0ff1",
     "application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
     "settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442"
   },

@@ -1,8 +1,8 @@
 # EU3 main project reference
 
-Documentation revision 8 — 1 December 2026. Test firmware: **panel bEn5 / Tuya 5.0.1**.
+Documentation revision 9 — 1 December 2026. Test firmware: **panel bEn5 / Tuya 5.0.2**.
 
-Use this guide as the starting point for development, operation and acceptance. The target is editable C based on the selected working `EU3_r3.04_EXPERIMENTAL_v2_ANALOG_PRIMING.MTP`, with the requested reporting/clock changes, BEN startup/reset indication and the 5.0.1 menu contract below. **BEN5 5.0.1 is a test candidate with known behavior differences. It is not an accepted equivalent or a production release.** Start board checks with [MENU_5_0_1_RETEST.md](MENU_5_0_1_RETEST.md), retain [BEN5_RETEST.md](BEN5_RETEST.md) for external-contact startup, and use [REPORTING_BEN4.md](REPORTING_BEN4.md) for reporting.
+Use this guide as the starting point for development, operation and acceptance. The target is editable C based on the selected working `EU3_r3.04_EXPERIMENTAL_v2_ANALOG_PRIMING.MTP`, with the requested reporting/clock changes, BEN startup/reset indication and the 5.0.2 menu contract below. **BEN5 5.0.2 is a test candidate with known behavior differences. It is not an accepted equivalent or a production release.** Start board checks with [MENU_5_0_2_RETEST.md](MENU_5_0_2_RETEST.md), retain [BEN5_RETEST.md](BEN5_RETEST.md) for external-contact startup, and use [REPORTING_BEN4.md](REPORTING_BEN4.md) for reporting.
 
 BEN5 corrects the held external din preset at power-on and keeps STOP priority during startup. The reported 4–20 mA physical fault remains unresolved; a separate raw-input diagnostic is supplied. BEN4 introduced percentage/floor measurement thresholds that trigger outside control activity, removes fast energy bursts, and displayed bEn4; this release displays bEn5. The shared early-report pool, persistent 3,200-attempt cap with 1,000 reserved control credits, five-minute recovery refresh, startup-only clock acquisition, failed-send backoff and AP handling are retained. Physical WBR3/Smart Life acceptance is still required; module firmware and applied cloud-rule versions remain unknown.
 
@@ -14,7 +14,7 @@ Reference MTP SHA-256:
 Historical r3.11 MTP SHA-256 (not the BEN image):
 `3a2cb1f30b08822ee02f5110209f86210d54f5dec697b157974110ee8307f482`
 
-Test image: [EU3_C_BEN5_5.0.1.MTP](../prebuilt/EU3_C_BEN5_5.0.1.MTP). Use its own manifest and native-build reports for the exact hash, compiler result and validation scope. The preserved 5.0.0 archive and historical instruction reports do not validate the changed 5.0.1 image.
+Test image: [EU3_C_BEN5_5.0.2.MTP](../prebuilt/EU3_C_BEN5_5.0.2.MTP), on branch `codex/ben5-set-cancel` based on the 5.0.1 candidate. Use its own manifest and native-build reports for the exact hash, compiler result and validation scope. Earlier 5.0.0/5.0.1 reports do not validate the changed 5.0.2 image. Publishing the test branch does not merge it into main.
 
 Historical BEN 3.12 MTP SHA-256 (not the 3.13 image): `a35068e75328f586a23ae266d43f6a8ded05eb0d606058a1c5647966ffdd7eaf`.
 
@@ -58,9 +58,10 @@ Physical layout:
 |---|---|
 | Normal power-on | Show `rE5.` with all six LEDs for 1 second, then `bEn5` for 1.5 seconds. This is an indication only: retain saved settings and do not request Tuya reset/pairing. |
 | Press 1, 2 or 3 with an Off/digital input source | When no configured external Stop is active, select that manual preset. From Auto, leave Auto and select the preset. |
-| Press red OFF | Stop; leave Auto. With an analogue source, disable analogue permission. Inside an editor, discard its draft and show the setup root; at the root, leave setup and show normal stopped status. |
+| Press red OFF | Stop; leave Auto. With an analogue source, disable analogue permission. From any editor, picker or root, discard the unfinished draft and exit directly to normal status. |
 | Short SET from normal status | Select Auto when permitted. Auto is unavailable with an analogue source. |
-| Hold SET for 3 seconds from normal status | Enter setup at Pri. Release when setup appears. A new SET press inside setup has no action. |
+| Hold SET for 3 seconds from normal status | Enter setup at Pri. Release when setup appears; this entry release does not cancel. |
+| New SET press inside setup | On release: in an editor/picker, discard its unfinished draft and return to the root without Stop; at the root, exit to normal status and release the menu hold without Stop. One action per press, based on its starting screen. |
 | Continue the same status-origin SET hold to 10 seconds | Actual factory reset: restore control defaults, show `rE5.` and all six indicator LEDs for 1 second, then `bEn5` for 1.5 seconds. A fresh SET hold begun inside setup does not reset. |
 | Hold both arrows for about 5 seconds | Request Wi-Fi pairing; display AP for up to 180 seconds. Valid cloud-connected status after request dispatch clears AP early. OFF clears AP and any unsent request; it does not undo an already executed WBR3 Wi-Fi reset. |
 | Hold OK in normal status | Show HH:MM with the separator. Remove the clock immediately on release. |
@@ -76,7 +77,9 @@ Both startup and factory indications are nonblocking, so background services and
 
 UP moves through `Pri → SCHE → Cloc → StoP → Cont → Pri`; DOWN reverses the direction. **Skip SCHE for 0–10 V and 4–20 mA.** These root arrows are separate from the schedule-selector arrows: DOWN cycles `S1 → S2 → S3 → S1`, and UP reverses that sequence.
 
-OK opens/advances each editor, and its final OK saves that editor and returns to the root. Every editor holds unfinished values in a private draft, including intermediate fields already traversed with OK. A new SET press inside setup has no action. Red OFF cancels the open draft and returns to the root while still stopping the pump; red OFF at the root exits setup. Previously confirmed editors remain committed. An unrelated pending EEPROM save must contain committed settings only.
+OK opens/advances each editor, and its final OK saves that editor and returns to the root. Every editor holds unfinished values in a private draft, including intermediate fields already traversed with OK. SET cancels the unfinished editor or leaves the schedule picker and returns to the root without issuing Stop. A separate SET press at the root exits setup and releases the menu hold. Red OFF stops, discards the unfinished draft and exits directly to normal status from every setup screen. Previously confirmed editors remain committed. An unrelated pending EEPROM save must contain committed settings only.
+
+Cancel/Back happens once on release of a SET press begun inside setup. Holding that press does not navigate, save or factory-reset. A preset, app-mode exit or red OFF invalidates its pending release; releasing it afterward must not select Auto or navigate another level. The initial normal-status hold used to enter setup has no Cancel action on release. Cancelling to the root retains setup's existing hold. Exiting the root releases it, so normal Auto or analogue control may change the target or run request afterward; this is distinct from issuing Stop. These rules supersede 5.0.1's inactive SET and red-OFF-to-root behavior.
 
 <!-- diagram: diagrams/menu.mmd -->
 ```mermaid
@@ -109,34 +112,35 @@ flowchart TD
     ROOT -->|"Select Cont, OK"| MODE["Draft n = Speed / P = Power"]
     MODE -->|"OK"| INPUT["Draft OFF / din / 0-10 / 4-20"]
     INPUT -->|"OK: save mode and input"| ROOT
-    CANCEL["Red OFF from any editor or schedule selector<br/>Discard unfinished draft; stop pump"] --> ROOT
-    ROOT -->|"Red OFF: stop pump and leave setup"| NORMAL
-    SET["New SET press inside setup: no action<br/>Final OK saves only the open editor"]
+    CANCEL["SET release from an editor or schedule selector<br/>Discard unfinished draft; no Stop command"] --> ROOT
+    ROOT -->|"Separate SET press/release: resume normal control"| NORMAL
+    RED["Red OFF from any setup screen<br/>Stop; discard unfinished draft; exit"] --> NORMAL
+    SET["One Cancel/Back action on SET release<br/>Final OK saves only the open editor"]
 ```
 
 ### Pri
 
 Use arrows to adjust the priming target: Power 5–100% in steps of 1%, or Speed 1000–2850 RPM in steps of 50 RPM. Press OK for duration, adjust 00–10 minutes, then OK to save both fields and return to Pri. Duration is shared between Speed and Power. It uses exactly the two middle digits: `blank 05 blank`. Numeric edits blink.
 
-Target and duration stay uncommitted until the duration's final OK. Red OFF from either field discards both changes. A new SET press does nothing. The historical reference's timeout behavior is not proof of a new inactivity rollback feature; test explicit confirmation and cancellation for this candidate.
+Target and duration stay uncommitted until the duration's final OK. SET from either field discards both changes and returns to Pri without Stop. Red OFF discards both, stops and exits setup. The historical reference's timeout behavior is not proof of a new inactivity rollback feature; test explicit confirmation and cancellation for this candidate.
 
 ### SCHE
 
 Select S1, S2 or S3. DOWN advances and wraps S3 to S1; UP reverses and moves S3 to S2. Work through On/Off, target, start hour/minute and end hour/minute with OK. UP selects On; DOWN selects Off. The final OFF-minute OK saves the complete selected schedule and returns directly to SCHE at the root.
 
-All six fields are a draft until the final OK, so arrows and intermediate OK presses cannot publish target or interval changes. Auto retains its existing setup hold while editing. Red OFF at any field discards the full unfinished schedule and stops the pump. Other schedules and previously confirmed edits are retained. SET has no action.
+All six fields are a draft until the final OK, so arrows and intermediate OK presses cannot publish target or interval changes. Auto retains its existing setup hold while editing. SET from any field discards the unfinished schedule and returns to SCHE without Stop; SET from the picker also returns to SCHE. Red OFF discards the unfinished schedule, stops and exits setup. Other schedules and previously confirmed edits are retained.
 
 ### Cloc
 
-Edit hour, then minute with OK. The selected pair blinks and the separator remains visible. Only the final minute OK commits the clock and requests the RTC write. Red OFF cancels the draft without writing the edited hour/minute; the real clock continues normally. SET has no action. This explicitly supersedes the older reference's SET-retains-hour behavior.
+Edit hour, then minute with OK. The selected pair blinks and the separator remains visible. Only the final minute OK commits the clock and requests the RTC write. SET cancels the draft and returns to Cloc without Stop or an edited-time write; the real clock continues normally. Red OFF cancels, stops and exits setup. This explicitly supersedes the older reference's SET-retains-hour behavior.
 
 ### StoP
 
-CL stops when the dedicated stop contact is closed; OP stops when it is open. NOT disables that dedicated stop-contact action, but digital preset-release rules still apply. Arrow changes remain a draft until OK. Red OFF cancels the choice and retains the pump-stop action. In the recovered digital sequences, CL/OP can retain a preset after its contact is released; NOT stops when an active preset contact is released. Releasing a stop contact alone does not restart the controller.
+CL stops when the dedicated stop contact is closed; OP stops when it is open. NOT disables that dedicated stop-contact action, but digital preset-release rules still apply. Arrow changes remain a draft until OK. SET cancels the choice and returns to StoP without Stop. Red OFF cancels, stops and exits setup. In the recovered digital sequences, CL/OP can retain a preset after its contact is released; NOT stops when an active preset contact is released. Releasing a stop contact alone does not restart the controller.
 
 ### Cont
 
-Choose `n` (Speed) or `P` (Power), advance to input with OK, then use the final input OK to confirm both mode and input and return to Cont. Neither arrow changes nor the intermediate mode OK publish either value. Red OFF from either step discards both draft values. SET has no action. Fresh analogue-demand processing retains its setup hold until exit. `Cont → OFF` means external input source Off; it is not the red OFF/Stop command.
+Choose `n` (Speed) or `P` (Power), advance to input with OK, then use the final input OK to confirm both mode and input and return to Cont. Neither arrow changes nor the intermediate mode OK publish either value. SET from either step discards both draft values and returns to Cont without Stop. Red OFF discards both, stops and exits setup. Fresh analogue-demand processing retains its setup hold until exit; SET at the root releases that hold without issuing Stop. `Cont → OFF` means external input source Off; it is not the red OFF/Stop command.
 
 Local and app mode changes are different in the recorded reference running sequences: local confirmation preserves the running request and ends the old priming interval; changing mode through Smart Life stops and clears selection/priming. This does not override external-stop or fault rules. The app should then show the new mode and Stop. Its actual feedback remains unresolved.
 
@@ -180,7 +184,7 @@ The bounded original-instruction driver-fault trace can retain a nonzero control
 
 ## 5. Tuya controls and reduced reporting
 
-Product PID: **`rgpbhqstxhof72bg`**. A device's Device ID is a different identifier. This candidate advertises **5.0.1** to Tuya and retains **bEn5** after startup/factory-reset indications. Reporting rules remain those of BEN5 5.0.0; they are not a reconstruction of the baseline's reporting schedule.
+Product PID: **`rgpbhqstxhof72bg`**. A device's Device ID is a different identifier. This candidate advertises **5.0.2** to Tuya and retains **bEn5** after startup/factory-reset indications. Reporting rules remain those of BEN5 5.0.0; they are not a reconstruction of the baseline's reporting schedule.
 
 | DP | Meaning |
 |---|---|
@@ -229,21 +233,21 @@ For BEN4, measurement DPs 3/4/5/103/104 use a 15/minute platform ceiling to perm
 1. Extract the complete updated source package into a writable folder. Keep `include`, `tests`, `docs`, `prebuilt`, the project/options files and `startup0_l.asm` together.
 2. Open **`EU3_C.pjtx` in HT-IDE3000**. Confirm target HT66F2370 / 64LQFP and Holtek C Compiler V3.
 3. Select **Build → Rebuild All**. The output is `EU3_C.MTP` in the project folder. A successful build proves it compiles; use the test plan to assess behavior.
-4. Load that MTP directly into **HOPE3000 for e-Link**, or use **[prebuilt/EU3_C_BEN5_5.0.1.MTP](../prebuilt/EU3_C_BEN5_5.0.1.MTP)** to reproduce this candidate. **No conversion to another format is needed.**
+4. Load that MTP directly into **HOPE3000 for e-Link**, or use **[prebuilt/EU3_C_BEN5_5.0.2.MTP](../prebuilt/EU3_C_BEN5_5.0.2.MTP)** to reproduce this candidate. **No conversion to another format is needed.**
 5. Program the **EU3 control board**, using the established target/connection settings, then verify programming. This does not replace the separate motor-driver firmware.
-6. Fully power-cycle the controller and WBR3. Check [the 5.0.1 menu and persistence checklist](MENU_5_0_1_RETEST.md), retained indication/settings and [reporting](REPORTING_BEN4.md). [TEST_PLAN.md](TEST_PLAN.md) retains earlier comparison scopes. A startup animation is not proof of correct Smart Life feedback, and restarting does not itself prove updated Tuya rules have applied.
+6. Fully power-cycle the controller and WBR3. Check [the 5.0.2 SET Cancel/Back and persistence checklist](MENU_5_0_2_RETEST.md), retained indication/settings and [reporting](REPORTING_BEN4.md). [TEST_PLAN.md](TEST_PLAN.md) retains earlier comparison scopes. A startup animation is not proof of correct Smart Life feedback, and restarting does not itself prove updated Tuya rules have applied.
 
 Keep the working reference image and record current settings. The C project uses a different EEPROM format and **does not migrate original settings/history**. Its MTP contains erased EEPROM; programming that region restores C defaults. Preserve the existing project options and record which memory regions the programmer writes. Calibration constants came from the supplied image, not a live measurement of each board. These are outstanding acceptance issues, not silently approved behavior changes.
 
-Python supports development checks on the PC; it is not required for HT-IDE3000 compilation and does not run on the controller. BEN5 5.0.1 changes the local menu contract and AP timeout while retaining the reporting thresholds and bEn5 label. Platform configuration and actual board/cloud acceptance are separate checks.
+Python supports development checks on the PC; it is not required for HT-IDE3000 compilation and does not run on the controller. BEN5 5.0.2 changes SET Cancel/Back and red OFF exit behavior while retaining final-OK saving, the 180-second AP window, reporting thresholds and bEn5 label. Platform configuration and actual board/cloud acceptance are separate checks.
 
 ## 7. Known differences and acceptance
 
 | ID | Open issue | Evidence/status |
 |---|---|---|
 | K01 | Analogue-to-Off/digital retained demand, priming and later mode/contact/fault transitions | Confirmed against compiled 1.1.3; this release does not change those application rules |
-| K02 | Historical SET-retains-clock comparison | Superseded for 5.0.1 by the requested final-OK save and red-OFF cancel contract; no claim of matching the older SET behavior |
-| K03 | Historical stopped Speed Pri inactivity rollback/exit | The reference restored 1500 after an unfinished 1550 edit; 5.0.1 instead keeps edits private until explicit final OK or red cancellation. Automatic timeout/exit equivalence is not claimed |
+| K02 | Historical SET-retains-clock comparison | Superseded by final-OK save and SET Cancel/Back in 5.0.2; no claim of matching the older SET behavior |
+| K03 | Historical stopped Speed Pri inactivity rollback/exit | The reference restored 1500 after an unfinished 1550 edit; 5.0.2 keeps edits private until explicit final OK or cancellation. Automatic timeout/exit equivalence is not claimed |
 | K04 | First normal preset arrow changes value instead of only activating editing | Reference 60 → 60 → 61; C 60 → 61 → 62 |
 | K05 | Smart Life retains stale state after several commands while the motor still responds | Latest user test reports five changes; configured 5/minute limits are a strong suspect; 3.13 plus applied rules still needs board/cloud validation |
 | K06 | Original stored settings/history are not migrated | Different storage implementation; acceptance unresolved |
@@ -259,10 +263,10 @@ Historical compiled Tuya comparisons completed 48 repeated DP121 commands on r3.
 
 Use three distinct evidence levels: **PC C tests**, **actual compiled instruction comparisons**, and **board/cloud observations**. Mark an area matched only within the recorded scope. The copied [acceptance record](evidence/EU3_ACCEPTANCE.json), [UI coverage record](evidence/ui_acceptance_coverage.json) and [handoff contract](evidence/STATE_CONTRACT.txt) are historical audit snapshots and retain their original 1.1.3/reference scope. Their internal paths refer to the full development workspace; that workspace is larger than this portable project. They must not be presented as newly validated BEN reports.
 
-Communication acceptance for K05 requires confirming applied Tuya rules and matching command/report/app traces. The traffic policy does not itself prove a fix. K01 and K04 can continue through offline comparison; K02/K03 must be read against the explicitly changed 5.0.1 menu requirements. For each fix, compare intermediate display/state/commands and keep the old failing image as a regression control where its expected contract still applies. Record requested exceptions separately. Do not call a candidate equivalent while known differences in its claimed scope remain.
+Communication acceptance for K05 requires confirming applied Tuya rules and matching command/report/app traces. The traffic policy does not itself prove a fix. K01 and K04 can continue through offline comparison; K02/K03 must be read against the explicitly changed 5.0.2 menu requirements. For each fix, compare intermediate display/state/commands and keep the old failing image as a regression control where its expected contract still applies. Record requested exceptions separately. Do not call a candidate equivalent while known differences in its claimed scope remain.
 
 ## 8. Keeping this as the main reference
 
 Start future work from this guide and the acceptance record, not an older release README. Update requirements, diagrams, known issues and test evidence together when behavior changes. Keep diagram source in `docs/diagrams`; the embedded Mermaid blocks must match those files. Keep original evidence and prior releases unchanged.
 
-In the current GitHub package, this complete project lives under `firmware/`, with the reference PDF under repository `docs/`. Keep the project/options files and supporting folders together. The 5.0.1 candidate belongs on its test branch until board testing is complete; it does not replace the main branch automatically. Older releases and copied audit records retain their original scope; do not relabel an old report as validation of a new binary.
+In the current GitHub package, this complete project lives under `firmware/`, with the reference PDF under repository `docs/`. Keep the project/options files and supporting folders together. The 5.0.2 candidate belongs on `codex/ben5-set-cancel` until board testing is complete; it does not replace the main branch automatically. Older releases and copied audit records retain their original scope; do not relabel an old report as validation of a new binary.

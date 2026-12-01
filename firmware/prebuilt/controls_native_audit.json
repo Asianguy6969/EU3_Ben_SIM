@@ -1,9 +1,9 @@
 {
   "status": "passed static native audit; no board execution",
   "hardware_tested": false,
-  "mtp_sha256": "2839ce189340e5300cded543733d92c414b58129cbec60f8d7e107f5cf239a40",
-  "map_sha256": "a28239ad236dd78e84ebd9edd3d8065cdb81d576e65beec98f74dd9262eea92b",
-  "native_list_sha256": "79ef3665beacbb1693464dbf97171312e5801d79ee3f6b0b9be30732fddd965d",
+  "mtp_sha256": "2ad9671ea9284752ebc4b7ab3346e582c0891d552fb806c0ec61ea3439c62616",
+  "map_sha256": "cfa594a641cbff8f3a5cf712bcd15748a6c77a46385f86f826e7037839002b00",
+  "native_list_sha256": "4da00209fd070b22ae12a0029a6c0d97e5c69cbda2ed58898e35734a0f25374f",
   "source_sha256": {
     "adc_filter.c": "d41ecf7d4ff641745399510baaf02711546163b8c8a761f7b978f573b12bc8ba",
     "application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
@@ -13,8 +13,8 @@
     "rtc.c": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
     "settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
     "storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
-    "tuya.c": "1be91ba81c221b5a4333a8efb16efe686f6bc5f2b0f458fe7c3f6684b75d1af7",
-    "ui.c": "11c24800fffa9d0f5119d6699149b574f6f1816dd0e98f6020274bb8c7c171b2",
+    "tuya.c": "8b3a1075f6ad9f15954e68ed4415bec69e9c4da7c66794cae07785f89bfda012",
+    "ui.c": "cab46f099ea849872501b7afec11e2d6768fcd01e2c7fd6794dc4c5bbbdd0ff1",
     "include\\adc_filter.h": "a9db8b8d85ea03f68e880158a1aaca373936e0eb0c47dd289cf95ca67a922545",
     "include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
     "include\\reporting.h": "960e442e7e6e65e14ff3e5890cb8818e9641b5877436c76a48d1ff5f471eda04",
@@ -51,212 +51,232 @@
     "old_mapping_mismatches": 254,
     "old_mapping_interpreter_control_passed": true,
     "function_words": [
-      "0x1fcc",
-      "0x1ff4"
+      "0x28f8",
+      "0x2924"
     ],
     "instructions": [
       {
-        "address": 8140,
+        "address": 10488,
         "text": "MOV A, 040H",
         "length": 1
       },
       {
-        "address": 8141,
+        "address": 10489,
         "text": "MOV PD, A",
         "length": 1
       },
       {
-        "address": 8142,
+        "address": 10490,
+        "text": "CLR PBP0",
+        "length": 1
+      },
+      {
+        "address": 10491,
         "text": "CALL 08H",
         "length": 1
       },
       {
-        "address": 8143,
+        "address": 10492,
+        "text": "SET PBP0",
+        "length": 1
+      },
+      {
+        "address": 10493,
         "text": "CPLA PD",
         "length": 1
       },
       {
-        "address": 8144,
+        "address": 10494,
         "text": "MOV [093H], A",
         "length": 1
       },
       {
-        "address": 8145,
+        "address": 10495,
         "text": "MOV A, 020H",
         "length": 1
       },
       {
-        "address": 8146,
+        "address": 10496,
         "text": "MOV PD, A",
         "length": 1
       },
       {
-        "address": 8147,
+        "address": 10497,
+        "text": "CLR PBP0",
+        "length": 1
+      },
+      {
+        "address": 10498,
         "text": "CALL 08H",
         "length": 1
       },
       {
-        "address": 8148,
+        "address": 10499,
+        "text": "SET PBP0",
+        "length": 1
+      },
+      {
+        "address": 10500,
         "text": "CPLA PD",
         "length": 1
       },
       {
-        "address": 8149,
+        "address": 10501,
         "text": "MOV [094H], A",
         "length": 1
       },
       {
-        "address": 8150,
+        "address": 10502,
         "text": "MOV A, 060H",
         "length": 1
       },
       {
-        "address": 8151,
+        "address": 10503,
         "text": "MOV PD, A",
         "length": 1
       },
       {
-        "address": 8152,
+        "address": 10504,
         "text": "SZ [093H].0",
         "length": 1
       },
       {
-        "address": 8153,
-        "text": "JMP 01FDCH",
+        "address": 10505,
+        "text": "JMP 090CH",
         "length": 1
       },
       {
-        "address": 8154,
+        "address": 10506,
         "text": "CLR [080H]",
         "length": 1
       },
       {
-        "address": 8155,
-        "text": "JMP 01FDEH",
+        "address": 10507,
+        "text": "JMP 090EH",
         "length": 1
       },
       {
-        "address": 8156,
+        "address": 10508,
         "text": "MOV A, 040H",
         "length": 1
       },
       {
-        "address": 8157,
+        "address": 10509,
         "text": "MOV [080H], A",
         "length": 1
       },
       {
-        "address": 8158,
+        "address": 10510,
         "text": "SNZ [093H].1",
         "length": 1
       },
       {
-        "address": 8159,
-        "text": "JMP 01FE1H",
+        "address": 10511,
+        "text": "JMP 0911H",
         "length": 1
       },
       {
-        "address": 8160,
+        "address": 10512,
         "text": "SET [080H].5",
         "length": 1
       },
       {
-        "address": 8161,
+        "address": 10513,
         "text": "SNZ [093H].2",
         "length": 1
       },
       {
-        "address": 8162,
-        "text": "JMP 01FE4H",
+        "address": 10514,
+        "text": "JMP 0914H",
         "length": 1
       },
       {
-        "address": 8163,
+        "address": 10515,
         "text": "SET [080H].7",
         "length": 1
       },
       {
-        "address": 8164,
+        "address": 10516,
         "text": "SNZ [093H].3",
         "length": 1
       },
       {
-        "address": 8165,
-        "text": "JMP 01FE7H",
+        "address": 10517,
+        "text": "JMP 0917H",
         "length": 1
       },
       {
-        "address": 8166,
+        "address": 10518,
         "text": "SET [080H].1",
         "length": 1
       },
       {
-        "address": 8167,
+        "address": 10519,
         "text": "SNZ [094H].0",
         "length": 1
       },
       {
-        "address": 8168,
-        "text": "JMP 01FEAH",
+        "address": 10520,
+        "text": "JMP 091AH",
         "length": 1
       },
       {
-        "address": 8169,
+        "address": 10521,
         "text": "SET [080H].2",
         "length": 1
       },
       {
-        "address": 8170,
+        "address": 10522,
         "text": "SNZ [094H].1",
         "length": 1
       },
       {
-        "address": 8171,
-        "text": "JMP 01FEDH",
+        "address": 10523,
+        "text": "JMP 091DH",
         "length": 1
       },
       {
-        "address": 8172,
+        "address": 10524,
         "text": "SET [080H].3",
         "length": 1
       },
       {
-        "address": 8173,
+        "address": 10525,
         "text": "SNZ [094H].2",
         "length": 1
       },
       {
-        "address": 8174,
-        "text": "JMP 01FF0H",
+        "address": 10526,
+        "text": "JMP 0920H",
         "length": 1
       },
       {
-        "address": 8175,
+        "address": 10527,
         "text": "SET [080H].4",
         "length": 1
       },
       {
-        "address": 8176,
+        "address": 10528,
         "text": "SNZ [094H].3",
         "length": 1
       },
       {
-        "address": 8177,
-        "text": "JMP 01FF3H",
+        "address": 10529,
+        "text": "JMP 0923H",
         "length": 1
       },
       {
-        "address": 8178,
+        "address": 10530,
         "text": "SET [080H].0",
         "length": 1
       },
       {
-        "address": 8179,
+        "address": 10531,
         "text": "MOV A, [080H]",
         "length": 1
       },
       {
-        "address": 8180,
+        "address": 10532,
         "text": "RET",
         "length": 1
       }
@@ -314,17 +334,17 @@
     },
     "@data_r33c": {
       "before": "0x5f9",
-      "after": "0x8f8",
+      "after": "0x8fa",
       "bytes": 1
     },
     "@data_r43c": {
       "before": "0x5fa",
-      "after": "0x8f9",
+      "after": "0x8fb",
       "bytes": 1
     },
     "@data_r53c": {
       "before": "0x5fb",
-      "after": "0x8fa",
+      "after": "0x8fc",
       "bytes": 1
     }
   },
@@ -363,8 +383,8 @@
     "main": 10
   },
   "stack_bound_with_interrupt": 12,
-  "rom_words": 19667,
-  "ram_bytes": 1147,
+  "rom_words": 19849,
+  "ram_bytes": 1149,
   "limitations": [
     "Static native-instruction and source/hash checks only.",
     "Key interpreter models ideal matrix inputs and identifies settling calls; it does not model MCU timing, switch bounce or ghosting.",

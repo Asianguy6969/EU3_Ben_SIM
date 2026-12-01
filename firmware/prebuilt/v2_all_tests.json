@@ -26,7 +26,7 @@
         "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_firmware.exe"
       ],
       "exit_code": 0,
-      "output": "PASS: 215141 assertions\n"
+      "output": "PASS: 214821 assertions\n"
     },
     {
       "command": [
@@ -101,7 +101,7 @@
         "C:\\Users\\Admin\\Documents\\ChatGPT\\EU3 Reverse engineering\\source\\eu3-c-v2\\build\\test_v2_ui.exe"
       ],
       "exit_code": 0,
-      "output": "PASS: BEN5 transactional UI 636 key-path cases, 7972 assertions\n"
+      "output": "PASS: BEN5 transactional UI 695 key-path cases, 8786 assertions\n"
     },
     {
       "command": [
@@ -268,17 +268,17 @@
     "rtc.c": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
     "settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
     "storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
-    "tuya.c": "1be91ba81c221b5a4333a8efb16efe686f6bc5f2b0f458fe7c3f6684b75d1af7",
-    "ui.c": "11c24800fffa9d0f5119d6699149b574f6f1816dd0e98f6020274bb8c7c171b2",
+    "tuya.c": "8b3a1075f6ad9f15954e68ed4415bec69e9c4da7c66794cae07785f89bfda012",
+    "ui.c": "cab46f099ea849872501b7afec11e2d6768fcd01e2c7fd6794dc4c5bbbdd0ff1",
     "include\\adc_filter.h": "a9db8b8d85ea03f68e880158a1aaca373936e0eb0c47dd289cf95ca67a922545",
     "include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",
     "include\\reporting.h": "960e442e7e6e65e14ff3e5890cb8818e9641b5877436c76a48d1ff5f471eda04",
     "tests\\test_ap_pairing.c": "b49fef7570d097421720d260959fadae374405ea153b6ebb8a951f9dfccc4b8d",
-    "tests\\test_board_keys.c": "fc2834423ef0ba4088f1cb972f1883e67b794ee292a2b3428abf657254cd7d87",
+    "tests\\test_board_keys.c": "87a8419b88610dd173cf019105e2cf1d60a83cb148a2dd5b220a86935145e16e",
     "tests\\test_board_uart.c": "185241b89cad029e0f13a77ff145d6bb8a73f2f71dd7431c922f83a8eb8fb019",
     "tests\\test_boot_brand.c": "dbe5f4044bb896b86a87d7dc74a5cc63472e54287d561009bbbe0ebe71228b9f",
     "tests\\test_factory_reset.c": "8523a1cd0c556df3718e636cf15a1e4a6d4e51adff176da508af86680f43a5e6",
-    "tests\\test_firmware.c": "decc50158c0cedce4ca75cc5c175b4509ecd5dbeae5d34bbd494480953cba034",
+    "tests\\test_firmware.c": "d90c00c4fcc5b8a11414705164514e0507b21c71d5490268f8e85d8154f472a7",
     "tests\\test_main_integration.c": "5a43d31c459986b39f962b045d8ccfd45bea0a9accf1f3d8b24d5847f13f02d5",
     "tests\\test_quota_date.c": "0a137d62f5c049acc2d99eb3ac1393a362bc28f0bfbb0adde27324219e56a473",
     "tests\\test_r311_tuya.c": "37044b674bec744f1d0ba160c7b58909bb3ead4d64a2053c5a5edf5bc8b6adbe",
@@ -289,7 +289,7 @@
     "tests\\test_v2_adc.c": "34364aca1ecfb479d00e5f55d488d901528297d1f310d0f3d10f174c36b56d38",
     "tests\\test_v2_control.c": "2225d27a728c2aa48d69e4e5c56e11defa9d7689935453c1d49740b9c5d0ef8b",
     "tests\\test_v2_motor.c": "d0b5cb7c69fb788a211c2b55b29b829b580122f115575b4a40d3c62985d09eba",
-    "tests\\test_v2_ui.c": "51ac4ffef190fb83b1cc4987bd387b3a8d78c6fcbb8b9a9ff52efe19234a4e91",
+    "tests\\test_v2_ui.c": "36a7606d7c7114463051e13a6000004c01e3b1e1d2bb51ba5d7924b72ffde110",
     "tests\\mock_hw\\HT66F2370.h": "39684ce3f987874fba2244909988e09f6a42295a2713de87ab1baa7ae0ea4c2b",
     "tests\\tuya_schema_vectors.h": "2478e9481c9a7ac7872f816308d6a9754c1a0c1b2a9e0c74781f1f6f3ba0d946",
     "tests\\v2_motor_oracle.h": "e6d540f326cb6ee20d2a97273e76502aec52c56248a7b2d3c8537e871ab846bc"

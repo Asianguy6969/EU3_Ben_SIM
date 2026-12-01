@@ -1,8 +1,8 @@
 {
   "repository": "Asianguy6969/EU3_Ben_SIM",
-  "branch": "codex/ben5-menu-controls",
-  "base_commit": "b7a633f0998e6e6896d90d1383bba9fdefa863b0",
-  "firmware_version": "BEN5 / 5.0.1 test candidate",
+  "branch": "codex/ben5-set-cancel",
+  "base_commit": "54a7da6484331687ce20ed2ce8d2b55c00085a01",
+  "firmware_version": "BEN5 / 5.0.2 test candidate",
   "prepared_date": "2026-12-01",
   "bootloader_ota": false,
   "files": {
@@ -11,27 +11,27 @@
       "bytes": 127
     },
     ".gitignore": {
-      "sha256": "7306a843f68a41db54a86e12759a78c58571a5d88137184e1eddfcff46f0512c",
+      "sha256": "f267ed6ddfdfe747e28c9d734fbd6975d64ea08a06afb83c70887ca9ccc79a5c",
       "bytes": 292
     },
     "docs/diagrams/menu_navigation.svg": {
-      "sha256": "ebd95fc2440c003e7a60d2a0c363b6f0b1b68976fdde02a91c826052701f4b37",
-      "bytes": 56321
+      "sha256": "ad45f4fcd46da01784c68bc32213794d8b5e82b48f14854c0313c543c54204b0",
+      "bytes": 56322
     },
     "docs/diagrams/operating_flow.svg": {
-      "sha256": "2e4b3b1476eb439c8a74e00ed47d2c41aedd61624ab2172c7f35bbf3354be39b",
-      "bytes": 24680
+      "sha256": "22a2d496e2aaacb13f24117ce2d61f204024a50cfadda6c764138328579d9da9",
+      "bytes": 24863
     },
     "docs/EU3_BEN5_Reference.pdf": {
-      "sha256": "bff3fd2feb5070138af3899bbc9a6deb9324cd15fa4ca0a422d9537661d4440b",
-      "bytes": 109804
+      "sha256": "391554cf083ff626c061b052fb1ed1edf299bfea871a3f3b21a56bf9b5972915",
+      "bytes": 110032
     },
     "docs/function_list.csv": {
-      "sha256": "c319de4d593f40e5d1f52a663db62d464a8ac0d2109e087a4ef8a7340cbc7706",
-      "bytes": 19229
+      "sha256": "13fd764c03ffe60291e8dba176ac3cc5529df098b0f163f09e0228de5e937b9f",
+      "bytes": 19467
     },
     "docs/source_manifest.json": {
-      "sha256": "a3d98e3ea9b23e73f3b90200a3d031776a8a40cbd31ad90167ca0a631176fec3",
+      "sha256": "504789036436e2f8ef6a3652660217840a61c995652b6f9830a29ecbf879612f",
       "bytes": 1677
     },
     "firmware/adc_filter.c": {
@@ -59,8 +59,8 @@
       "bytes": 890
     },
     "firmware/docs/diagrams/menu.mmd": {
-      "sha256": "ab424325e398665848ecc6b2f1663738c4fe8ad102c890252990fe0fd78ed459",
-      "bytes": 1520
+      "sha256": "1bb7ec2330b1a8df6908e94697f62bac254dd9a6076710610de6ae994276429f",
+      "bytes": 1638
     },
     "firmware/docs/diagrams/system.mmd": {
       "sha256": "400986cc5d91e4f73294311e7fc081934d5e3af912f9fc6f8623bde58c720c12",
@@ -79,12 +79,16 @@
       "bytes": 38791
     },
     "firmware/docs/MAIN_REFERENCE.md": {
-      "sha256": "64d90393258c702d52b83432715f5d3a37bd1c99cab5c00348a88dc793e27c74",
-      "bytes": 28883
+      "sha256": "e679d4830835ae3ed8e48bad641333f6ecdf2aabf828a102792da7b18d4f2e20",
+      "bytes": 30427
     },
     "firmware/docs/MENU_5_0_1_RETEST.md": {
-      "sha256": "553903d81ec87334cda972d5ea0bb977392392788e7c66967023281d8af124db",
-      "bytes": 5910
+      "sha256": "2f4952ac0be87a2840985c1b64e5e93d8dc4e0b66c3535dd06915b18f1ff6dd2",
+      "bytes": 6148
+    },
+    "firmware/docs/MENU_5_0_2_RETEST.md": {
+      "sha256": "98e6d1870807aaa1de17ee868dd80d4f5462c95598f0f838553ea95580671f02",
+      "bytes": 7276
     },
     "firmware/docs/R311_RETEST.md": {
       "sha256": "d45bd89aef0858e6d8ef8d22841c5132815890fd54149af32926643b98200663",
@@ -135,60 +139,60 @@
       "bytes": 6970
     },
     "firmware/prebuilt/ap_pairing_host.json": {
-      "sha256": "989a8023bb95593b4f043e8a9f5117b983bae337da739fdbb8a2ccd7b838a239",
+      "sha256": "ff934d4c3b568bfb40d0b570e29690d3a94a21941ab8312aea445d3977396d0b",
       "bytes": 2711
     },
     "firmware/prebuilt/ben_brand_host.json": {
-      "sha256": "b875027a6467ead6dc48c24dd032ea964a177c50dbb0a705dcabdfefcdf3de79",
+      "sha256": "1414d3e706db9ed129406b9b3f73252e5b95e978e0678f0ef83d7ff970f3f240",
       "bytes": 2978
     },
     "firmware/prebuilt/controls_native_audit.json": {
-      "sha256": "c91c776266bbee443dd450815d4bf5ed4da39c6a337ee6bc06ad57cb4f1f1786",
-      "bytes": 10283
+      "sha256": "39674b8801b6ed8dc779909f4f8520db1d8aafc81a532983a4ae81d70f745c73",
+      "bytes": 10699
     },
     "firmware/prebuilt/EU3_C.MAP": {
-      "sha256": "7f57dfad4f59fed55971e9d72c0dc7edab33a2866a84589cfa4820a3afab71fc",
-      "bytes": 142972
+      "sha256": "24e9b093401c0a33733d79d6e8d9af986e331afdfbcb5927ca18653353dd1637",
+      "bytes": 144699
     },
-    "firmware/prebuilt/EU3_C_BEN5_5.0.1.MTP": {
-      "sha256": "2839ce189340e5300cded543733d92c414b58129cbec60f8d7e107f5cf239a40",
+    "firmware/prebuilt/EU3_C_BEN5_5.0.2.MTP": {
+      "sha256": "2ad9671ea9284752ebc4b7ab3346e582c0891d552fb806c0ec61ea3439c62616",
       "bytes": 66233
     },
     "firmware/prebuilt/key_tests.json": {
-      "sha256": "0a400b7e519f60b0159ba3164750c51ec09445c5a92651c5a94cc4e2173bf374",
+      "sha256": "dab1877fd49626748c22dd5a333fe2dfaa6127565f120a907c710d2b01d432d0",
       "bytes": 4012
     },
     "firmware/prebuilt/main_integration_tests.json": {
-      "sha256": "af569a3127ca4fbb665d8a73fd05481b84edca8cf0c83011fdca746cf3ccb453",
+      "sha256": "f5b9bdce45304af7bed338d36e29271f7e5d244d4b522b7335cf9f31a3038f18",
       "bytes": 128463
     },
     "firmware/prebuilt/native_build.json": {
-      "sha256": "78367068062247fcd317b3feb280ff74709f25be0ddf1ae550927c10cc6c0843",
-      "bytes": 2993
+      "sha256": "7a30b32c0286decb8be7f5d8a186f059827447fef31bdc81f842ae0fcc5b225f",
+      "bytes": 2992
     },
     "firmware/prebuilt/portable_build.json": {
-      "sha256": "bfb0f2baf9184d6c2cb49ec0378bc79db7aec1a83bd10390692ab48fb15cfbdf",
+      "sha256": "a4f1376b3a7855da6eda144c7f9b94d8715a34fb41eff035ee5360a714f9b948",
       "bytes": 2992
     },
     "firmware/prebuilt/reporting_adaptive_host.json": {
-      "sha256": "26caa77cdb992a32cf5762b9bb438a392f4bd5df9798a6aa5f1a0ab8e8b5051d",
-      "bytes": 6670
+      "sha256": "c4af76f9d0be1b51c37dfd65a1ae89e68bc15e5732118f000a5d61eac2ee55ed",
+      "bytes": 6672
     },
     "firmware/prebuilt/uart_tests.json": {
       "sha256": "911394b0f5bf913a3e53fee6a6fdf73964e1d8279027c8038ac087768a992ec5",
       "bytes": 1712
     },
     "firmware/prebuilt/v2_all_tests.json": {
-      "sha256": "dd4b9f828b22d9eab082447030206ad2dbef5b40a7c6eeea6f7095ba56841b51",
+      "sha256": "664be7676671f3961bfabef32a1328853e0de62abf52999350ba48b5ad3c1f3c",
       "bytes": 14300
     },
     "firmware/prebuilt/verification.json": {
-      "sha256": "6d335575ad4fd5767f44be25b691a4c5034d9e4b37ca6452288ccbd8126ad25f",
-      "bytes": 2540
+      "sha256": "9b1d3568486725d3e153068a542eaad8bf195a0b3ce5fda209b9c58582de1edf",
+      "bytes": 2674
     },
     "firmware/README.md": {
-      "sha256": "04263ed522a211fd6f89daf76307656652f603ab398c5f87a29a30722cd05f99",
-      "bytes": 4182
+      "sha256": "dc82a0c155c4a9b411b42f7b5a968bc192b36802d9725bc875d36c4d9cf0a6a4",
+      "bytes": 4794
     },
     "firmware/rtc.c": {
       "sha256": "42e97424e119cca15047304d52c6515719767dfc7227263e6287dfa76cb7de7b",
@@ -199,8 +203,8 @@
       "bytes": 8761
     },
     "firmware/SHA256SUMS.json": {
-      "sha256": "2e6a80752b51e6981890162ca8de3371ccf9052891bb19696171c493e0962965",
-      "bytes": 6442
+      "sha256": "67109d3341438089261d69277032d7b393b8915b00490d218c479b7640ce3998",
+      "bytes": 6542
     },
     "firmware/startup0_l.asm": {
       "sha256": "b89c0d195d08521a698970b27f5966dc3ffe67f680ad260e3e4132383398865e",
@@ -219,8 +223,8 @@
       "bytes": 3726
     },
     "firmware/tests/test_board_keys.c": {
-      "sha256": "fc2834423ef0ba4088f1cb972f1883e67b794ee292a2b3428abf657254cd7d87",
-      "bytes": 7388
+      "sha256": "87a8419b88610dd173cf019105e2cf1d60a83cb148a2dd5b220a86935145e16e",
+      "bytes": 8339
     },
     "firmware/tests/test_board_uart.c": {
       "sha256": "185241b89cad029e0f13a77ff145d6bb8a73f2f71dd7431c922f83a8eb8fb019",
@@ -235,8 +239,8 @@
       "bytes": 5632
     },
     "firmware/tests/test_firmware.c": {
-      "sha256": "decc50158c0cedce4ca75cc5c175b4509ecd5dbeae5d34bbd494480953cba034",
-      "bytes": 33545
+      "sha256": "d90c00c4fcc5b8a11414705164514e0507b21c71d5490268f8e85d8154f472a7",
+      "bytes": 33686
     },
     "firmware/tests/test_main_integration.c": {
       "sha256": "5a43d31c459986b39f962b045d8ccfd45bea0a9accf1f3d8b24d5847f13f02d5",
@@ -279,8 +283,8 @@
       "bytes": 1584
     },
     "firmware/tests/test_v2_ui.c": {
-      "sha256": "51ac4ffef190fb83b1cc4987bd387b3a8d78c6fcbb8b9a9ff52efe19234a4e91",
-      "bytes": 29456
+      "sha256": "36a7606d7c7114463051e13a6000004c01e3b1e1d2bb51ba5d7924b72ffde110",
+      "bytes": 34562
     },
     "firmware/tests/tuya_schema_vectors.h": {
       "sha256": "2478e9481c9a7ac7872f816308d6a9754c1a0c1b2a9e0c74781f1f6f3ba0d946",
@@ -291,7 +295,7 @@
       "bytes": 16559
     },
     "firmware/tuya.c": {
-      "sha256": "1be91ba81c221b5a4333a8efb16efe686f6bc5f2b0f458fe7c3f6684b75d1af7",
+      "sha256": "8b3a1075f6ad9f15954e68ed4415bec69e9c4da7c66794cae07785f89bfda012",
       "bytes": 22879
     },
     "firmware/TUYA_REPORTING.txt": {
@@ -299,16 +303,16 @@
       "bytes": 1438
     },
     "firmware/ui.c": {
-      "sha256": "11c24800fffa9d0f5119d6699149b574f6f1816dd0e98f6020274bb8c7c171b2",
-      "bytes": 21103
+      "sha256": "cab46f099ea849872501b7afec11e2d6768fcd01e2c7fd6794dc4c5bbbdd0ff1",
+      "bytes": 22376
     },
     "firmware/VALIDATION.md": {
-      "sha256": "5c6f55f62e56ded7d11ae4fe58306c9020f29155468058694500d9a161375f44",
-      "bytes": 19406
+      "sha256": "e329c989e4c478d39fe9568fc5a9483dfb4484fd3e4b9cc33e7826eb89754f8c",
+      "bytes": 21310
     },
     "README.md": {
-      "sha256": "9aac3159ec91bfbff8a9b579abb41fbbce37fc4cf07009f78b03d3e653d20e5b",
-      "bytes": 3319
+      "sha256": "43baad2c210d206119601c5a1e4988b8595b43e5ab6712b831fd93dad6806e18",
+      "bytes": 3500
     }
   }
 }

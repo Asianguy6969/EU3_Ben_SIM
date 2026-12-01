@@ -124,8 +124,10 @@ static void panel_tests(void)
     CHECK(display[0]==0 && display[1]==0x73 && display[2]==0x50 && display[3]==0x10); /* Pri */
     panel_tap(4); panel_tap(3); panel_tap(4);
     CHECK(settings.prime_target[0]==100); /* Target remains a draft at duration. */
-    panel_tap(6);CHECK(settings.prime_target[0]==100); /* SET has no setup action. */
     panel_tap(4); /* Final duration OK commits the complete Pri editor. */
+    CHECK(settings.prime_target[0]==99);
+    CHECK(display[0]==0 && display[1]==0x73 && display[2]==0x50 && display[3]==0x10);
+    panel_tap(4);panel_tap(3);panel_tap(6); /* SET cancels the new unfinished Pri edit. */
     CHECK(settings.prime_target[0]==99);
     CHECK(display[0]==0 && display[1]==0x73 && display[2]==0x50 && display[3]==0x10);
 
@@ -139,11 +141,22 @@ static void panel_tests(void)
     panel_tap(3);CHECK(display[0]==0x6d && display[2]==0x06); /* DOWN S3 -> S1. */
     panel_tap(5);CHECK(display[0]==0x6d && display[2]==0x4f);
     panel_tap(5);CHECK(display[0]==0x6d && display[2]==0x5b); /* UP S3 -> S2. */
-    panel_tap(6);CHECK(display[0]==0x6d && display[2]==0x5b); /* SET ignored. */
-    panel_tap(7); /* Red cancel returns to SCHE root. */
+    panel_tap(6); /* SET returns from the timer picker to SCHE root. */
     CHECK(display[0]==0x6d && display[1]==0x39 && display[2]==0x76 && display[3]==0x79);
     panel_tap(3); /* SCHE -> Pri. */
     CHECK(display[0]==0 && display[1]==0x73 && display[2]==0x50 && display[3]==0x10);
+
+    scenario="actual matrix to UI: SET back preserves running, red exits stopped";
+    panel_fresh();panel_tap(0);application.settings_dirty=0;
+    panel_hold(1<<6,155);panel_hold(0,8);panel_tap(4);panel_tap(3);
+    panel_tap(6); /* Editor SET cancels to Pri without issuing Stop. */
+    CHECK(settings.prime_target[0]==100 && settings.selected==1 && application.target==60);
+    CHECK(!application.settings_dirty);
+    CHECK(display[0]==0 && display[1]==0x73 && display[2]==0x50 && display[3]==0x10);
+    panel_tap(6);CHECK(settings.selected==1 && application.target==60); /* Root SET exits. */
+    panel_hold(1<<6,155);panel_hold(0,8);panel_tap(4);panel_tap(3);panel_tap(7);
+    CHECK(settings.prime_target[0]==100 && settings.selected==SELECT_STOP && !application.motor_requested);
+    CHECK(display[0]==0 && display[1]==0x3f && display[2]==0x71 && display[3]==0x71);
 
     scenario="actual matrix to UI: both arrows request pairing";
     panel_fresh(); panel_tap(0);

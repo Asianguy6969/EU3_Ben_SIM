@@ -5,7 +5,7 @@
     "tools\\test_eu3_ap_pairing.py": "684f6ff8aad92b257cc9e699221467261c68831f6cba4105dfa80a47257adc3e",
     "tools\\vendor\\host_c\\tcc\\tcc.exe": "e9cb3e89e20a9efead83cc9e6b100314275634c2f705056da71f424ea9b0cdf0",
     "deliverables\\EU3_C_BEN_3.13.0_2026-11-26\\ui.c": "66b9495c743dd26a12268798bea65a8b03d5f39727ff9761302e8a13f28cd1e5",
-    "source\\eu3-c-v2\\ui.c": "11c24800fffa9d0f5119d6699149b574f6f1816dd0e98f6020274bb8c7c171b2",
+    "source\\eu3-c-v2\\ui.c": "cab46f099ea849872501b7afec11e2d6768fcd01e2c7fd6794dc4c5bbbdd0ff1",
     "source\\eu3-c-v2\\application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
     "source\\eu3-c-v2\\settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
     "source\\eu3-c-v2\\include\\eu3.h": "4b886a532f271cdc4e45c66db6b9910540eec3deb88a9c4a6d9b97e69a1a7d2f",

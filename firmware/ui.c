@@ -1,7 +1,7 @@
 #include "include/eu3.h"
 
 /* Local setup uses per-editor drafts: only the final OK applies an edit.
- * Red OFF stops demand and cancels the editor; SET is inactive in setup.
+ * SET cancels/backtracks without stopping; red OFF stops and leaves setup.
  * Glyphs/clock/key layout retain the previously checked panel behavior. */
 enum { STATUS, ROOT, PRIME_TARGET, PRIME_TIME, TIMER_PICK, TIMER_ENABLE,
        TIMER_TARGET, ON_HOUR, ON_MINUTE, OFF_HOUR, OFF_MINUTE,
@@ -9,7 +9,7 @@ enum { STATUS, ROOT, PRIME_TARGET, PRIME_TIME, TIMER_PICK, TIMER_ENABLE,
 static u8 screen, root_item, timer_item, stable, candidate, debounce;
 static u8 segments[4], pairing, clock_show, value_show, blink, clock_colon, auto_show;
 static u16 held[8], pair_held, edit, time_edit, inactivity, pairing_seconds, set_started;
-static u8 set_long, set_from_status, reset_done, pair_done, clock_blocked;
+static u8 set_long, set_origin, set_blocked, set_suppressed, reset_done, pair_done, clock_blocked;
 static u8 schedule_mode, schedule_id, schedule_editing;
 static u8 menu_mode, draft_mode, draft_input, draft_minutes, draft_mask;
 static u16 draft_target;
@@ -67,7 +67,7 @@ static void factory_begin(u16 now)
     application.pairing_request=0;
     application.ui_exit_request=application.ui_wake_request=0;
     screen=STATUS; root_item=timer_item=0;
-    schedule_editing=draft_mask=set_from_status=0; menu_mode=settings.mode;
+    schedule_editing=draft_mask=set_origin=0; set_blocked=1; menu_mode=settings.mode;
     pairing=clock_show=value_show=auto_show=0;
     pair_held=pairing_seconds=inactivity=0;
     clock_blocked=1; set_long=reset_done=1;
@@ -94,6 +94,16 @@ static void draft_changed(void)
 static void editor_root(void)
 {
     screen=ROOT; schedule_editing=draft_mask=0;
+}
+static void abort_set(void)
+{
+    set_origin=0; set_long=set_blocked=1;
+}
+static void setup_exit(void)
+{
+    screen=STATUS; schedule_editing=draft_mask=0;
+    auto_show=value_show=clock_show=0; clock_blocked=1;
+    app_set_menu_hold(0);
 }
 static void commit_editor(void)
 {
@@ -231,9 +241,7 @@ static void pressed(u8 k)
         pairing=0; auto_show=value_show=clock_show=0; clock_blocked=1;
         pairing_seconds=0; application.pairing_request=0;
         application.paused=0; app_stop(1);
-        set_long=1; set_from_status=0;
-        if(screen!=STATUS && screen!=ROOT) { editor_root(); return; }
-        app_set_menu_hold(0); schedule_editing=draft_mask=0; screen=STATUS; return;
+        abort_set(); setup_exit(); return;
     }
     if(k==KEY_SET) return; /* Resolve short/long press without selecting Auto first. */
     if(k==KEY_OK) { ok(); return; }
@@ -241,8 +249,7 @@ static void pressed(u8 k)
     if(k==KEY_DOWN) { adjust(-1); return; }
     if(k>=KEY_1 && k<=KEY_3) {
         if(settings.input>=INPUT_VOLTAGE && k!=KEY_1) return;
-        screen=STATUS; auto_show=value_show=schedule_editing=0;
-        draft_mask=set_from_status=0; set_long=1; app_set_menu_hold(0);
+        abort_set(); setup_exit();
         /* A physical preset always leaves Auto. In analogue mode the
            application maps preset1 to permission/resume, as before. */
         app_select(k);
@@ -351,7 +358,7 @@ void ui_init(void)
 {
     u8 i;
     screen=STATUS; root_item=timer_item=stable=candidate=debounce=0;
-    pairing=clock_show=value_show=set_long=set_from_status=reset_done=pair_done=0;
+    pairing=clock_show=value_show=set_long=set_origin=set_blocked=set_suppressed=reset_done=pair_done=0;
     auto_show=clock_colon=clock_blocked=0;
     schedule_mode=schedule_id=schedule_editing=0;
     menu_mode=settings.mode; draft_mask=0;
@@ -374,6 +381,7 @@ void ui_tick20(u8 keys)
         if(keys&(1<<KEY_STOP)) app_stop(1);
         if(reset_phase==3 && !keys) {
             reset_phase=0; stable=candidate=debounce=0;
+            set_origin=set_blocked=set_long=set_suppressed=0;
             for(k=0;k<8;++k) held[k]=0;
         }
         paint(); return;
@@ -386,37 +394,52 @@ void ui_tick20(u8 keys)
         /* Native changed APP-mode path7F04 closes EB and saved menu EB.
            An unchanged DP102 deliberately leaves the local draft alone. */
         application.ui_exit_request=0;
-        screen=STATUS; schedule_editing=draft_mask=set_from_status=0;
-        auto_show=value_show=clock_show=0; clock_blocked=1;
-        set_long=1; /* A held/released SET cannot commit the discarded draft. */
-        app_set_menu_hold(0);
+        abort_set(); setup_exit();
     }
     /* Record each raw rising edge. A release/bounce restarts the continuous
        hold; a stable press is still required before either action can fire. */
     if((keys&(1<<KEY_SET)) && !(candidate&(1<<KEY_SET))) {
-        set_started=now; set_from_status=screen==STATUS;
+        set_started=now;
     }
     if(candidate!=keys) { candidate=keys; debounce=0; }
     else if(debounce<3) ++debounce;
     old=stable;
     if(debounce==3) stable=candidate;
+    /* Latch one gesture on the debounced press, before preset/STOP dispatch
+       can invalidate it. Setup back acts only on the debounced release.
+       Origin1 is normal (short Auto /3s setup /10s factory);2 is root;
+       3 is an editor/picker. Holding a setup press cannot repeat or reset. */
+    if((stable&(1<<KEY_SET)) && !(old&(1<<KEY_SET)) && !set_blocked) {
+        set_origin=screen==STATUS ? 1:screen==ROOT ? 2:3;
+        set_long=reset_done=0;
+    }
     for(k=0;k<8;++k) {
         mask=(u8)(1<<k);
         /* Red remains the stop/cancel action even with another key held. */
         if(k!=KEY_STOP && (keys&(1<<KEY_STOP))) { held[k]=0; continue; }
+        /* SET owns a chord through its release sample; a simultaneous OK
+           must not commit the editor being cancelled. */
+        if(k==KEY_OK || k==KEY_UP || k==KEY_DOWN) {
+            if((keys|old|stable)&(1<<KEY_SET)) {
+                if((keys|stable)&mask) set_suppressed|=mask;
+                held[k]=0; continue;
+            }
+            /* A chord key left held after SET must be released before it
+               can edit, repeat, show the clock or start an AP chord. */
+            if(set_suppressed&mask) { held[k]=0; continue; }
+        }
         if(stable&mask) {
             if(!(old&mask)) {
                 held[k]=0;
-                if(k==KEY_SET) { set_long=0; reset_done=0; }
                 if(k==KEY_STOP || !(stable&(1<<KEY_DOWN)) || !(stable&(1<<KEY_UP))) pressed(k);
             }
             if(held[k]<1000) ++held[k];
-            if(k==KEY_SET && set_from_status && (keys&mask) && !set_long && (u16)(now-set_started)>=750) {
+            if(k==KEY_SET && set_origin==1 && (keys&mask) && !set_long && (u16)(now-set_started)>=750) {
                 screen=ROOT; root_item=0; set_long=1; inactivity=0; schedule_editing=0;
                 menu_mode=settings.mode; draft_mask=0;
                 app_set_menu_hold(1);
             }
-            if(k==KEY_SET && set_from_status && (keys&mask) && (u16)(now-set_started)>=2500 && !reset_done) {
+            if(k==KEY_SET && set_origin==1 && (keys&mask) && (u16)(now-set_started)>=2500 && !reset_done) {
                 factory_begin(now); paint(); return;
             }
             if(k==KEY_STOP && held[k]==150) app_stop(1);
@@ -424,20 +447,28 @@ void ui_tick20(u8 keys)
                 !(stable==(u8)((1<<KEY_DOWN)|(1<<KEY_UP)))) adjust(k==KEY_UP ? 1:-1);
         } else if(old&mask) {
             if(k==KEY_SET) {
-                if(set_from_status && !set_long && screen==STATUS && held[k] && settings.input<INPUT_VOLTAGE) {
+                if(set_origin==1 && !set_long && screen==STATUS && held[k] && settings.input<INPUT_VOLTAGE) {
                     app_select(SELECT_AUTO); value_show=0; auto_show=1;
+                } else if(set_origin==2 && screen==ROOT) {
+                    setup_exit();
+                } else if(set_origin==3 && screen!=STATUS && screen!=ROOT) {
+                    editor_root();
                 }
-                set_from_status=0;
+                set_origin=0;
             }
             held[k]=0;
         }
     }
+    set_suppressed&=keys|stable;
+    if(!((keys|stable)&(1<<KEY_SET))) set_blocked=0;
     /* Require a debounced press, but remove the clock on the first released
        sample so release does not leave a 5-second overlay or debounce tail. */
     if(!(keys&(1<<KEY_OK))) clock_blocked=0;
-    clock_show=!clock_blocked && screen==STATUS && (stable&keys&(1<<KEY_OK));
+    clock_show=!clock_blocked && !(set_suppressed&(1<<KEY_OK)) && !((keys|stable)&(1<<KEY_SET)) &&
+        screen==STATUS && (stable&keys&(1<<KEY_OK));
     if(clock_show) inactivity=0;
-    if((stable&0xc0)==0xc0 && !(keys&(1<<KEY_STOP)) && screen==STATUS) {
+    if((stable&0xc0)==0xc0 && !(set_suppressed&0xc0) &&
+        !(keys&((1<<KEY_STOP)|(1<<KEY_SET))) && screen==STATUS) {
         if(pair_held<250) ++pair_held;
         if(pair_held==250 && !pair_done) {
             pairing=1; pairing_seconds=180; pair_done=1; application.pairing_request=1;

@@ -27,6 +27,7 @@ flowchart TD
     ROOT -->|"Select Cont, OK"| MODE["Draft n = Speed / P = Power"]
     MODE -->|"OK"| INPUT["Draft OFF / din / 0-10 / 4-20"]
     INPUT -->|"OK: save mode and input"| ROOT
-    CANCEL["Red OFF from any editor or schedule selector<br/>Discard unfinished draft; stop pump"] --> ROOT
-    ROOT -->|"Red OFF: stop pump and leave setup"| NORMAL
-    SET["New SET press inside setup: no action<br/>Final OK saves only the open editor"]
+    CANCEL["SET release from an editor or schedule selector<br/>Discard unfinished draft; no Stop command"] --> ROOT
+    ROOT -->|"Separate SET press/release: resume normal control"| NORMAL
+    RED["Red OFF from any setup screen<br/>Stop; discard unfinished draft; exit"] --> NORMAL
+    SET["One Cancel/Back action on SET release<br/>Final OK saves only the open editor"]
