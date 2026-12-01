@@ -49,9 +49,11 @@ static void timer_labels(void)
     /* r3.04 2BA2..2BAF: S, space, timer digit, space. */
     fresh(); setup(); tap(KEY_UP); tap(KEY_OK);
     frame(0x6d,0,0x06,0);
-    tap(KEY_UP); frame(0x6d,0,0x5b,0);
+    tap(KEY_DOWN); frame(0x6d,0,0x5b,0);
+    tap(KEY_DOWN); frame(0x6d,0,0x4f,0);
+    tap(KEY_DOWN); frame(0x6d,0,0x06,0);
     tap(KEY_UP); frame(0x6d,0,0x4f,0);
-    tap(KEY_UP); frame(0x6d,0,0x06,0);
+    tap(KEY_UP); frame(0x6d,0,0x5b,0);
 }
 static void submenu_labels(void)
 {
@@ -80,17 +82,18 @@ static void numeric_blink(void)
         phase(0); frame(0,0,0,0);
         phase(1);
         if(mode) frame(0x5b,0x7f,0x6d,0x3f); else frame(0,0x06,0x3f,0x3f);
-        tap(KEY_DOWN); CHECK(settings.prime_target[mode]==(mode ? 2800:99));
-        tap(KEY_OK); CHECK(settings.prime_target[mode]==(mode ? 2800:99));
+        tap(KEY_DOWN); CHECK(settings.prime_target[mode]==(mode ? 2850:100));
+        tap(KEY_OK); CHECK(settings.prime_target[mode]==(mode ? 2850:100));
         phase(0); frame(0,0,0,0); /* Priming duration is also editable. */
         phase(1); frame(0,0x3f,0x6d,0);
         tap(KEY_UP); tap(KEY_OK); CHECK(settings.prime_minutes[mode]==6);
+        CHECK(settings.prime_target[mode]==(mode ? 2800:99));
         tap(KEY_UP); tap(KEY_OK); tap(KEY_OK); tap(KEY_OK); /* Timer target. */
         phase(0); frame(0,0,0,0);
         phase(1);
         if(mode) frame(0x5b,0x3f,0x3f,0x3f); else frame(0,0,0x7d,0x3f);
-        tap(KEY_UP); CHECK(settings.schedule[mode][0].target==(mode ? 2050:61));
-        tap(KEY_OK); CHECK(settings.schedule[mode][0].target==(mode ? 2050:61));
+        tap(KEY_UP); CHECK(settings.schedule[mode][0].target==(mode ? 2000:60));
+        tap(KEY_OK); CHECK(settings.schedule[mode][0].target==(mode ? 2000:60));
         tap(KEY_OK); tap(KEY_OK); tap(KEY_OK); tap(KEY_OK);
         CHECK(settings.schedule[mode][0].target==(mode ? 2050:61));
     }
@@ -136,9 +139,9 @@ static void numeric_limits(void)
     tap(KEY_UP); tap(KEY_UP); tap(KEY_OK); /* Analogue root skips SCHE. */
     tap(KEY_UP); tap(KEY_OK); CHECK(settings.stop_contact==STOP_CLOSED);
     tap(KEY_UP); tap(KEY_OK); tap(KEY_UP); tap(KEY_OK);
-    CHECK(settings.mode==MODE_SPEED); /* preferred v2 waits for final root SET */
+    CHECK(settings.mode==MODE_SPEED); /* Mode remains a draft until final OK. */
     tap(KEY_UP); tap(KEY_OK); CHECK(settings.input==INPUT_OFF);
-    tap(KEY_SET); CHECK(settings.mode==MODE_POWER);
+    CHECK(settings.mode==MODE_POWER); /* Final input OK applies both choices. */
 }
 static void clock_release(void)
 {

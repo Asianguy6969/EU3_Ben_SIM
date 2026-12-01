@@ -2,7 +2,7 @@
   "all_passed": true,
   "inputs_unchanged": true,
   "inputs_sha256": {
-    "source\\eu3-c-v2\\tuya.c": "3229bbe8997d2bc0fba9ca718b1cdbc03358c24cb6cd38a64a43f859b9dd07b5",
+    "source\\eu3-c-v2\\tuya.c": "8b3a1075f6ad9f15954e68ed4415bec69e9c4da7c66794cae07785f89bfda012",
     "source\\eu3-c-v2\\settings.c": "42d301dfbaafe5df56e34b8adb4128a071fb7387b0872ee6f78d5372ee170442",
     "source\\eu3-c-v2\\application.c": "dea0db88aff394d4ab6e4ae597823c5708bd7c8981ab5fc91c49671006b5550b",
     "source\\eu3-c-v2\\storage.c": "a5f1b8f487ebcc5387f0d555c302327e97e872af687b6fb2e6ba30317cb13416",
@@ -18,19 +18,19 @@
       "group": "steady",
       "exit_code": 0,
       "output": "steady24h reports=1876 measurements=1670 energy=143 clock=1\nPASS steady cases=1 assertions=1146123\n",
-      "seconds": 1.36
+      "seconds": 1.203
     },
     {
       "group": "quiet",
       "exit_code": 0,
       "output": "quiet24h reports=1504 measurements=1441 maximum_age_refresh=yes control_duplicates=no\nPASS quiet cases=1 assertions=1139021\n",
-      "seconds": 1.312
+      "seconds": 0.953
     },
     {
       "group": "noise",
       "exit_code": 0,
       "output": "noisy24h reports=1876 early_measurements=510 early_energy=0\nPASS noise cases=1 assertions=1146259\n",
-      "seconds": 1.313
+      "seconds": 0.891
     },
     {
       "group": "burst",
@@ -54,25 +54,25 @@
       "group": "clock",
       "exit_code": 0,
       "output": "clock startup_once=yes invalid_rejected=yes duplicate_rejected=yes periodic_dp123=no query_and_set=yes\nPASS clock cases=2 assertions=66744\n",
-      "seconds": 0.094
+      "seconds": 0.047
     },
     {
       "group": "recovery",
       "exit_code": 0,
       "output": "stable_receiver_recovery all_five_latest=yes within305s=yes clock_unchanged=yes\nPASS recovery cases=1 assertions=6239\n",
-      "seconds": 0.031
+      "seconds": 0.015
     },
     {
       "group": "uart_recovery",
       "exit_code": 0,
       "output": "UART_failure1800 attempts=30 first_retry_within60s=yes latest_within65s=yes heartbeats=30\nPASS uart_recovery cases=1 assertions=27198\n",
-      "seconds": 0.0
+      "seconds": 0.016
     },
     {
       "group": "tolerances",
       "exit_code": 0,
       "output": "tolerance_boundaries vectors=15 both_directions=yes fractional_percent=yes high_power32bit=yes controls_required=no\nPASS tolerances cases=30 assertions=64232\n",
-      "seconds": 0.047
+      "seconds": 0.031
     },
     {
       "group": "drift",
@@ -84,19 +84,19 @@
       "group": "zero",
       "exit_code": 0,
       "output": "zero_noise suppressed=yes confirmed_stop_start_feedback=yes voltage_not_forced=yes\nPASS zero cases=1 assertions=2411\n",
-      "seconds": 0.0
+      "seconds": 0.015
     },
     {
       "group": "coalescing",
       "exit_code": 0,
       "output": "measurement_gap minimum5s=yes latest_pending_value=yes\nPASS coalescing cases=1 assertions=2047\n",
-      "seconds": 0.016
+      "seconds": 0.0
     },
     {
       "group": "failed_reference",
       "exit_code": 0,
       "output": "failed_measurement cache_not_advanced=yes failure_charged=yes retry_backoff=yes\nPASS failed_reference cases=1 assertions=2929\n",
-      "seconds": 0.015
+      "seconds": 0.016
     },
     {
       "group": "staggered",

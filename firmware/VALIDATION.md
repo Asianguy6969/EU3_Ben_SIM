@@ -1,4 +1,28 @@
-# EU3 BEN5 / Tuya 5.0.0 verification status
+# EU3 BEN5 / Tuya 5.0.2 test-candidate verification scope
+
+Updated 1 December 2026. Panel label remains `bEn5`. This candidate changes SET to Cancel/Back: from an editor or schedule selector it discards unfinished values and returns to the root without issuing Stop; from the root it exits setup and releases the menu hold. Red OFF stops, discards the unfinished editor and exits directly to normal status. Final OK still commits the open editor and returns to the root. Schedule directions, Speed/Power labels and the 180-second AP window retain the 5.0.1 contract.
+
+A SET press that starts inside setup performs one Cancel/Back action on release, using its starting screen. Holding it must not navigate, save or factory-reset. A preset, app-mode exit or red OFF must invalidate any pending SET release so it cannot later select Auto or navigate another level. Normal-status short SET, three-second entry and the same initial ten-second factory hold remain separate gestures; releasing the entry hold does not cancel setup. Leaving the root resumes normal Auto/analogue processing; absence of a Stop command does not guarantee an unchanged target after that processing resumes.
+
+Use [MENU_5_0_2_RETEST.md](docs/MENU_5_0_2_RETEST.md) for current acceptance, including pending-save/reload checks, committed-edit retention, held-key/chord checks and physical Stop. Validation belongs to the 5.0.2 package's freshly bound host/native reports and manifest. Earlier image hashes, resource counts and test results must not be relabeled as evidence for this image. No board, cloud, programmer-verification or production acceptance is claimed. The test branch `codex/ben5-set-cancel` does not merge the candidate into main.
+
+The remaining 4–20 mA, analogue handoff/preset behavior and original settings/history migration issues are outside this change. Bootloader/OTA is excluded.
+
+---
+
+# Historical EU3 BEN5 / Tuya 5.0.1 test-candidate verification scope
+
+Updated 1 December 2026. Panel label remains `bEn5`. This candidate changes schedule-selector direction, setup confirmation/cancellation, per-editor drafts and the AP display timeout to 180 seconds. OK advances and saves the final editor step; a new SET press inside setup has no action; red OFF cancels the unfinished editor, returns to the root and still stops the pump. Red OFF at the root exits setup. Cont confirms Speed/Power and input together. See [MENU_5_0_1_RETEST.md](docs/MENU_5_0_1_RETEST.md).
+
+These are requested changes to the menu contract. Historical comparisons that require live edits, SET confirmation or SET retaining clock edits do not define acceptance for 5.0.1. The new draft must stay separate from live settings even when another action has already requested an EEPROM save. Previously confirmed editors must survive cancellation of a later editor.
+
+Current validation belongs to the 5.0.1 package's source-bound host reports, native-build report and image manifest. Do not transfer an earlier image's compiler/resource counts, instruction-test results or hash to this version. Fresh software results do not establish physical-board behavior, successful HOPE verification, actual WBR3 pairing, cloud counts or production acceptance. The reported 4–20 mA fault, remaining analogue handoff/preset behavior and original settings/history migration remain outside this menu change.
+
+Board acceptance requires the menu, physical STOP, pending-save/power-cycle and 180-second AP checks in the new checklist, plus the retained external-contact startup checks. No board or cloud acceptance is claimed.
+
+---
+
+# Historical EU3 BEN5 / Tuya 5.0.0 verification status
 
 Updated 27 November 2026. Current release scope: external din preset held across power-on, with STOP classification before a restored manual run. The startup regression reproduces the fault in preserved BEN4; current-source and compiled-image results are in the release `prebuilt` reports. The firmware retains BEN4 reporting rules and uses the bEn5 label.
 
@@ -16,7 +40,7 @@ Current host tests cover tolerance boundaries/directions, gradual drift, wide po
 
 ## Historical evidence follows
 
-Everything below retains its original firmware/version scope and must not be treated as a new BEN4 result.
+Everything below retains its original firmware/version scope and must not be treated as a new BEN5 5.0.2 result.
 
 # EU3 BEN 3.14.0 verification status
 

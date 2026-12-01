@@ -15,7 +15,7 @@
 *.list
 *.MTP
 !firmware/prebuilt/EU3_C.MAP
-!firmware/prebuilt/EU3_C_BEN5_5.0.0.MTP
+!firmware/prebuilt/EU3_C_BEN5_5.0.2.MTP
 __pycache__/
 *.pyc
 .DS_Store
